@@ -31,7 +31,7 @@ header{background:repeating-linear-gradient(90deg,#0e3322 0 80px,#0b2a1c 80px 16
 header h1{font-size:clamp(36px,7vw,52px);text-transform:none}
 header p{margin:6px 0 0;color:var(--mut)}
 </style>
-<header data-pg="play"><div class="band"><h1>Hat El Dera3 <span dir="rtl" style="font-family:Cairo,sans-serif">هات الدراع</span></h1><p>Random pairs, random teams. Points = goal difference × team bonus × rating gap × speed. Weaker team, bigger bonus. A 4-goal lead ends the match.</p><button id="vox" style="margin-top:8px">🔊 Announcer: on</button><p id="sync" style="font-size:14px">Connecting…</p></div></header>
+<header data-pg="play"><div class="band"><h1>Hat El Dera3 <span dir="rtl" style="font-family:Cairo,sans-serif">هات الدراع</span></h1><p>🎮 Pass the controller! Random teams, pack-style reveals and smart points where the underdog wins big. 🔥</p><button id="vox" style="margin-top:8px">🔊 Announcer: on</button></div></header>
 
 <style>
 .fix{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 40px #0006}
@@ -77,6 +77,9 @@ header p{margin:6px 0 0;color:var(--mut)}
 @media(max-width:600px){.sides{grid-template-columns:1fr}.vs{flex-direction:row;justify-content:center}}
 </style>
 <section class="band" data-pg="play"><div id="stage"></div></section>
+<section class="band" data-pg="play"><h2>👥 Players tonight</h2><p class="out" style="margin-top:0">Tap Playing/On hold to bench someone, add anyone who turns up late. ⭐ Ratings are earned from results.</p>
+<div class="plist" id="plist"></div>
+<div class="padd"><input id="pname" maxlength="24" placeholder="New player name" aria-label="New player name"><button id="padd">Add</button></div><p class="out" id="pmsg"></p></section>
 <style>
 section[data-pg],header[data-pg]{display:none}
 body[data-pg=play] [data-pg=play],body[data-pg=table] [data-pg=table],body[data-pg=matches] [data-pg=matches],body[data-pg=stats] [data-pg=stats],body[data-pg=settings] [data-pg=settings]{display:block}
@@ -91,6 +94,7 @@ nav.tabs5 a.on{color:var(--acc)}
 #gate[hidden]{display:none}
 #gate{overflow:auto;align-items:flex-start}
 #gate .box{width:min(380px,100%);text-align:center;padding:20px 0 40px}
+.feat{list-style:none;padding:0;margin:14px 0 6px;text-align:left;display:grid;gap:6px}.feat li{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px}
 .glg{display:flex;gap:8px;margin-top:8px}.glg button{flex:1;min-height:52px;text-align:left}.glg .on{border-color:var(--acc);color:var(--acc)}
 #gate input{width:100%;min-height:52px;font-size:22px;text-align:center;border-radius:12px;border:1px solid var(--line);background:#000;color:var(--acc);margin:14px 0;letter-spacing:.1em}
 #undoAll{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;background:var(--acc);color:#1a1a00;border-color:var(--acc);box-shadow:0 8px 24px #0008;border-radius:999px;padding:0 18px}
@@ -98,11 +102,13 @@ nav.tabs5 a.on{color:var(--acc)}
 </style>
 <button id="undoAll" hidden>↩ Undo</button>
 <nav class="tabs5" aria-label="Pages"><a href="#play" data-go="play"><span>⚽</span>Play</a><a href="#table" data-go="table"><span>🏆</span>Table</a><a href="#matches" data-go="matches"><span>📋</span>Matches</a><a href="#stats" data-go="stats"><span>📊</span>Stats</a><a href="#settings" data-go="settings"><span>⚙️</span>Settings</a></nav>
-<div id="gate" hidden><div class="box"><h1 style="font-size:40px">هات الدراع</h1>
+<div id="gate" hidden><div class="box"><div style="font-size:54px;line-height:1">🎮⚽</div><h1 style="font-size:44px;margin-top:6px">Hat El Dera3</h1><p style="font:700 22px Cairo,sans-serif;margin:4px 0 0" dir="rtl">هات الدراع</p>
+<p class="out" style="font-size:17px">Your FIFA nights, scored properly. 🏆</p>
+<ul class="feat"><li>🎲 Random pairs &amp; teams — no more arguing</li><li>📦 Pack-style team reveals</li><li>🧮 Smart points — underdogs win big</li><li>⚡ 4-goal lead ends it — faster wins pay more</li><li>🏆 Night tables, all-time table &amp; hall of fame</li><li>📊 Player profiles, head-to-head &amp; duo stats</li><li>🗣️ Egyptian trash talk &amp; a match announcer</li><li>👥 Private leagues — just share the code</li></ul>
 <div id="glist"></div>
-<h2 style="margin-top:18px">Join a league</h2><p class="out" style="margin:0">Type the league code your admin gave you.</p>
+<h2 style="margin-top:18px">🔑 Join a league</h2><p class="out" style="margin:0">Got a code from a friend? Type it here.</p>
 <input id="gpin" autocomplete="off" autocapitalize="characters" aria-label="League code" placeholder="League code"><button class="pri" id="gok" style="width:100%;min-height:52px">Join</button>
-<h2 style="margin-top:22px">Create a new league</h2>
+<h2 style="margin-top:22px">✨ Start your own league</h2><p class="out" style="margin:0">You’ll be the admin. Share the code with your group.</p>
 <input id="gname" maxlength="30" placeholder="League name (e.g. Work friends)" aria-label="League name" style="font-size:18px;letter-spacing:0">
 <input id="gcode" maxlength="40" autocapitalize="characters" placeholder="League code you want (optional, e.g. KARIM)" aria-label="League code" style="font-size:18px;letter-spacing:0">
 <input id="gadm" type="password" autocomplete="new-password" placeholder="Admin password for this league" aria-label="Admin password" style="font-size:18px;letter-spacing:0">
@@ -136,27 +142,28 @@ h2{font-size:32px;margin-bottom:8px}
 .pchip{display:flex;align-items:center;gap:8px;background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px;font-weight:600}
 .pchip button{min-height:36px;border-radius:999px;background:var(--acc);color:#1a1a00;border-color:var(--acc);font-size:14px}
 .pchip.off{opacity:.6}
-.prs{min-height:36px;font-size:14px;border-radius:999px;border:1px solid var(--line);background:#0b2a1c;color:var(--acc);padding:0 4px}.pchip.off button{background:transparent;color:var(--mut);border-color:var(--line)}
+.prs{font-size:13px;border-radius:999px;border:1px solid var(--line);background:#0b2a1c;color:var(--acc);padding:3px 8px;white-space:nowrap}.pchip.off button{background:transparent;color:var(--mut);border-color:var(--line)}
 .padd{display:flex;gap:8px;margin-top:12px;max-width:420px}
 @media(max-width:600px){.cust{grid-template-columns:1fr}}
 </style>
-<section class="band" data-pg="settings"><h2>🏟️ League</h2><div id="lgbox"></div><p class="out" id="lgmsg"></p></section>
-<section class="band" data-pg="settings"><h2>🧮 Scoring factors</h2><p class="out" style="margin-top:0">Choose which factors count in the points. Changing them recalculates every match. Admin only.</p>
+<section class="band" data-pg="settings"><h2>📖 How points work</h2><div id="howpts"></div></section>
+<style>.how{display:grid;gap:8px}.how .rule{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.how .rule b{font-size:17px}.how .rule p{margin:4px 0 0;color:var(--mut);font-size:15px}.how .off{opacity:.45}
+.how .ex{background:#000;border:1px solid var(--acc);border-radius:14px;padding:12px 14px;font-size:15px}.how .ex b{color:var(--acc)}
+.big1{font:800 24px/1.2 "Saira Condensed",sans-serif;margin:0 0 10px}.big1 span{color:var(--acc)}</style>
+<section class="band" data-pg="settings"><h2>🏟️ League</h2><div id="lgbox"></div><p class="out" id="lgmsg"></p><div id="admbox" style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"></div><p class="out" id="admmsg"></p></section>
+<section class="band" data-pg="settings"><h2>🧮 Rules &amp; scoring factors</h2><p class="out" style="margin-top:0">Switch rules and multipliers on or off. Changing them recalculates every match. Admin only.</p>
 <div class="facs" id="facs"></div></section>
 <style>.facs{display:grid;gap:8px}.facs label{display:flex;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px}
 .facs input{width:22px;height:22px;accent-color:#ffe14a;flex:none}.facs small{display:block;color:var(--mut)}
 #lgbox .code{font:800 28px "Saira Condensed",sans-serif;color:var(--acc);letter-spacing:.06em}</style>
-<section class="band" data-pg="settings"><h2>🔒 Admin password</h2>
-<p class="out" style="margin-top:0">Only the admin can delete or move results: Undo last result, ↩ Undo of a saved result, moving a match to another night, New tournament, Paste data in and Delete night.</p>
-<div id="admbox"></div><p class="out" id="admmsg"></p></section>
+
 <div id="adm" hidden role="dialog" aria-label="Admin password"><div class="sheet"><h2>Admin only</h2><p class="out">Enter the admin password to change saved results.</p>
 <input id="admpw" type="password" autocomplete="current-password" aria-label="Admin password"><div class="acts"><button class="pri" id="admok">Unlock</button><button id="admno">Cancel</button></div><p class="out" id="admerr"></p></div></div>
 <style>#adm{position:fixed;inset:0;z-index:55;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px}
 #adm .sheet{background:var(--bg);border:1px solid var(--acc);border-radius:18px;padding:20px;width:min(380px,100%)}
 #adm input,#admbox input{width:100%;min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:#000;color:var(--acc);padding:0 12px;margin:8px 0}</style>
-<section class="band" data-pg="settings"><h2>Players tonight</h2><p class="out" style="margin-top:0">Tap Playing/On hold to switch a player — they won’t be drawn until you tap again. Add anyone who turns up late.</p>
-<div class="plist" id="plist"></div>
-<div class="padd"><input id="pname" maxlength="24" placeholder="New player name" aria-label="New player name"><button id="padd">Add</button></div><p class="out" id="pmsg"></p></section>
+
 <style>
 .nm{background:none;border:0;padding:0;min-height:44px;color:inherit;font:inherit;text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
 .nights{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
@@ -179,7 +186,7 @@ h2{font-size:32px;margin-bottom:8px}
 </style>
 <style>.nchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.nchips button{min-height:40px;border-radius:999px}.nchips .on{background:var(--acc);color:#1a1a00;border-color:var(--acc)}
 .nren{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.nren input{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 10px}</style>
-<section class="band" data-pg="table"><h2 id="tbh">Night table</h2>
+<section class="band" data-pg="table"><h2 id="tbh">🌙 Night table</h2>
 <div class="nchips" id="tvc" role="tablist" aria-label="Choose night"></div>
 <div class="nights"><button id="newn">🌙 Start new night</button><button id="renn">✏️ Rename / date</button></div>
 <div class="nren" id="nren" hidden><input id="nrn" maxlength="30" aria-label="Night name"><input id="nrd" type="date" aria-label="Night date"><button id="nrs" class="pri">Save</button><button id="nrdel">Delete night</button></div>
@@ -191,11 +198,11 @@ h2{font-size:32px;margin-bottom:8px}
 <div class="share"><button id="cp">📋 Copy table</button><a id="wa" href="https://wa.me/" target="_blank" rel="noopener">Share on WhatsApp</a></div>
 <textarea id="shtxt" hidden readonly aria-label="Table text to copy"></textarea>
 </section>
-<section class="band" data-pg="matches"><h2>All matches</h2><p class="out" style="margin-top:0">Every match ever played, newest first. Use the 🌙 menu on a match to choose which night it was played in.</p><ul class="hist" id="hist"></ul></section>
-<section class="band" data-pg="table"><h2>Cumulative table</h2><p class="out" style="margin-top:0">Every night added together (friendlies excluded). N = nights played.</p>
+<section class="band" data-pg="matches"><h2>📋 All matches</h2><p class="out" style="margin-top:0">Every match ever played, newest first. Use the 🌙 menu on a match to choose which night it was played in.</p><ul class="hist" id="hist"></ul></section>
+<section class="band" data-pg="table"><h2>🏆 All-time table</h2><p class="out" style="margin-top:0">Every night added together (friendlies excluded). N = nights played.</p>
 <div class="scroll"><table><thead><tr><th>Player</th><th>N</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th>Pts/M</th></tr></thead><tbody id="tbAll"></tbody></table></div>
 <div id="nwin"></div></section>
-<section class="band" data-pg="stats"><h2>Head-to-head</h2>
+<section class="band" data-pg="stats"><h2>🥊 Head-to-head</h2>
 <div class="h2h"><select id="ha" aria-label="Player A"></select><b>vs</b><select id="hb" aria-label="Player B"></select></div>
 <div id="h2h"></div></section>
 <div id="prof" hidden role="dialog" aria-label="Player profile"><div class="sheet" id="psheet"></div></div>
@@ -219,35 +226,18 @@ small{color:var(--mut)}
 .hof small{color:var(--mut);display:block}.hof b{display:block;font:800 24px/1.1 "Saira Condensed",sans-serif;color:var(--acc);margin:4px 0}
 .hof span{font-size:14px}
 </style>
-<section class="band" data-pg="stats"><h2>Hall of fame</h2><p class="out" style="margin-top:0">All-time records across every night.</p><div class="hof" id="hof"></div></section>
-<section class="band" data-pg="stats"><h2>Team stats (duos)</h2><p class="out" style="margin-top:0">How each pair does together. Follows what “Showing” is set to above the table.</p>
+<section class="band" data-pg="stats"><h2>🏛️ Hall of fame</h2><p class="out" style="margin-top:0">All-time records across every night.</p><div class="hof" id="hof"></div></section>
+<section class="band" data-pg="stats"><h2>🤝 Duo stats</h2><p class="out" style="margin-top:0">How each pair does together. Follows what “Showing” is set to above the table.</p>
 <div class="tabs" style="margin-bottom:8px"><button data-dsort="win" id="ds1">Best win %</button><button data-dsort="pts" id="ds2">Most points</button><button data-dsort="p" id="ds3">Most played</button></div>
 <div class="scroll"><table><thead><tr><th>Duo</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Goals</th><th>Win %</th><th>Pts/M</th></tr></thead><tbody id="duo"></tbody></table></div>
 <p id="dmore"></p>
 <details style="margin-top:14px"><summary class="out" style="cursor:pointer">Club stats (Barcelona, Wrexham…)</summary>
 <div class="scroll"><table><thead><tr><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Goals</th><th>Win %</th></tr></thead><tbody id="tms"></tbody></table></div>
 <p id="tmore"></p></details></section>
-<style>
-.ted{display:grid;gap:6px;margin-top:10px}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px}
-.trow.off{opacity:.5}.trow b{font-weight:600}
-.trow select,.tadd select,.tadd input,#tlg{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 8px}
-.trow button{min-height:40px;font-size:14px}
-.tadd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:6px;margin-top:12px}
-@media(max-width:600px){.tadd{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-</style>
-<section class="band" data-pg="settings"><h2>Teams &amp; ratings</h2><p class="out" style="margin-top:0">Fix stars to match your game, hide teams that aren’t in it, or add missing ones. Past results keep the stars they were played with.</p>
-<select id="tlg" aria-label="League to edit"></select>
-<div class="ted" id="ted"></div>
-<p class="out" style="margin:14px 0 0">Add a team</p>
-<div class="tadd"><input id="tn" maxlength="30" placeholder="Team name" aria-label="Team name"><select id="tl" aria-label="League"></select><select id="ts" aria-label="Stars"></select><button id="tadd">Add</button></div>
-<p class="out" id="tmsg"></p></section>
-<section class="band" data-pg="settings"><h2>Team bonus</h2>
-<div class="bonus" id="bonus"></div>
-<p><small>Winners each get goal difference × team bonus. If a side goes 4 goals up the match is over: enter the in-game minute and the points are multiplied by a speed factor of 1 + (90 − minute) ÷ 90 (minute 90 = ×1, minute 45 = ×1.5, minute 10 ≈ ×1.9). Rating gap: points are also multiplied by 1 + 0.25 × (opponent’s stars − your stars), between ×0.25 and ×2. Beating a team 2★ stronger gives ×1.5; beating one 2★ weaker gives ×0.5; equal teams ×1. In 2 vs 1 the solo player’s points are ×1.5 and the pair’s ×0.75. A draw gives both sides 1 × bonus × rating gap. Losers get 0. Star ratings and leagues are my estimates, not official FC 27 data. If a team isn’t in the game, re-roll it.</small></p>
 
+<section class="band" data-pg="settings"><h2>🗂️ Data</h2>
 <div class="acts"><button id="undo">Undo last result</button><button id="reset">New tournament</button></div>
-<div class="xfer"><h2 style="margin-top:28px">Move data</h2><p class="out" style="margin-top:0">Copy everything (matches, nights, players, team ratings) to paste into another copy of the app.</p>
+<div class="xfer"><h2 style="margin-top:28px">📦 Move data</h2><p class="out" style="margin-top:0">Copy everything (matches, nights, players, team ratings) to paste into another copy of the app.</p>
 <div class="acts"><button id="xexp">📤 Copy all data</button><button id="ximpT">📥 Paste data in</button></div>
 <textarea id="xtxt" hidden aria-label="Data" style="width:100%;min-height:140px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;background:#0b2a1c;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea>
 <div class="acts" id="ximpA" hidden><button class="pri" id="ximp">Replace with pasted data</button></div><p class="out" id="xmsg"></p></div>
@@ -291,9 +281,17 @@ const SZ=(sides,i)=>{const a=sides[i].ps.length,b=sides[1-i].ps.length;return a<
 const FMT={'2v2':[2,2],'2v1':[2,1],'1v1':[1,1]};const fmtN=()=>FMT[S.fmt||'2v2'];const need=()=>fmtN()[0]+fmtN()[1];
 // scoring factors the admin can switch on/off (Settings → Scoring factors)
 const FAC0={bonus:true,gap:true,speed:true,wolf:true,pr:false};
+const R4=()=>!(typeof S!=='undefined'&&S&&S.rule4===false);
 const FAC=()=>Object.assign({},FAC0,(typeof S!=='undefined'&&S&&S.fac)||{});
 // player-rating factor: 1 + 0.2 × (opponents' average stars − own side's average stars), between ×0.4 and ×2
-const PRT=n=>(typeof S!=='undefined'&&S&&S.prt&&S.prt[n])||3;
+// player rating is earned, not set: 3★ to start, up with wins, down with losses (draws neutral).
+// rating = 3 + 2 × (wins − losses) ÷ (matches + 4), rounded to ½★, between 1★ and 5★. The +4 keeps a new player near 3★ until they've played a few.
+let PRC={k:'',r:{}};
+function perfRatings(){if(typeof S==='undefined'||!S||!S.hist)return{};const H=S.hist.filter(m=>!m.fr);
+  const key=H.map(m=>m.g.join('-')+m.sides.map(x=>x.ps.join('+')).join('/')).join('|');if(key===PRC.k)return PRC.r;
+  const o={};H.forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>sd.ps.forEach(p=>{const r=o[p]||(o[p]={P:0,W:0,L:0});r.P++;const my=i?-d:d;if(my>0)r.W++;else if(my<0)r.L++}))});
+  const r={};Object.entries(o).forEach(([p,v])=>{r[p]=Math.min(5,Math.max(1,Math.round((3+2*(v.W-v.L)/(v.P+4))*2)/2))});PRC={k:key,r};return r}
+const PRT=n=>perfRatings()[n]||3;
 const avgR=ps=>ps.reduce((a,p)=>a+PRT(p),0)/ps.length;
 const PRF=(sides,i)=>Math.min(2,Math.max(0.4,1+0.2*(avgR(sides[1-i].ps)-avgR(sides[i].ps))));
 const ptsFor=(m,i)=>{const f=FAC(),d=(m.g[0]-m.g[1])*(i?-1:1),k=(f.bonus?K(m.sides[i]):1)*(f.gap?RG(m.sides,i):1)*(f.wolf?SZ(m.sides,i):1)*(f.pr?PRF(m.sides,i):1);return d>0?d*k*(f.speed?tf(m):1):d===0?k:0};
@@ -317,7 +315,7 @@ const SEED={"champ":null,"cur":null,"edit":false,"fmt":"2v1","friendly":false,"h
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 let LEAGUES=[];try{LEAGUES=JSON.parse(LS('hd_leagues')||'[]')}catch(e){}
 let CUR=LS('hd_cur');
-{const old=LS('hd_pin');if(old&&!LEAGUES.some(l=>l.code===old)){LEAGUES.push({code:old,name:'Our league',legacy:1});CUR=CUR||old;
+{const old=LS('hd_pin');if(old&&!LEAGUES.some(l=>l.code===old)){LEAGUES.push({code:old,name:'OG league',legacy:1});CUR=CUR||old;
    const c=LS('fc27n');if(c)LS('hd_s_'+old,c);LS('hd_leagues',JSON.stringify(LEAGUES));LS('hd_cur',old)}}
 const sKey=()=>'hd_s_'+(CUR||'none');
 try{S=JSON.parse(LS(sKey())||'null')||(CUR&&LEAGUES.find(l=>l.code===CUR&&l.legacy)?JSON.parse(JSON.stringify(SEED)):null)}catch(e){S=null}
@@ -442,7 +440,7 @@ function startCustom(){const sz=fmtN(),ps=[0,1].map(i=>Array.from({length:sz[i]}
   S.cur={sides,out:ON().filter(p=>!all.includes(p)),fr:!!S.friendly};save();render();reveal(S.cur.sides.map(sd=>({sd})));sayMatch()}
 function renderNights(){const vid=S.tview==='all'?'all':viewId();
   document.getElementById('tvc').innerHTML=S.sessions.slice().reverse().map(x=>`<button data-tv="${esc(x.id)}" class="${vid===x.id?'on':''}">${esc(x.name)}${x.id===S.ses?' (tonight)':''} · ${esc(x.date)}</button>`).join('')+`<button data-tv="all" class="${vid==='all'?'on':''}">All nights</button>`;
-  document.getElementById('tbh').textContent=vid==='all'?'All nights table':'Night table — '+sesName(vid);
+  document.getElementById('tbh').textContent=vid==='all'?'🏆 All nights table':'🌙 '+sesName(vid);
   const champs=S.sessions.map(x=>({x,st:stats(S.hist.filter(m=>m.ses===x.id))})).filter(o=>o.x.id!==S.ses&&o.st[0]&&o.st[0].Pts>0);
   document.getElementById('nmsg').textContent=champs.length?'Past winners: '+champs.map(o=>o.x.name+' — '+o.st[0].p).join(' · '):''}
 function tableText(){const st=stats(viewHist()),ppm=r=>r.P?r.Pts/r.P:0;
@@ -477,7 +475,7 @@ function openProf(p){PROF=p;const H=viewHist(),me=stats(H).find(r=>r.p===p)||{P:
   const sh=document.getElementById('psheet'),scope=S.tview==='all'?'All time':sesName(viewId());
   sh.innerHTML=`<div class="fhead" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>${esc(p)}</h2><button id="pclose">Close</button></div>
   <small>${esc(scope)} · change “Showing” above the table to switch</small>
-  <div class="pg"><div><small>Points</small><b>${+me.Pts.toFixed(1)}</b></div><div><small>Pts per match</small><b>${me.P?+(me.Pts/me.P).toFixed(2):'–'}</b></div>
+  <div class="pg"><div><small>Player rating</small><b>${PRT(p)}★</b></div><div><small>Points</small><b>${+me.Pts.toFixed(1)}</b></div><div><small>Pts per match</small><b>${me.P?+(me.Pts/me.P).toFixed(2):'–'}</b></div>
   <div><small>Record</small><b>${me.W}W ${me.D}D ${me.L}L</b></div><div><small>Goals</small><b>${gf} for · ${ga} against</b></div>
   <div><small>Best teammate</small><b>${bm?esc(bm[0])+' — '+bm[1].w+(bm[1].w===1?' win':' wins')+' in '+bm[1].p:'–'}</b></div>
   <div><small>Toughest opponent</small><b>${nem&&nem[1].l?esc(nem[0])+' — lost '+nem[1].l+' of '+nem[1].p:'Nobody yet 😎'}</b></div>
@@ -562,17 +560,28 @@ const LOCKED={undo:1,reset:1,ximp:1,nrdel:1};
 const undoHitsResults=()=>UNDO.length&&JSON.stringify(JSON.parse(UNDO.at(-1)).hist)!==JSON.stringify(S.hist);
 let ADMNEXT=null;
 function askAdmin(next){ADMNEXT=next;const a=document.getElementById('adm');a.hidden=false;document.getElementById('admerr').textContent='';const i=document.getElementById('admpw');i.value='';setTimeout(()=>i.focus(),50)}
-const FACI=[['bonus','Team bonus','Weaker team (fewer stars) = bigger bonus'],['gap','Rating gap','Beating a stronger team gives more, a weaker one less'],['speed','Speed','Winning by 4 goals early gives up to ×2'],['wolf','Lone wolf (2 vs 1)','Solo player ×1.5, the pair ×0.75'],['pr','Player rating','Beating better-rated players gives more. Set ratings in Players tonight']];
+const FACI=[['bonus','🛡️ Team bonus','Weaker team (fewer stars) = bigger bonus'],['gap','⚖️ Rating gap','Beat a stronger team → more points; a weaker one → fewer'],['speed','⚡ Speed','Win by 4 goals early → up to ×2'],['wolf','🐺 Lone wolf (2 vs 1)','Solo player ×1.5, the pair ×0.75'],['pr','⭐ Player rating','Earned from results: win more → higher rating. Beating better players pays more']];
+function renderHow(){const h=document.getElementById('howpts');if(!h)return;const f=FAC(),r=(k,t,d)=>`<div class="rule ${k&&!f[k]?'off':''}"><b>${t}</b>${k&&!f[k]?' <small>(off)</small>':''}<p>${d}</p></div>`;
+  h.innerHTML=`<p class="big1">Win by more goals, with a <span>weaker team</span>, against <span>stronger opponents</span> → more points. 🔥</p>
+  <div class="how">${r('','⚽ Goal difference','The base of everything: win 3–1 → 2. Only winners score; a loss is 0.')}
+  ${r('bonus','🛡️ Team bonus','Weaker team = bigger multiplier. 5★ ×1 · 4★ ×2 · 3★ ×3 · 2★ ×4 · ½★ ×5.5. Win with Wrexham, get rich.')}
+  ${r('gap','⚖️ Rating gap','Beat a stronger team → up to ×2. Beat a weaker one → as low as ×0.25. Bullying small teams doesn’t pay.')}
+  ${R4()?r('speed','⚡ Speed','Lead by 4 and it’s over. The earlier it ends, the bigger the boost: minute 45 = ×1.5, minute 10 ≈ ×1.9.'):''}
+  ${r('wolf','🐺 Lone wolf','Playing alone against two? Your points ×1.5 (the pair ×0.75).')}
+  ${r('pr','⭐ Player rating','Beat players with a better record than yours → more points.')}
+  ${r('','🤝 Draw','Everyone gets their team bonus — so even a draw with a weak team is worth something.')}</div>
+  <div class="ex" style="margin-top:10px">Example: <b>Wrexham (3.5★)</b> beat <b>Barcelona (5★)</b> 3–1<br>2 goals × 2.5 bonus × 1.38 rating gap = <b>6.9 points each</b> 🎉</div>`}
 function renderFacs(){const f=FAC(),b=document.getElementById('facs');if(!b)return;
-  b.innerHTML=FACI.map(([k,n,d])=>`<label><input type="checkbox" data-fac="${k}" ${f[k]?'checked':''}><span><b>${n}</b><small>${d}</small></span></label>`).join('')+'<p class="out" style="margin:4px 0 0">Goal difference always counts.</p>'}
+  b.innerHTML=`<label><input type="checkbox" data-rule="r4" ${R4()?'checked':''}><span><b>🛑 4-goal rule</b><small>The match ends as soon as a side leads by 4 (needed for ⚡ Speed)</small></span></label>`+
+    FACI.map(([k,n,d])=>`<label><input type="checkbox" data-fac="${k}" ${f[k]?'checked':''}><span><b>${n}</b><small>${d}</small></span></label>`).join('')+'<p class="out" style="margin:4px 0 0">Goal difference always counts.</p>'}
 function renderLg(){const b=document.getElementById('lgbox');if(!b)return;const L1=LEAGUES.find(l=>l.code===CUR);
   b.innerHTML=`<p class="out" style="margin:0">League: <b>${esc(S.lname||(L1&&L1.name)||'—')}</b></p><p class="out" style="margin:6px 0 0">League code (share it only with this group):</p><div class="code">${esc(CUR||'—')}</div>
-  <div class="acts"><button id="lgcopy">📋 Copy code</button><button id="lgswitch">🔁 Switch / new league</button><button id="lgchg">🔑 Change code</button><button id="lgren">✏️ Rename</button></div>
+  <div class="acts"><button id="lgcopy">📋 Copy code</button><button id="lgswitch">🔁 Switch / new league</button><button id="lgren">✏️ Rename</button></div>
   <div id="lgchgbox" hidden><input id="lgnew" maxlength="30" placeholder="New code, e.g. MARO (empty = random)" aria-label="New league code" style="width:100%;min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:#000;color:var(--acc);padding:0 12px;margin-top:10px"><div class="acts"><button class="pri" id="lgchgok">Change code</button></div></div>`}
 function renderAdm(){const b=document.getElementById('admbox');if(!b)return;
-  if(!S.adminHash)b.innerHTML='<p class="out">No admin password yet — anyone can delete. Set one now (only you should know it):</p><input id="admnew" type="password" autocomplete="new-password" placeholder="New admin password" aria-label="New admin password"><div class="acts"><button class="pri" id="admset">Set password</button></div>';
-  else if(isAdmin())b.innerHTML='<p class="out">✓ This phone is unlocked as admin.</p><input id="admnew" type="password" autocomplete="new-password" placeholder="New password (to change it)" aria-label="New admin password"><div class="acts"><button id="admset">Change password</button><button id="admlock">Lock this phone</button><button id="admclr">Remove password</button></div>';
-  else b.innerHTML='<p class="out">🔒 Locked on this phone.</p><div class="acts"><button class="pri" id="admunl">Unlock as admin</button></div>'}
+  if(!S.adminHash)b.innerHTML='';
+  else if(isAdmin())b.innerHTML='<p class="out">👑 You’re the admin on this phone.</p><div class="acts"><button id="admlock">🔒 Lock this phone</button></div>';
+  else b.innerHTML='<p class="out">🔒 Admin actions are locked on this phone.</p><div class="acts"><button id="admunl">👑 I’m the admin</button></div>'}
 function flash(t){const m=document.getElementById('msg');if(m)m.textContent=t}
 function whoHtml(sd,i){if(!S.edit)return `<div class="who">${sd.ps.map(esc).join(' & ')}</div>`;
   const inM=S.cur.sides.flatMap(x=>x.ps),opts=[...new Set([...inM,...ON()])];
@@ -602,7 +611,7 @@ function render(){
   <div class="pv" id="pv"><div>Enter the score to preview points</div><div>…</div></div>
   <div class="acts"><button class="pri" id="sv">Save result</button><button id="rd">${S.mode==='custom'?'Back to setup':'Redraw players'}</button><button id="cx">✖ Cancel match</button><button id="frx">${c.fr?"🏆 Make it count":"🤝 Make it friendly"}</button><button id="ed">${S.edit?'Done choosing':'Choose players & teams'}</button></div><p class="out" id="msg"></p></div>`}
   if(S.cur){const dr=S.cur.draft||{};['g0','g1','mn'].forEach(k=>{const el=document.getElementById(k);if(el)el.value=keep[k]!=null&&keep[k]!==''?keep[k]:(dr[k]||'')});
-    const g0=document.getElementById('g0'),g1=document.getElementById('g1');if(g0&&g1&&g0.value!==''&&g1.value!=='')document.getElementById('early').hidden=Math.abs(g0.value-g1.value)!==4}
+    const g0=document.getElementById('g0'),g1=document.getElementById('g1');if(g0&&g1&&g0.value!==''&&g1.value!=='')document.getElementById('early').hidden=!(R4()&&Math.abs(g0.value-g1.value)===4)}
   const lead=st[0]&&st[0].Pts>0?st[0].p:null;
   const ppm=r=>r.P?r.Pts/r.P:0;
   const view=S.rank==='ppm'?st.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):st;
@@ -620,11 +629,11 @@ function render(){
     const head=m.ses!==lastS;lastS=m.ses;
     return `${''}<li${m.fr?' style="opacity:.75"':''} data-ses="${esc(m.ses)}"><small>#${i+1}${m.fr?' · 🤝 Friendly — not counted':''}</small> <select class="mses" data-mses="${i}" aria-label="Night for match ${i+1}">${S.sessions.map(x=>`<option value="${esc(x.id)}" ${x.id===m.ses?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new">➕ New night</option></select> 🌙<br>${m.sides[0].ps.map(esc).join(' & ')} (${esc(m.sides[0].t.n)}) <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} (${esc(m.sides[1].t.n)})<br><small>${m.fr?'Friendly — would have been: ':''}${pts}</small></li>`}).reverse().reduce((acc,h,k,arr)=>{const sid=(h.match(/data-ses="([^"]*)"/)||[])[1];const prev=k?(arr[k-1].match(/data-ses="([^"]*)"/)||[])[1]:null;
       if(sid!==prev){const x=S.sessions.find(z=>esc(z.id)===sid);acc+=`<li class="nhead">${x?esc(x.name+' · '+x.date):'No night'} — ${S.hist.filter(m=>esc(m.ses)===sid).length} matches</li>`}return acc+h},''):'<li><small>No results yet.</small></li>';
-  document.getElementById('plist').innerHTML=S.players.map((p,i)=>`<div class="pchip ${p.on?'':'off'}"><span>${esc(p.n)}</span><select class="prs" data-prt="${esc(p.n)}" aria-label="Rating for ${esc(p.n)}">${[5,4.5,4,3.5,3,2.5,2,1.5,1].map(v=>`<option value="${v}" ${v===PRT(p.n)?'selected':''}>${v}★</option>`).join('')}</select><button data-hold="${i}">${p.on?'Playing':'On hold'}</button></div>`).join('');
-  renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderTeams();renderDuos();renderHOF();renderTed();
+  document.getElementById('plist').innerHTML=S.players.map((p,i)=>`<div class="pchip ${p.on?'':'off'}"><span>${esc(p.n)}</span><span class="prs" title="Rating from results">${PRT(p.n)}★</span><button data-hold="${i}">${p.on?'Playing':'On hold'}</button></div>`).join('');
+  renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderHow();renderTeams();renderDuos();renderHOF();
   document.getElementById('vox').textContent=S.voice===false?'🔇 Announcer: off':'🔊 Announcer: on';if(PROF)openProf(PROF);
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(tableText());
-  preview();document.getElementById('bonus').innerHTML=Object.entries(MULT).sort((a,b)=>b[0]-a[0]).map(([s,m])=>`<div><div class="stars">${stars(+s)}</div><b>×${m}</b></div>`).join('');
+  preview();if(document.getElementById('bonus'))document.getElementById('bonus').innerHTML=Object.entries(MULT).sort((a,b)=>b[0]-a[0]).map(([s,m])=>`<div><div class="stars">${stars(+s)}</div><b>×${m}</b></div>`).join('');
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('pk').hidden)skipAll()});
 document.addEventListener('click',e=>{
@@ -692,8 +701,8 @@ document.addEventListener('click',e=>{
   else if(t.id==='sv'){const a=document.getElementById('g0').value,b=document.getElementById('g1').value;
     const msg=document.getElementById('msg');
     if(a===''||b===''||+a<0||+b<0){msg.textContent='Enter both scores first.';return}
-    const gd=Math.abs(a-b);if(gd>4){msg.textContent='The match stops at a 4-goal lead, so the difference can’t be more than 4.';return}
-    let min=0;if(gd===4){min=Math.round(+document.getElementById('mn').value);if(!(min>=1&&min<=90)){msg.textContent='Enter the minute the 4th goal of the lead went in (1–90).';return}}
+    const gd=Math.abs(a-b);if(R4()&&gd>4){msg.textContent='The match stops at a 4-goal lead, so the difference can’t be more than 4.';return}
+    let min=0;if(R4()&&gd===4){min=Math.round(+document.getElementById('mn').value);if(!(min>=1&&min<=90)){msg.textContent='Enter the minute the 4th goal of the lead went in (1–90).';return}}
     const {draft,...cm}=S.cur;S.hist.push({...cm,g:[+a,+b],min,rd:true,ses:S.ses});S.edit=false;S.cur=null;const st=stats(curNight());
     if(!S.hist.at(-1).fr&&st[0]&&st[0].Pts>=S.tgt&&st[0].Pts>(st[1]?.Pts??0))S.champ=st[0].p;S.last={i:S.hist.length-1,line:talk(S.hist.at(-1))};if(S.champ)S.last.champ=champTalk(S.champ);save();render();sayResult(S.hist.at(-1))}
   else if(t.id==='more'){S.champ=null;S.tgt=Math.ceil((stats(curNight())[0]||{Pts:0}).Pts)+10;save();render()}
@@ -708,7 +717,6 @@ document.addEventListener('change',e=>{
   if(e.target.dataset.mses!=null){const m=S.hist[+e.target.dataset.mses];let v=e.target.value;
     if(v==='__new'){v='n'+Date.now().toString(36);S.sessions.push({id:v,name:'Night '+(S.sessions.length+1),date:today()})}
     m.ses=v;S.sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);save();render();return}
-  if(e.target.id==='tlg'){S.tedl=e.target.value;renderTed();return}
   if(e.target.dataset.tst!=null){const n=e.target.dataset.tst,v=+e.target.value;S.tov=S.tov||{};const o=S.tov[n]||(S.tov[n]={});
     const tm=POOL.find(x=>x.n===n);if(tm&&tm.mine){S.myt.find(x=>x.n===n).s=v;delete o.s}else o.s=v===BASE[n]?undefined:v;
     applyTeams();save();render();return}
@@ -726,17 +734,17 @@ document.addEventListener('change',e=>{
   const k=document.getElementById('c'+i+'k');k.placeholder=t?'auto: ×'+MULT[t.s]:'auto from stars';});
 document.addEventListener('input',e=>{if(!['g0','g1','mn'].includes(e.target.id))return;
   const a=document.getElementById('g0').value,b=document.getElementById('g1').value,ea=document.getElementById('early');
-  const gd=a!==''&&b!==''?Math.abs(a-b):0;ea.hidden=gd!==4;
-  const mn=+document.getElementById('mn').value;document.getElementById('tfx').textContent=gd===4&&mn>=1&&mn<=90?`Speed factor ×${+(1+(90-mn)/90).toFixed(2)}`:'';
-  document.getElementById('msg').textContent=gd>4?'Max lead is 4 — the match ends there.':'';preview();
+  const gd=a!==''&&b!==''?Math.abs(a-b):0;ea.hidden=!(R4()&&gd===4);
+  const mn=+document.getElementById('mn').value;document.getElementById('tfx').textContent=R4()&&gd===4&&mn>=1&&mn<=90?`Speed factor ×${+(1+(90-mn)/90).toFixed(2)}`:'';
+  document.getElementById('msg').textContent=R4()&&gd>4?'Max lead is 4 — the match ends there.':'';preview();
   if(S.cur){S.cur.draft={g0:a,g1:b,mn:document.getElementById('mn').value};clearTimeout(DT);DT=setTimeout(()=>save(true),700)}});
 let DT=null;
 function preview(){const pv=document.getElementById('pv');if(!pv||!S.cur)return;
   const a=document.getElementById('g0').value,b=document.getElementById('g1').value;
   if(a===''||b===''){pv.innerHTML=S.cur.sides.map(sd=>`<div>${sd.ps.map(esc).join(' & ')}<b>–</b>enter score</div>`).join('');return}
   const gd=Math.abs(a-b),mn=Math.round(+document.getElementById('mn').value);
-  const m={g:[+a,+b],sides:S.cur.sides,rd:true,min:gd===4&&mn>=1&&mn<=90?mn:0};
-  pv.innerHTML=S.cur.sides.map((sd,i)=>{const p=gd>4?0:ptsFor(m,i);return `<div class="${p>0?'up':''}">${sd.ps.map(esc).join(' & ')}<b>+${+p.toFixed(1)}</b>each${gd===4&&!m.min&&p>0?' · add minute for speed bonus':''}</div>`}).join('')}
+  const m={g:[+a,+b],sides:S.cur.sides,rd:true,min:R4()&&gd===4&&mn>=1&&mn<=90?mn:0};
+  pv.innerHTML=S.cur.sides.map((sd,i)=>{const p=R4()&&gd>4?0:ptsFor(m,i);return `<div class="${p>0?'up':''}">${sd.ps.map(esc).join(' & ')}<b>+${+p.toFixed(1)}</b>each${R4()&&gd===4&&!m.min&&p>0?' · add minute for speed bonus':''}</div>`}).join('')}
 document.getElementById('tgt').addEventListener('change',e=>{S.tgt=Math.max(5,+e.target.value||20);const st=stats(curNight());
   S.champ=st[0]&&st[0].Pts>=S.tgt&&st[0].Pts>(st[1]?.Pts??0)?st[0].p:null;save();render()});
 render();
@@ -745,7 +753,7 @@ const saveLeagues=()=>{LS('hd_leagues',JSON.stringify(LEAGUES))};
 const newCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(8));r.forEach((x,i)=>{c+=A[x%A.length];if(i===3)c+='-'});return c};
 const normCode=c=>c.trim().toUpperCase().replace(/\s+/g,'');
 function renderGate(){const g=document.getElementById('glist');
-  g.innerHTML=LEAGUES.length?'<h2>Your leagues</h2>'+LEAGUES.map((l,i)=>`<div class="glg"><button data-lopen="${i}" class="${l.code===CUR?'on':''}">${esc(l.name)}${l.code===CUR?' · open':''}</button><button data-lforget="${i}" style="flex:0 0 auto" aria-label="Remove ${esc(l.name)} from this phone">✕</button></div>`).join(''):'';
+  g.innerHTML=LEAGUES.length?'<h2>🏟️ Your leagues</h2>'+LEAGUES.map((l,i)=>`<div class="glg"><button data-lopen="${i}" class="${l.code===CUR?'on':''}">${esc(l.name)}${l.code===CUR?' · open':''}</button><button data-lforget="${i}" style="flex:0 0 auto" aria-label="Remove ${esc(l.name)} from this phone">✕</button></div>`).join(''):'';
   document.getElementById('gclose').hidden=!CUR}
 function showGate(msg){renderGate();const g=document.getElementById('gate');g.hidden=false;document.getElementById('gmsg').textContent=msg||''}
 let UNSUB=null;
@@ -760,13 +768,16 @@ function connect(code,mode,init){const F=window.FB;if(!F){setSync('Loading…');
     if(snap.metadata.hasPendingWrites)return;
     const d=snap.exists?snap.data():null,fresh=!snap.metadata.fromCache;
     if(fresh)clearTimeout(tm);
-    if(d&&d.moved){if(fresh){forget(code);showGate('This league’s code was changed. Ask your admin for the new code.')}return}
+    if(d&&d.moved){if(fresh){const L1=LEAGUES.find(l=>l.code===code);if(L1&&L1.legacy){L1.code=MAIN;delete L1.legacy;saveLeagues();CUR=null;connect(MAIN,'open');return}
+      forget(code);showGate('This league’s code was changed. Ask your admin for the new code.')}return}
     if(mode==='create'&&first&&fresh&&d){first=false;forget(code);showGate('That code is already used by another league — choose a different one.');return}
     if(d&&d.s&&Array.isArray(d.s.hist)){
       if(fresh){document.getElementById('gate').hidden=true;const L1=LEAGUES.find(l=>l.code===code);const nm=d.s.lname||(L1&&L1.name)||'League';
         if(!L1)LEAGUES.push({code,name:nm});else L1.name=nm;saveLeagues()}
       const inc=JSON.stringify(d.s);
       if(inc!==JSON.stringify(S)){S=JSON.parse(inc);fix();applyTeams();LASTJ=JSON.stringify(S);LS(sKey(),inc);render();setLgTitle()}
+      if(fresh&&code===MAIN&&(!S.adminHash||!S.lname||S.lname==='Our league')){if(!S.adminHash)S.adminHash=MAIN_ADM;if(!S.lname||S.lname==='Our league')S.lname='OG league';
+        const L1=LEAGUES.find(l=>l.code===MAIN);if(L1){L1.name=S.lname;saveLeagues()}save(true);render();setLgTitle()}
       if(fresh)setSync('✓ Saved online')}
     else if(fresh&&first){first=false;
       if(mode==='create'||(mode==='open'&&(LEAGUES.find(l=>l.code===code)||{}).legacy)){document.getElementById('gate').hidden=true;pushDb();
@@ -808,12 +819,23 @@ document.addEventListener('click',e=>{const t=e.target;
     }).catch(()=>{m.textContent='Couldn’t change the code — check your internet and try again.'});return}
 });
 document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.rule){const v=t.checked;if(!isAdmin()){t.checked=!v;askAdmin(()=>{t.checked=v;t.dispatchEvent(new Event('change',{bubbles:true}))});return}
+    S.rule4=v;save();render();return}
   if(t.dataset.fac){const k=t.dataset.fac,v=t.checked;if(!isAdmin()){t.checked=!v;askAdmin(()=>{t.checked=v;t.dispatchEvent(new Event('change',{bubbles:true}))});return}
     S.fac=Object.assign({},FAC(),{[k]:v});save();render();return}
-  if(t.dataset.prt!=null){const n=t.dataset.prt,v=+t.value;if(!isAdmin()){t.value=PRT(n);askAdmin(()=>{t.value=v;t.dispatchEvent(new Event('change',{bubbles:true}))});return}
-    S.prt=Object.assign({},S.prt||{},{[n]:v});save();render();return}
 });
-if(CUR&&LEAGUES.some(l=>l.code===CUR))connect(CUR,'open');else{CUR=null;showGate()}
+// one-time: the original league (opened with the old Firebase PIN) moves to code MARO
+const MAIN='MARO',MAIN_ADM='75c9f58adef68e2be0f13cb116fdeedefcf259df6d3c990d142e3d55b529d1bb';
+function moveLegacy(old,done){const F=window.FB;if(!F){setTimeout(()=>moveLegacy(old,done),300);return}
+  setSync('Moving your league to code '+MAIN+'…');
+  const once=(code,cb)=>{let u=null,fired=false;u=F.room(code).doc().onSnapshot(sn=>{if(fired||sn.metadata.fromCache)return;fired=true;setTimeout(()=>u&&u(),0);cb(sn.exists?sn.data():null)},()=>{if(!fired){fired=true;cb(undefined)}})};
+  once(MAIN,dm=>{if(dm&&dm.s){done();return}
+    once(old,dold=>{const data=dold&&dold.s?dold.s:JSON.parse(JSON.stringify(S));if(!data.adminHash)data.adminHash=MAIN_ADM;if(!data.lname||data.lname==='Our league')data.lname='OG league';
+      F.room(MAIN).doc().set({s:JSON.parse(JSON.stringify(data)),at:Date.now()}).then(()=>dold&&dold.s?F.room(old).doc().set({moved:true,at:Date.now()}):null).then(done).catch(()=>{setSync('Couldn’t move the league yet — will try again next time');connect(old,'open')})})})}
+{const L0=LEAGUES.find(l=>l.legacy&&l.code!==MAIN);
+ if(L0){const old=L0.code;moveLegacy(old,()=>{const c=LS('hd_s_'+old),a=LS('hd_admin_'+old);L0.code=MAIN;delete L0.legacy;saveLeagues();if(c)LS('hd_s_'+MAIN,c);if(a)LS('hd_admin_'+MAIN,a);LS('hd_s_'+old,null);
+   if(CUR===old){CUR=null;LS('hd_cur',MAIN)}connect(MAIN,'open')})}
+ else if(CUR&&LEAGUES.some(l=>l.code===CUR))connect(CUR,'open');else{CUR=null;showGate()}}
 // ---- pages
 function go(p){if(!['play','table','matches','stats','settings'].includes(p))p='play';document.body.dataset.pg=p;
   document.querySelectorAll('nav.tabs5 a').forEach(a=>a.classList.toggle('on',a.dataset.go===p));window.scrollTo(0,0)}
