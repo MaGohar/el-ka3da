@@ -756,10 +756,10 @@ function renderGate(){const g=document.getElementById('glist');
   g.innerHTML=LEAGUES.length?'<h2>🏟️ Your leagues</h2>'+LEAGUES.map((l,i)=>`<div class="glg"><button data-lopen="${i}" class="${l.code===CUR?'on':''}">${esc(l.name)}${l.code===CUR?' · open':''}</button><button data-lforget="${i}" style="flex:0 0 auto" aria-label="Remove ${esc(l.name)} from this phone">✕</button></div>`).join(''):'';
   document.getElementById('gclose').hidden=!CUR}
 function showGate(msg){renderGate();const g=document.getElementById('gate');g.hidden=false;document.getElementById('gmsg').textContent=msg||''}
-let UNSUB=null;
+let UNSUB=null,moving=false;
 function setLgTitle(){const b=document.getElementById('lgbtn');if(b)b.textContent=(S.lname||(LEAGUES.find(l=>l.code===CUR)||{}).name||'Hat El Dera3')+' ▾'}
 // mode: 'open' (saved league), 'join' (typed code, must exist), 'create' (new league, write it)
-function connect(code,mode,init){const F=window.FB;if(!F){setSync('Loading…');setTimeout(()=>connect(code,mode,init),300);return}
+function connect(code,mode,init,alt){const F=window.FB;if(!F){setSync('Loading…');setTimeout(()=>connect(code,mode,init,alt),300);return}
   if(UNSUB)UNSUB();UNSUB=null;
   if(code!==CUR){CUR=code;LS('hd_cur',code);let c=null;try{c=JSON.parse(LS(sKey())||'null')}catch(e){}
     S=init||c||blank([]);fix();applyTeams();UNDO=[];LASTJ=JSON.stringify(S);updUndo();render()}
@@ -768,12 +768,14 @@ function connect(code,mode,init){const F=window.FB;if(!F){setSync('Loading…');
     if(snap.metadata.hasPendingWrites)return;
     const d=snap.exists?snap.data():null,fresh=!snap.metadata.fromCache;
     if(fresh)clearTimeout(tm);
-    if(d&&d.moved){if(fresh){const L1=LEAGUES.find(l=>l.code===code);if(L1&&L1.legacy){L1.code=MAIN;delete L1.legacy;saveLeagues();CUR=null;connect(MAIN,'open');return}
-      forget(code);showGate('This league’s code was changed. Ask your admin for the new code.')}return}
+    if(d&&d.moved){if(fresh){LEAGUES=LEAGUES.filter(l=>l.code!==code);if(!LEAGUES.some(l=>l.code===MAIN))LEAGUES.push({code:MAIN,name:'OG league'});saveLeagues();
+      LS('hd_s_'+code,null);if(UNSUB)UNSUB();UNSUB=null;CUR=null;connect(MAIN,'open')}return}
     if(mode==='create'&&first&&fresh&&d){first=false;forget(code);showGate('That code is already used by another league — choose a different one.');return}
     if(d&&d.s&&Array.isArray(d.s.hist)){
       if(fresh){document.getElementById('gate').hidden=true;const L1=LEAGUES.find(l=>l.code===code);const nm=d.s.lname||(L1&&L1.name)||'League';
-        if(!L1)LEAGUES.push({code,name:nm});else L1.name=nm;saveLeagues()}
+        if(!L1)LEAGUES.push({code,name:nm});else L1.name=nm;saveLeagues();
+        // the original league (from the old PIN) has no league name yet → move it to MARO
+        if(!d.s.lname&&code!==MAIN&&!moving){moving=true;const L2=LEAGUES.find(l=>l.code===code);L2.legacy=1;saveLeagues();LS(sKey(),JSON.stringify(d.s));startMove(L2)}}
       const inc=JSON.stringify(d.s);
       if(inc!==JSON.stringify(S)){S=JSON.parse(inc);fix();applyTeams();LASTJ=JSON.stringify(S);LS(sKey(),inc);render();setLgTitle()}
       if(fresh&&code===MAIN&&(!S.adminHash||!S.lname||S.lname==='Our league')){if(!S.adminHash)S.adminHash=MAIN_ADM;if(!S.lname||S.lname==='Our league')S.lname='OG league';
@@ -783,12 +785,12 @@ function connect(code,mode,init){const F=window.FB;if(!F){setSync('Loading…');
       if(mode==='create'||(mode==='open'&&(LEAGUES.find(l=>l.code===code)||{}).legacy)){document.getElementById('gate').hidden=true;pushDb();
         const L1=LEAGUES.find(l=>l.code===code);if(L1&&L1.pending){delete L1.pending;saveLeagues()}
         if(mode==='create'){go('settings');setTimeout(()=>{document.getElementById('lgmsg').textContent='✓ League created. Share this code with the group: '+code},50)}}
-      else{forget(code,true);showGate('No league found with that code. Check it and try again.')}}
-  },e=>{clearTimeout(tm);if(e&&e.code==='permission-denied'){forget(code,true);showGate('That code isn’t allowed. Codes need at least 4 characters.')}else setSync('Online sync stopped — saved on this device. Reopen the app to retry.')})}
+      else{forget(code,true);if(alt&&alt!==code){connect(alt,'join');return}showGate('No league found with that code. Check it and try again.')}}
+  },e=>{clearTimeout(tm);if(e&&e.code==='permission-denied'){forget(code,true);if(alt&&alt!==code){connect(alt,'join');return}showGate('That code isn’t allowed. Codes need at least 4 characters.')}else setSync('Online sync stopped — saved on this device. Reopen the app to retry.')})}
 function forget(code,onlyIfUnsaved){if(onlyIfUnsaved&&LEAGUES.some(l=>l.code===code&&!l.pending))return;
   LEAGUES=LEAGUES.filter(l=>l.code!==code);saveLeagues();LS('hd_s_'+code,null);if(CUR===code){CUR=null;LS('hd_cur',null);if(UNSUB)UNSUB();UNSUB=null;DB=null}}
-document.getElementById('gok').addEventListener('click',()=>{const c=normCode(document.getElementById('gpin').value);if(c.length<4){document.getElementById('gmsg').textContent='Type the league code (at least 4 characters).';return}
-  document.getElementById('gmsg').textContent='Checking…';connect(c,'join')});
+document.getElementById('gok').addEventListener('click',()=>{const raw=document.getElementById('gpin').value.trim(),c=normCode(raw);if(c.length<4){document.getElementById('gmsg').textContent='Type the league code (at least 4 characters).';return}
+  document.getElementById('gmsg').textContent='Checking…';if(raw!==c)connect(raw,'join',null,c);else connect(c,'join')});
 document.getElementById('gnew').addEventListener('click',async()=>{const nm=document.getElementById('gname').value.trim().slice(0,30),pw=document.getElementById('gadm').value,m=document.getElementById('gmsg');
   if(!nm){m.textContent='Give the league a name.';return}if(pw.length<4){m.textContent='Choose an admin password (at least 4 characters).';return}
   const pl=document.getElementById('gpl').value.split(',').map(x=>x.trim().slice(0,24)).filter(Boolean);
@@ -832,9 +834,11 @@ function moveLegacy(old,done){const F=window.FB;if(!F){setTimeout(()=>moveLegacy
   once(MAIN,dm=>{if(dm&&dm.s){done();return}
     once(old,dold=>{const data=dold&&dold.s?dold.s:JSON.parse(JSON.stringify(S));if(!data.adminHash)data.adminHash=MAIN_ADM;if(!data.lname||data.lname==='Our league')data.lname='OG league';
       F.room(MAIN).doc().set({s:JSON.parse(JSON.stringify(data)),at:Date.now()}).then(()=>dold&&dold.s?F.room(old).doc().set({moved:true,at:Date.now()}):null).then(done).catch(()=>{setSync('Couldn’t move the league yet — will try again next time');connect(old,'open')})})})}
+function startMove(L0){const old=L0.code;moveLegacy(old,()=>{const c=LS('hd_s_'+old),a=LS('hd_admin_'+old);L0.code=MAIN;L0.name='OG league';delete L0.legacy;
+   LEAGUES=LEAGUES.filter((l,i,arr)=>arr.findIndex(x=>x.code===l.code)===i);saveLeagues();if(c)LS('hd_s_'+MAIN,c);if(a)LS('hd_admin_'+MAIN,a);LS('hd_s_'+old,null);
+   if(UNSUB)UNSUB();UNSUB=null;CUR=null;LS('hd_cur',MAIN);connect(MAIN,'open')})}
 {const L0=LEAGUES.find(l=>l.legacy&&l.code!==MAIN);
- if(L0){const old=L0.code;moveLegacy(old,()=>{const c=LS('hd_s_'+old),a=LS('hd_admin_'+old);L0.code=MAIN;delete L0.legacy;saveLeagues();if(c)LS('hd_s_'+MAIN,c);if(a)LS('hd_admin_'+MAIN,a);LS('hd_s_'+old,null);
-   if(CUR===old){CUR=null;LS('hd_cur',MAIN)}connect(MAIN,'open')})}
+ if(L0)startMove(L0)
  else if(CUR&&LEAGUES.some(l=>l.code===CUR))connect(CUR,'open');else{CUR=null;showGate()}}
 // ---- pages
 function go(p){if(!['play','table','matches','stats','settings'].includes(p))p='play';document.body.dataset.pg=p;
