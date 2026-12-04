@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body data-pg="play">
-<div class="topbar"><b>Hat El Dera3</b><small id="sync2"></small></div>
+<div class="topbar"><button id="lgbtn" style="min-height:40px;background:none;border:0;padding:0;font:800 22px 'Saira Condensed',sans-serif;color:var(--ink);text-align:left">Hat El Dera3 ▾</button><small id="sync2"></small></div>
 
 <style>
 header{background:repeating-linear-gradient(90deg,#0e3322 0 80px,#0b2a1c 80px 160px);border-bottom:4px solid var(--acc)}
@@ -89,15 +89,26 @@ nav.tabs5 a span{font-size:22px;line-height:1}
 nav.tabs5 a.on{color:var(--acc)}
 #gate{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #gate[hidden]{display:none}
-#gate .box{width:min(380px,100%);text-align:center}
+#gate{overflow:auto;align-items:flex-start}
+#gate .box{width:min(380px,100%);text-align:center;padding:20px 0 40px}
+.glg{display:flex;gap:8px;margin-top:8px}.glg button{flex:1;min-height:52px;text-align:left}.glg .on{border-color:var(--acc);color:var(--acc)}
 #gate input{width:100%;min-height:52px;font-size:22px;text-align:center;border-radius:12px;border:1px solid var(--line);background:#000;color:var(--acc);margin:14px 0;letter-spacing:.1em}
 #undoAll{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;background:var(--acc);color:#1a1a00;border-color:var(--acc);box-shadow:0 8px 24px #0008;border-radius:999px;padding:0 18px}
 #undoAll[hidden]{display:none}
 </style>
 <button id="undoAll" hidden>↩ Undo</button>
 <nav class="tabs5" aria-label="Pages"><a href="#play" data-go="play"><span>⚽</span>Play</a><a href="#table" data-go="table"><span>🏆</span>Table</a><a href="#matches" data-go="matches"><span>📋</span>Matches</a><a href="#stats" data-go="stats"><span>📊</span>Stats</a><a href="#settings" data-go="settings"><span>⚙️</span>Settings</a></nav>
-<div id="gate" hidden><div class="box"><h1 style="font-size:40px">هات الدراع</h1><p class="out">Enter your group PIN to open the tournament.</p>
-<input id="gpin" type="password" autocomplete="off" aria-label="Group PIN"><button class="pri" id="gok" style="width:100%;min-height:52px">Open</button><p class="out" id="gmsg"></p></div></div>
+<div id="gate" hidden><div class="box"><h1 style="font-size:40px">هات الدراع</h1>
+<div id="glist"></div>
+<h2 style="margin-top:18px">Join a league</h2><p class="out" style="margin:0">Type the league code your admin gave you.</p>
+<input id="gpin" autocomplete="off" autocapitalize="characters" aria-label="League code" placeholder="League code"><button class="pri" id="gok" style="width:100%;min-height:52px">Join</button>
+<h2 style="margin-top:22px">Create a new league</h2>
+<input id="gname" maxlength="30" placeholder="League name (e.g. Work friends)" aria-label="League name" style="font-size:18px;letter-spacing:0">
+<input id="gcode" maxlength="40" autocapitalize="characters" placeholder="League code you want (optional, e.g. KARIM)" aria-label="League code" style="font-size:18px;letter-spacing:0">
+<input id="gadm" type="password" autocomplete="new-password" placeholder="Admin password for this league" aria-label="Admin password" style="font-size:18px;letter-spacing:0">
+<input id="gpl" placeholder="Players, comma separated (optional)" aria-label="Players" style="font-size:16px;letter-spacing:0">
+<button id="gnew" style="width:100%;min-height:52px">Create league</button>
+<p class="out" id="gmsg"></p><button id="gclose" hidden style="width:100%;margin-top:6px">Back</button></div></div>
 <div id="pk" hidden role="dialog" aria-label="Team reveal"><button class="skip" id="skp">Skip ⏭</button><div class="for" id="pkfor"></div>
 <div id="pks"></div><div class="st" id="pkl"></div><div class="st" id="pkn"></div><div class="st" id="pkb"></div><div class="tip">Tap to speed up</div></div>
 
@@ -124,10 +135,25 @@ h2{font-size:32px;margin-bottom:8px}
 .pk{border-radius:999px;min-height:40px}.pk.on{background:var(--acc);color:#1a1a00;border-color:var(--acc)}
 .pchip{display:flex;align-items:center;gap:8px;background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px;font-weight:600}
 .pchip button{min-height:36px;border-radius:999px;background:var(--acc);color:#1a1a00;border-color:var(--acc);font-size:14px}
-.pchip.off{opacity:.6}.pchip.off button{background:transparent;color:var(--mut);border-color:var(--line)}
+.pchip.off{opacity:.6}
+.prs{min-height:36px;font-size:14px;border-radius:999px;border:1px solid var(--line);background:#0b2a1c;color:var(--acc);padding:0 4px}.pchip.off button{background:transparent;color:var(--mut);border-color:var(--line)}
 .padd{display:flex;gap:8px;margin-top:12px;max-width:420px}
 @media(max-width:600px){.cust{grid-template-columns:1fr}}
 </style>
+<section class="band" data-pg="settings"><h2>🏟️ League</h2><div id="lgbox"></div><p class="out" id="lgmsg"></p></section>
+<section class="band" data-pg="settings"><h2>🧮 Scoring factors</h2><p class="out" style="margin-top:0">Choose which factors count in the points. Changing them recalculates every match. Admin only.</p>
+<div class="facs" id="facs"></div></section>
+<style>.facs{display:grid;gap:8px}.facs label{display:flex;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px}
+.facs input{width:22px;height:22px;accent-color:#ffe14a;flex:none}.facs small{display:block;color:var(--mut)}
+#lgbox .code{font:800 28px "Saira Condensed",sans-serif;color:var(--acc);letter-spacing:.06em}</style>
+<section class="band" data-pg="settings"><h2>🔒 Admin password</h2>
+<p class="out" style="margin-top:0">Only the admin can delete or move results: Undo last result, ↩ Undo of a saved result, moving a match to another night, New tournament, Paste data in and Delete night.</p>
+<div id="admbox"></div><p class="out" id="admmsg"></p></section>
+<div id="adm" hidden role="dialog" aria-label="Admin password"><div class="sheet"><h2>Admin only</h2><p class="out">Enter the admin password to change saved results.</p>
+<input id="admpw" type="password" autocomplete="current-password" aria-label="Admin password"><div class="acts"><button class="pri" id="admok">Unlock</button><button id="admno">Cancel</button></div><p class="out" id="admerr"></p></div></div>
+<style>#adm{position:fixed;inset:0;z-index:55;background:#000b;display:flex;align-items:center;justify-content:center;padding:20px}
+#adm .sheet{background:var(--bg);border:1px solid var(--acc);border-radius:18px;padding:20px;width:min(380px,100%)}
+#adm input,#admbox input{width:100%;min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:#000;color:var(--acc);padding:0 12px;margin:8px 0}</style>
 <section class="band" data-pg="settings"><h2>Players tonight</h2><p class="out" style="margin-top:0">Tap Playing/On hold to switch a player — they won’t be drawn until you tap again. Add anyone who turns up late.</p>
 <div class="plist" id="plist"></div>
 <div class="padd"><input id="pname" maxlength="24" placeholder="New player name" aria-label="New player name"><button id="padd">Add</button></div><p class="out" id="pmsg"></p></section>
@@ -148,7 +174,8 @@ h2{font-size:32px;margin-bottom:8px}
 #prof .sheet{background:var(--bg);border:1px solid var(--line);border-radius:20px 20px 0 0;width:min(560px,100%);max-height:88vh;overflow:auto;padding:20px max(16px,4vw) calc(20px + env(safe-area-inset-bottom))}
 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
 .pg div{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px}
-.pg small{display:block}.pg b{font-size:17px}
+.pg small{display:block}
+.tier{width:100%;margin-top:6px;font-size:15px}.tier td,.tier th{padding:6px 4px}.tier td:first-child{color:var(--acc);letter-spacing:1px}.pg b{font-size:17px}
 </style>
 <style>.nchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.nchips button{min-height:40px;border-radius:999px}.nchips .on{background:var(--acc);color:#1a1a00;border-color:var(--acc)}
 .nren{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.nren input{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 10px}</style>
@@ -262,15 +289,22 @@ const RG=(sides,i)=>Math.min(2,Math.max(0.25,1+0.25*(sides[1-i].t.s-sides[i].t.s
 // lone-wolf factor: in 2v1 the solo player's points ×1.5, the pair's ×0.75
 const SZ=(sides,i)=>{const a=sides[i].ps.length,b=sides[1-i].ps.length;return a<b?1.5:a>b?0.75:1};
 const FMT={'2v2':[2,2],'2v1':[2,1],'1v1':[1,1]};const fmtN=()=>FMT[S.fmt||'2v2'];const need=()=>fmtN()[0]+fmtN()[1];
-const ptsFor=(m,i)=>{const d=(m.g[0]-m.g[1])*(i?-1:1),k=K(m.sides[i])*RG(m.sides,i)*SZ(m.sides,i);return d>0?d*k*tf(m):d===0?k:0};
+// scoring factors the admin can switch on/off (Settings → Scoring factors)
+const FAC0={bonus:true,gap:true,speed:true,wolf:true,pr:false};
+const FAC=()=>Object.assign({},FAC0,(typeof S!=='undefined'&&S&&S.fac)||{});
+// player-rating factor: 1 + 0.2 × (opponents' average stars − own side's average stars), between ×0.4 and ×2
+const PRT=n=>(typeof S!=='undefined'&&S&&S.prt&&S.prt[n])||3;
+const avgR=ps=>ps.reduce((a,p)=>a+PRT(p),0)/ps.length;
+const PRF=(sides,i)=>Math.min(2,Math.max(0.4,1+0.2*(avgR(sides[1-i].ps)-avgR(sides[i].ps))));
+const ptsFor=(m,i)=>{const f=FAC(),d=(m.g[0]-m.g[1])*(i?-1:1),k=(f.bonus?K(m.sides[i]):1)*(f.gap?RG(m.sides,i):1)*(f.wolf?SZ(m.sides,i):1)*(f.pr?PRF(m.sides,i):1);return d>0?d*k*(f.speed?tf(m):1):d===0?k:0};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S;
-const blank=()=>({hist:[],cur:null,tgt:20,champ:null,mode:'random',players:PL0.map(n=>({n,on:true}))});
+const blank=(pl)=>({hist:[],cur:null,tgt:20,champ:null,mode:'random',players:(pl||PL0).map(n=>({n,on:true}))});
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fix=()=>{if(!S.players)S.players=PL0.map(n=>({n,on:true}));if(!S.mode)S.mode='random';
-  if(!S.sessions){S.sessions=[{id:'n1',name:'Night 1',date:S.hist.length?'2026-12-03':today()}];S.ses='n1';S.hist.forEach(m=>{if(!m.ses)m.ses='n1'})}
+  if(!S.sessions){S.sessions=[{id:'n1',name:'Night 1',date:S.hist.length&&S.hist[0].ses==='n1'?'2026-12-03':today()}];S.ses='n1';S.hist.forEach(m=>{if(!m.ses)m.ses='n1'})}
   if(!S.ses)S.ses=S.sessions.at(-1).id;if(!S.tview)S.tview='cur'};
 const counted=m=>!m.fr;
 const curNight=()=>S.hist.filter(m=>m.ses===S.ses&&counted(m));
@@ -279,7 +313,15 @@ const viewHist=()=>S.hist.filter(m=>counted(m)&&(S.tview==='all'||m.ses===viewId
 const sesName=id=>{const x=S.sessions.find(z=>z.id===id);return x?x.name+' ('+x.date+')':''};
 const ALL=()=>S.players.map(p=>p.n);const ON=()=>S.players.filter(p=>p.on).map(p=>p.n);
 const SEED={"champ":null,"cur":null,"edit":false,"fmt":"2v1","friendly":false,"hist":[{"g":[5,7],"min":0,"out":["Marwan","Nakeeb","Nasser"],"ses":"n1","sides":[{"k":2,"ps":["Kimz","Zbaota"],"t":{"l":"Serie A - Italy","n":"Como","s":4}},{"k":4.5,"ps":["Joe","Sya7"],"t":{"l":"A-League - Australia","n":"Melbourne City","s":1.5}}]},{"g":[6,2],"min":47,"out":["Sya7","Kimz","Zbaota"],"ses":"n1","sides":[{"k":1,"ps":["Marwan","Joe"],"t":{"l":"LaLiga - Spain","n":"Barcelona","s":5}},{"k":1,"ps":["Nakeeb","Nasser"],"t":{"l":"LaLiga - Spain","n":"Real Madrid","s":5}}]},{"g":[7,3],"min":57,"out":["Marwan","Zbaota","Joe"],"ses":"n1","sides":[{"k":2,"ps":["Nakeeb","Sya7"],"t":{"l":"National team - International","n":"Switzerland","s":4}},{"k":2,"ps":["Nasser","Kimz"],"t":{"l":"LaLiga - Spain","n":"Osasuna","s":4}}]},{"g":[0,4],"min":27,"out":["Nakeeb","Kimz","Sya7"],"ses":"n1","sides":[{"k":2.5,"ps":["Marwan","Zbaota"],"t":{"l":"EFL Championship & lower - England","n":"Wrexham","s":3.5}},{"k":1,"ps":["Joe","Nasser"],"t":{"l":"LaLiga - Spain","n":"Barcelona","s":5}}]},{"g":[2,6],"min":44,"out":["Kimz","Nasser","Joe"],"ses":"n1","sides":[{"k":2,"ps":["Nakeeb","Zbaota"],"t":{"l":"Premier League - England","n":"Crystal Palace","s":4}},{"k":2,"ps":["Sya7","Marwan"],"t":{"l":"Liga Portugal - Portugal","n":"Braga","s":4}}]},{"g":[5,1],"min":34,"out":["Nakeeb","Nasser","Zbaota"],"ses":"n1","sides":[{"k":2,"ps":["Joe","Sya7"],"t":{"l":"National team - International","n":"Japan","s":4}},{"k":2,"ps":["Marwan","Kimz"],"t":{"l":"LaLiga - Spain","n":"Getafe","s":4}}]},{"g":[4,0],"min":35,"out":["Marwan","Joe","Sya7"],"ses":"n1","sides":[{"k":1.5,"ps":["Zbaota","Nasser"],"t":{"l":"Serie A - Italy","n":"Roma","s":4.5}},{"k":2.5,"ps":["Nakeeb","Kimz"],"t":{"l":"National team - International","n":"Ghana","s":3.5}}]},{"g":[2,6],"min":65,"out":["Zbaota","Nasser","Joe"],"rd":true,"ses":"n1","sides":[{"k":1,"ps":["Sya7","Kimz"],"t":{"l":"National team - International","n":"Italy","s":5}},{"k":2.5,"ps":["Marwan","Nakeeb"],"t":{"l":"Liga Profesional - Argentina","n":"Racing Club","s":3.5}}]},{"g":[10,13],"min":0,"out":["Nakeeb","Marwan"],"rd":true,"ses":"n1","sides":[{"k":2,"ps":["Zbaota","Kimz"],"t":{"l":"Liga Portugal - Portugal","n":"Braga","s":4}},{"k":2.5,"ps":["Sya7","Joe"],"t":{"l":"National team - International","n":"New Zealand","s":3.5}}]},{"g":[5,1],"min":19,"out":[],"rd":true,"ses":"n1","sides":[{"k":2,"ps":["Marwan","Nakeeb"],"t":{"l":"National team - International","n":"Norway","s":4}},{"k":2,"ps":["Kimz","Sya7"],"t":{"l":"Premier League - England","n":"Wolves","s":4}}]},{"g":[13,10],"min":0,"out":[],"rd":true,"ses":"n1","sides":[{"k":2,"ps":["Kimz","Nakeeb"],"t":{"l":"LaLiga - Spain","n":"Girona","s":4}},{"k":2.5,"ps":["Sya7","Marwan"],"t":{"l":"National team - International","n":"New Zealand","s":3.5}}]},{"g":[5,9],"min":82,"out":[],"rd":true,"ses":"n1","sides":[{"k":1.5,"ps":["Marwan","Kimz"],"t":{"l":"Premier League - England","n":"Man United","s":4.5}},{"k":1.5,"ps":["Nakeeb","Sya7"],"t":{"l":"Serie A - Italy","n":"Lazio","s":4.5}}]},{"g":[7,3],"min":85,"out":[],"rd":true,"ses":"n1","sides":[{"k":2.5,"ps":["Nakeeb","Marwan"],"t":{"l":"Scottish Premiership - Scotland","n":"Celtic","s":3.5}},{"k":4.5,"ps":["Kimz","Sya7"],"t":{"l":"EFL Championship & lower - England","n":"Port Vale","s":1.5}}]},{"fr":false,"g":[9,9],"min":0,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":2.5,"ps":["Tayeb"],"t":{"l":"National team - International","n":"Ghana","s":3.5}},{"k":1.5,"ps":["Sya7","Marwan"],"t":{"l":"Serie A - Italy","n":"Juventus","s":4.5}}]},{"fr":false,"g":[0,4],"min":19,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":2.5,"ps":["Tayeb","Sya7"],"t":{"l":"EFL Championship & lower - England","n":"Wrexham","s":3.5}},{"k":1,"ps":["Marwan"],"t":{"l":"National team - International","n":"Portugal","s":5}}]},{"fr":false,"g":[0,4],"min":15,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":3,"ps":["Sya7"],"t":{"l":"National team - International","n":"Finland","s":3}},{"k":2,"ps":["Marwan","Tayeb"],"t":{"l":"Premier League - England","n":"Brighton","s":4}}]},{"fr":false,"g":[4,8],"min":67,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":2,"ps":["Marwan","Sya7"],"t":{"l":"Saudi Pro League - Saudi Arabia","n":"Al Ittihad","s":4}},{"k":1,"ps":["Tayeb"],"t":{"l":"Bundesliga - Germany","n":"Bayern Munich","s":5}}]},{"fr":false,"g":[1,5],"min":62,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":3,"ps":["Tayeb","Sya7"],"t":{"l":"MLS - USA & Canada","n":"LA Galaxy","s":3}},{"k":2,"ps":["Marwan"],"t":{"l":"National team - International","n":"South Korea","s":4}}]},{"fr":false,"g":[9,5],"min":74,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":2,"ps":["Tayeb","Marwan"],"t":{"l":"LaLiga - Spain","n":"Sevilla","s":4}},{"k":1.5,"ps":["Sya7"],"t":{"l":"Premier League - England","n":"Tottenham","s":4.5}}]},{"fr":false,"g":[0,4],"min":31,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":4.5,"ps":["Tayeb"],"t":{"l":"A-League - Australia","n":"Wellington Phoenix","s":1.5}},{"k":2,"ps":["Sya7","Marwan"],"t":{"l":"National team - International","n":"Norway","s":4}}]},{"fr":false,"g":[6,2],"min":52,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":2.5,"ps":["Marwan"],"t":{"l":"National team - International","n":"Congo DR","s":3.5}},{"k":2,"ps":["Tayeb","Sya7"],"t":{"l":"Bundesliga - Germany","n":"RB Leipzig","s":4}}]},{"fr":false,"g":[3,7],"min":90,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":2,"ps":["Sya7"],"t":{"l":"Premier League - England","n":"Leeds","s":4}},{"k":2.5,"ps":["Tayeb","Marwan"],"t":{"l":"Pro League - Belgium","n":"Anderlecht","s":3.5}}]},{"fr":false,"g":[4,8],"min":55,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":3,"ps":["Sya7","Marwan"],"t":{"l":"MLS - USA & Canada","n":"LA Galaxy","s":3}},{"k":2.5,"ps":["Tayeb"],"t":{"l":"Liga Profesional - Argentina","n":"Racing Club","s":3.5}}]},{"fr":false,"g":[6,7],"min":0,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":2.5,"ps":["Sya7"],"t":{"l":"Scottish Premiership - Scotland","n":"Celtic","s":3.5}},{"k":3,"ps":["Marwan","Tayeb"],"t":{"l":"MLS - USA & Canada","n":"Toronto FC","s":3}}]},{"fr":false,"g":[6,2],"min":40,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":1,"ps":["Marwan"],"t":{"l":"LaLiga - Spain","n":"Real Madrid","s":5}},{"k":2,"ps":["Sya7","Tayeb"],"t":{"l":"Ligue 1 - France","n":"Lyon","s":4}}]},{"fr":false,"g":[5,1],"min":43,"out":[],"rd":true,"ses":"nmx9c5pf4","sides":[{"k":1.5,"ps":["Marwan","Sya7"],"t":{"l":"Premier League - England","n":"Chelsea","s":4.5}},{"k":2,"ps":["Tayeb"],"t":{"l":"Ligue 1 - France","n":"Rennes","s":4}}]}],"last":null,"mode":"random","natv":2,"pick":[],"players":[{"n":"Marwan","on":true},{"n":"Sya7","on":true},{"n":"Zbaota","on":false},{"n":"Joe","on":false},{"n":"Nakeeb","on":false},{"n":"Nasser","on":false},{"n":"Kimz","on":false},{"n":"Tayeb","on":true}],"rank":"ppm","ratev":4,"restv":1,"ses":"nmx9c5pf4","sessions":[{"date":"2026-12-03","id":"n1","name":"Night 1"},{"date":"2026-12-04","id":"nmx9c5pf4","name":"Night 2"}],"tgt":100,"tview":"all","voice":true};
-try{S=JSON.parse(localStorage.getItem('fc27n'))||JSON.parse(JSON.stringify(SEED))}catch(e){S=JSON.parse(JSON.stringify(SEED))}
+// ---- leagues on this device: [{code,name}], current code, data cached per league
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
+let LEAGUES=[];try{LEAGUES=JSON.parse(LS('hd_leagues')||'[]')}catch(e){}
+let CUR=LS('hd_cur');
+{const old=LS('hd_pin');if(old&&!LEAGUES.some(l=>l.code===old)){LEAGUES.push({code:old,name:'Our league',legacy:1});CUR=CUR||old;
+   const c=LS('fc27n');if(c)LS('hd_s_'+old,c);LS('hd_leagues',JSON.stringify(LEAGUES));LS('hd_cur',old)}}
+const sKey=()=>'hd_s_'+(CUR||'none');
+try{S=JSON.parse(LS(sKey())||'null')||(CUR&&LEAGUES.find(l=>l.code===CUR&&l.legacy)?JSON.parse(JSON.stringify(SEED)):null)}catch(e){S=null}
+if(!S)S=blank([]);
 fix();applyTeams();
 // one-time: re-rate all teams in saved matches to the latest ratings (FIFA Index sheet, Dec 4)
 function migrateNat(){if(S.ratev===4)return;const fixT=sd=>{const t=sd.t;if(!t||BASE[t.n]==null)return;
@@ -308,14 +350,14 @@ async function pushDb(){if(!DB)return;if(dbBusy){dbDirty=true;return}dbBusy=true
     setSync('Offline — saved on this device, will retry online…');clearTimeout(RTRY);RTRY=setTimeout(pushDb,5000);return}
   dbBusy=false;const n=new Date();setSync(`✓ Saved online at ${n.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} `)}
 let RTRY=null;window.addEventListener('online',()=>pushDb());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){try{localStorage.setItem('fc27n',JSON.stringify(S))}catch(e){}}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){try{localStorage.setItem(sKey(),JSON.stringify(S))}catch(e){}}});
 // undo: keep the last 30 states (this device, this visit); typing scores doesn't add steps
 let UNDO=[],LASTJ=JSON.stringify(S);
 const updUndo=()=>{const u=document.getElementById('undoAll');if(u)u.hidden=!UNDO.length};
 const save=draft=>{const j=JSON.stringify(S);if(draft!==true&&LASTJ&&j!==LASTJ){UNDO.push(LASTJ);if(UNDO.length>30)UNDO.shift()}LASTJ=j;
-  try{localStorage.setItem('fc27n',j)}catch(e){}pushDb();updUndo()};
-function undoStep(){if(!UNDO.length)return;skipAll();hush();S=JSON.parse(UNDO.pop());fix();applyTeams();LASTJ=JSON.stringify(S);
-  try{localStorage.setItem('fc27n',LASTJ)}catch(e){}pushDb();updUndo();render()}
+  try{localStorage.setItem(sKey(),j)}catch(e){}pushDb();updUndo()};
+function undoStep(){if(!UNDO.length)return;skipAll();hush();const ah=S.adminHash;S=JSON.parse(UNDO.pop());if(ah)S.adminHash=ah;else delete S.adminHash;fix();applyTeams();LASTJ=JSON.stringify(S);
+  try{localStorage.setItem(sKey(),LASTJ)}catch(e){}pushDb();updUndo();render()}
 const stars=s=>'★'.repeat(Math.floor(s))+(s%1?'½':'');
 // team overrides (your corrections): S.tov[name]={s,off}; your own teams: S.myt=[{n,s,l}]
 function applyTeams(){for(let i=POOL.length-1;i>=0;i--)if(POOL[i].mine)POOL.splice(i,1);
@@ -422,9 +464,10 @@ function renderH2H(){const a=document.getElementById('ha'),b=document.getElement
   <p class="out">As teammates: ${tw}W ${td}D ${tl}L</p>`}
 let PROF=null;
 function openProf(p){PROF=p;const H=viewHist(),me=stats(H).find(r=>r.p===p)||{P:0,W:0,D:0,L:0,GD:0,Pts:0};
-  const mate={},opp={},team={};let gf=0,ga=0,best=null,streak=0,bestStreak=0;
+  const mate={},opp={},team={},tier={};let gf=0,ga=0,best=null,streak=0,bestStreak=0;
   H.forEach(m=>{const i=m.sides.findIndex(s=>s.ps.includes(p));if(i<0)return;const sd=m.sides[i],o=m.sides[1-i],d=(m.g[0]-m.g[1])*(i?-1:1);
     gf+=m.g[i];ga+=m.g[1-i];team[sd.t.n]=(team[sd.t.n]||0)+1;
+    {const r=tier[sd.t.s]||(tier[sd.t.s]={P:0,W:0,D:0,L:0,pts:0});r.P++;if(d>0)r.W++;else if(d<0)r.L++;else r.D++;r.pts+=ptsFor(m,i)}
     const mt=sd.ps.find(x=>x!==p);if(mt){mate[mt]=mate[mt]||{p:0,w:0,pts:0};mate[mt].p++;if(d>0)mate[mt].w++;mate[mt].pts+=ptsFor(m,i)}
     o.ps.forEach(x=>{opp[x]=opp[x]||{p:0,l:0};opp[x].p++;if(d<0)opp[x].l++});
     if(d>0){streak++;bestStreak=Math.max(bestStreak,streak)}else streak=0;
@@ -440,6 +483,7 @@ function openProf(p){PROF=p;const H=viewHist(),me=stats(H).find(r=>r.p===p)||{P:
   <div><small>Toughest opponent</small><b>${nem&&nem[1].l?esc(nem[0])+' — lost '+nem[1].l+' of '+nem[1].p:'Nobody yet 😎'}</b></div>
   <div><small>Most-played team</small><b>${ft?esc(ft[0])+' ×'+ft[1]:'–'}</b></div>
   <div><small>Win streak</small><b>Now ${streak} · best ${bestStreak}</b></div>
+  <div style="grid-column:1/-1"><small>By team stars</small>${Object.keys(tier).length?`<table class="tier"><thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead><tbody>${Object.entries(tier).sort((x,y)=>y[0]-x[0]).map(([st,r])=>`<tr><td>${stars(+st)}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${+r.pts.toFixed(1)}</td></tr>`).join('')}</tbody></table>`:'<b>–</b>'}</div>
   <div style="grid-column:1/-1"><small>Biggest win</small><b>${best?esc(best.txt)+' · +'+(+best.pts.toFixed(1))+' pts':'–'}</b></div></div>`;
   document.getElementById('prof').hidden=false}
 // ---- announcer: Claude voice where offered, else the device's own voice
@@ -510,6 +554,25 @@ function renderTed(){const sel=document.getElementById('tlg'),cur=sel.value||S.t
     <select data-tst="${esc(t.n)}" aria-label="Stars for ${esc(t.n)}">${STV.map(v=>`<option value="${v}" ${v===t.s?'selected':''}>${stars(v)}</option>`).join('')}</select>
     <button data-toff="${esc(t.n)}">${t.off?(t.mine?'Remove':'Hidden'):'In game'}</button></div>`).join('');
   const tl=document.getElementById('tl');if(!tl.options.length){tl.innerHTML=LGN.map(n=>`<option>${esc(n)}</option>`).join('');document.getElementById('ts').innerHTML=STV.map(v=>`<option value="${v}" ${v===3?'selected':''}>${stars(v)}</option>`).join('')}}
+// ---- admin lock (stops accidental or unwanted deletes; not bank-grade security)
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hd-admin:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const admKeyF=()=>'hd_admin_'+(CUR||'none');
+const isAdmin=()=>{if(!S.adminHash)return true;return LS(admKeyF())===S.adminHash};
+const LOCKED={undo:1,reset:1,ximp:1,nrdel:1};
+const undoHitsResults=()=>UNDO.length&&JSON.stringify(JSON.parse(UNDO.at(-1)).hist)!==JSON.stringify(S.hist);
+let ADMNEXT=null;
+function askAdmin(next){ADMNEXT=next;const a=document.getElementById('adm');a.hidden=false;document.getElementById('admerr').textContent='';const i=document.getElementById('admpw');i.value='';setTimeout(()=>i.focus(),50)}
+const FACI=[['bonus','Team bonus','Weaker team (fewer stars) = bigger bonus'],['gap','Rating gap','Beating a stronger team gives more, a weaker one less'],['speed','Speed','Winning by 4 goals early gives up to ×2'],['wolf','Lone wolf (2 vs 1)','Solo player ×1.5, the pair ×0.75'],['pr','Player rating','Beating better-rated players gives more. Set ratings in Players tonight']];
+function renderFacs(){const f=FAC(),b=document.getElementById('facs');if(!b)return;
+  b.innerHTML=FACI.map(([k,n,d])=>`<label><input type="checkbox" data-fac="${k}" ${f[k]?'checked':''}><span><b>${n}</b><small>${d}</small></span></label>`).join('')+'<p class="out" style="margin:4px 0 0">Goal difference always counts.</p>'}
+function renderLg(){const b=document.getElementById('lgbox');if(!b)return;const L1=LEAGUES.find(l=>l.code===CUR);
+  b.innerHTML=`<p class="out" style="margin:0">League: <b>${esc(S.lname||(L1&&L1.name)||'—')}</b></p><p class="out" style="margin:6px 0 0">League code (share it only with this group):</p><div class="code">${esc(CUR||'—')}</div>
+  <div class="acts"><button id="lgcopy">📋 Copy code</button><button id="lgswitch">🔁 Switch / new league</button><button id="lgchg">🔑 Change code</button><button id="lgren">✏️ Rename</button></div>
+  <div id="lgchgbox" hidden><input id="lgnew" maxlength="30" placeholder="New code, e.g. MARO (empty = random)" aria-label="New league code" style="width:100%;min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:#000;color:var(--acc);padding:0 12px;margin-top:10px"><div class="acts"><button class="pri" id="lgchgok">Change code</button></div></div>`}
+function renderAdm(){const b=document.getElementById('admbox');if(!b)return;
+  if(!S.adminHash)b.innerHTML='<p class="out">No admin password yet — anyone can delete. Set one now (only you should know it):</p><input id="admnew" type="password" autocomplete="new-password" placeholder="New admin password" aria-label="New admin password"><div class="acts"><button class="pri" id="admset">Set password</button></div>';
+  else if(isAdmin())b.innerHTML='<p class="out">✓ This phone is unlocked as admin.</p><input id="admnew" type="password" autocomplete="new-password" placeholder="New password (to change it)" aria-label="New admin password"><div class="acts"><button id="admset">Change password</button><button id="admlock">Lock this phone</button><button id="admclr">Remove password</button></div>';
+  else b.innerHTML='<p class="out">🔒 Locked on this phone.</p><div class="acts"><button class="pri" id="admunl">Unlock as admin</button></div>'}
 function flash(t){const m=document.getElementById('msg');if(m)m.textContent=t}
 function whoHtml(sd,i){if(!S.edit)return `<div class="who">${sd.ps.map(esc).join(' & ')}</div>`;
   const inM=S.cur.sides.flatMap(x=>x.ps),opts=[...new Set([...inM,...ON()])];
@@ -517,13 +580,13 @@ function whoHtml(sd,i){if(!S.edit)return `<div class="who">${sd.ps.map(esc).join
 function teamEdit(sd,i){if(!S.edit)return '';const lg=lgOf(sd.t);
   return `<div class="stk"><select data-elg="${i}" aria-label="League">${lgOpts(LGN.includes(lg)?lg:'')}</select><select data-et="${i}" aria-label="Team">${tmOpts(LGN.includes(lg)?lg:'',sd.t.n,false)}</select></div>`}
 function side(sd,i){return `<div class="side"><div class="team">${esc(sd.t.n)}</div>${teamEdit(sd,i)}${whoHtml(sd,i)}<div class="lg">${esc(lgOf(sd.t))}</div><div class="stars">${stars(sd.t.s)}</div>
-<span class="mult">×${+K(sd).toFixed(2)} bonus</span> <span class="mult gap">×${+RG(S.cur.sides,i).toFixed(2)} rating gap</span>${SZ(S.cur.sides,i)!==1?` <span class="mult gap">×${SZ(S.cur.sides,i)} ${SZ(S.cur.sides,i)>1?'lone wolf':'2 vs 1'}</span>`:''}<br><button class="re" data-re="${i}">Re-roll team</button></div>`}
+${FAC().bonus?`<span class="mult">×${+K(sd).toFixed(2)} bonus</span> `:''}${FAC().gap?`<span class="mult gap">×${+RG(S.cur.sides,i).toFixed(2)} rating gap</span>`:''}${FAC().wolf&&SZ(S.cur.sides,i)!==1?` <span class="mult gap">×${SZ(S.cur.sides,i)} ${SZ(S.cur.sides,i)>1?'lone wolf':'2 vs 1'}</span>`:''}${FAC().pr?` <span class="mult gap">×${+PRF(S.cur.sides,i).toFixed(2)} player rating</span>`:''}<br><button class="re" data-re="${i}">Re-roll team</button></div>`}
 function render(){
   const keep={};['g0','g1','mn'].forEach(k=>{const el=document.getElementById(k);if(el)keep[k]=el.value});
   const st=stats(viewHist()),stN=stats(curNight()),stage=document.getElementById('stage');
   document.getElementById('tgt').value=S.tgt;
   if(S.champ){stage.innerHTML=`<div class="champ"><div>🏆 Champion of the night</div><div class="big">${esc(S.champ)}</div>${S.last&&S.last.champ?`<p class="tt" dir="rtl">${esc(S.last.champ)}</p>`:''}
-  <div>${+stN[0].Pts.toFixed(1)} pts after ${curNight().length} matches tonight</div><div class="acts" style="justify-content:center"><button id="more">Keep playing anyway</button></div></div>`;
+  <div>${stN[0]?+stN[0].Pts.toFixed(1):0} pts after ${curNight().length} matches tonight</div><div class="acts" style="justify-content:center"><button id="more">Keep playing anyway</button></div></div>`;
   }else if(!S.cur){const md=S.mode,lm=S.last&&S.hist[S.last.i];stage.innerHTML=`${lm?`<div class="lastr"><small>Last result</small><div><b>${lm.sides[0].ps.map(esc).join(' & ')}</b> (${esc(lm.sides[0].t.n)}) ${lm.g[0]}–${lm.g[1]} <b>${lm.sides[1].ps.map(esc).join(' & ')}</b> (${esc(lm.sides[1].t.n)})</div><p class="tt" dir="rtl">${esc(S.last.line)}</p></div>`:''}<div class="fix"><div class="fhead"><h2>${curNight().length?'Match '+(curNight().length+1):'Ready for kick-off'}</h2>
   <div class="tabs" role="tablist"><button data-mode="random" class="${md==='random'?'on':''}">🎲 Random</button><button data-mode="custom" class="${md==='custom'?'on':''}">✍️ Custom</button></div></div>
   <div class="tabs" style="margin:-4px 0 10px">${['2v2','2v1','1v1'].map(f=>`<button data-fmt="${f}" class="${(S.fmt||'2v2')===f?'on':''}">${f.replace('v',' vs ')}</button>`).join('')}</div>
@@ -540,7 +603,7 @@ function render(){
   <div class="acts"><button class="pri" id="sv">Save result</button><button id="rd">${S.mode==='custom'?'Back to setup':'Redraw players'}</button><button id="cx">✖ Cancel match</button><button id="frx">${c.fr?"🏆 Make it count":"🤝 Make it friendly"}</button><button id="ed">${S.edit?'Done choosing':'Choose players & teams'}</button></div><p class="out" id="msg"></p></div>`}
   if(S.cur){const dr=S.cur.draft||{};['g0','g1','mn'].forEach(k=>{const el=document.getElementById(k);if(el)el.value=keep[k]!=null&&keep[k]!==''?keep[k]:(dr[k]||'')});
     const g0=document.getElementById('g0'),g1=document.getElementById('g1');if(g0&&g1&&g0.value!==''&&g1.value!=='')document.getElementById('early').hidden=Math.abs(g0.value-g1.value)!==4}
-  const lead=st[0].Pts>0?st[0].p:null;
+  const lead=st[0]&&st[0].Pts>0?st[0].p:null;
   const ppm=r=>r.P?r.Pts/r.P:0;
   const view=S.rank==='ppm'?st.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):st;
   document.getElementById('rk1').className=S.rank==='ppm'?'':'on';document.getElementById('rk2').className=S.rank==='ppm'?'on':'';
@@ -557,8 +620,8 @@ function render(){
     const head=m.ses!==lastS;lastS=m.ses;
     return `${''}<li${m.fr?' style="opacity:.75"':''} data-ses="${esc(m.ses)}"><small>#${i+1}${m.fr?' · 🤝 Friendly — not counted':''}</small> <select class="mses" data-mses="${i}" aria-label="Night for match ${i+1}">${S.sessions.map(x=>`<option value="${esc(x.id)}" ${x.id===m.ses?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new">➕ New night</option></select> 🌙<br>${m.sides[0].ps.map(esc).join(' & ')} (${esc(m.sides[0].t.n)}) <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} (${esc(m.sides[1].t.n)})<br><small>${m.fr?'Friendly — would have been: ':''}${pts}</small></li>`}).reverse().reduce((acc,h,k,arr)=>{const sid=(h.match(/data-ses="([^"]*)"/)||[])[1];const prev=k?(arr[k-1].match(/data-ses="([^"]*)"/)||[])[1]:null;
       if(sid!==prev){const x=S.sessions.find(z=>esc(z.id)===sid);acc+=`<li class="nhead">${x?esc(x.name+' · '+x.date):'No night'} — ${S.hist.filter(m=>esc(m.ses)===sid).length} matches</li>`}return acc+h},''):'<li><small>No results yet.</small></li>';
-  document.getElementById('plist').innerHTML=S.players.map((p,i)=>`<div class="pchip ${p.on?'':'off'}"><span>${esc(p.n)}</span><button data-hold="${i}">${p.on?'Playing':'On hold'}</button></div>`).join('');
-  renderNights();renderH2H();renderTeams();renderDuos();renderHOF();renderTed();
+  document.getElementById('plist').innerHTML=S.players.map((p,i)=>`<div class="pchip ${p.on?'':'off'}"><span>${esc(p.n)}</span><select class="prs" data-prt="${esc(p.n)}" aria-label="Rating for ${esc(p.n)}">${[5,4.5,4,3.5,3,2.5,2,1.5,1].map(v=>`<option value="${v}" ${v===PRT(p.n)?'selected':''}>${v}★</option>`).join('')}</select><button data-hold="${i}">${p.on?'Playing':'On hold'}</button></div>`).join('');
+  renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderTeams();renderDuos();renderHOF();renderTed();
   document.getElementById('vox').textContent=S.voice===false?'🔇 Announcer: off':'🔊 Announcer: on';if(PROF)openProf(PROF);
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(tableText());
   preview();document.getElementById('bonus').innerHTML=Object.entries(MULT).sort((a,b)=>b[0]-a[0]).map(([s,m])=>`<div><div class="stars">${stars(+s)}</div><b>×${m}</b></div>`).join('');
@@ -567,6 +630,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElemen
 document.addEventListener('click',e=>{
   const t=e.target;
   if(t.id==='skp'){skipAll();return}
+  if((LOCKED[t.id]||(t.id==='undoAll'&&undoHitsResults()))&&!isAdmin()){askAdmin(()=>t.click());return}
+  if(t.id==='admno'){document.getElementById('adm').hidden=true;ADMNEXT=null;return}
+  if(t.id==='admok'){sha(document.getElementById('admpw').value).then(h=>{if(h!==S.adminHash){document.getElementById('admerr').textContent='Wrong password.';return}
+      try{localStorage.setItem(admKeyF(),h)}catch(e){}document.getElementById('adm').hidden=true;renderAdm();const n=ADMNEXT;ADMNEXT=null;if(n)n()});return}
+  if(t.id==='admunl'){askAdmin(null);return}
+  if(t.id==='admset'){const v=document.getElementById('admnew').value;if(v.length<4){document.getElementById('admmsg').textContent='Use at least 4 characters.';return}
+    sha(v).then(h=>{S.adminHash=h;try{localStorage.setItem(admKeyF(),h)}catch(e){}save();render();document.getElementById('admmsg').textContent='✓ Admin password saved. This phone is unlocked; other phones are locked.'});return}
+  if(t.id==='admlock'){try{localStorage.removeItem(admKeyF())}catch(e){}renderAdm();document.getElementById('admmsg').textContent='Locked. You’ll need the password to delete.';return}
+  if(t.id==='admclr'){delete S.adminHash;save();render();document.getElementById('admmsg').textContent='Password removed — anyone can delete again.';return}
   if(t.closest&&t.closest('#pk')){if(!done())step();else{RQ.shift();nextCard()}return}
   if(t.dataset.mode){S.mode=t.dataset.mode;save();render();return}
   if(t.id==='cgo'){startCustom();return}
@@ -576,7 +648,7 @@ document.addEventListener('click',e=>{
   if(t.id==='ximpT'){const ta=document.getElementById('xtxt');ta.hidden=false;ta.value='';ta.placeholder='Paste the copied data here';document.getElementById('ximpA').hidden=false;ta.focus();return}
   if(t.id==='ximp'){const m=document.getElementById('xmsg');let d;try{d=JSON.parse(document.getElementById('xtxt').value.trim());d=d&&d.s&&d.s.hist?d.s:d}catch(e){m.textContent='That doesn’t look like app data — copy it again.';return}
     if(!d||!Array.isArray(d.hist)){m.textContent='That doesn’t look like app data — copy it again.';return}
-    S=d;fix();applyTeams();save();render();m.textContent='✓ Loaded '+S.hist.length+' matches.';document.getElementById('ximpA').hidden=true;document.getElementById('xtxt').hidden=true;return}
+    const ah=S.adminHash;S=d;if(ah)S.adminHash=ah;else delete S.adminHash;fix();applyTeams();save();render();m.textContent='✓ Loaded '+S.hist.length+' matches.';document.getElementById('ximpA').hidden=true;document.getElementById('xtxt').hidden=true;return}
   if(t.dataset.tv){S.tview=t.dataset.tv===S.ses?'cur':t.dataset.tv;save();render();return}
   if(t.id==='renn'){const box=document.getElementById('nren'),id=S.tview==='all'?S.ses:viewId(),x=S.sessions.find(z=>z.id===id);box.hidden=!box.hidden;box.dataset.id=id;
     document.getElementById('nrn').value=x.name;document.getElementById('nrd').value=x.date;return}
@@ -623,14 +695,16 @@ document.addEventListener('click',e=>{
     const gd=Math.abs(a-b);if(gd>4){msg.textContent='The match stops at a 4-goal lead, so the difference can’t be more than 4.';return}
     let min=0;if(gd===4){min=Math.round(+document.getElementById('mn').value);if(!(min>=1&&min<=90)){msg.textContent='Enter the minute the 4th goal of the lead went in (1–90).';return}}
     const {draft,...cm}=S.cur;S.hist.push({...cm,g:[+a,+b],min,rd:true,ses:S.ses});S.edit=false;S.cur=null;const st=stats(curNight());
-    if(!S.hist.at(-1).fr&&st[0].Pts>=S.tgt&&st[0].Pts>(st[1]?.Pts??0))S.champ=st[0].p;S.last={i:S.hist.length-1,line:talk(S.hist.at(-1))};if(S.champ)S.last.champ=champTalk(S.champ);save();render();sayResult(S.hist.at(-1))}
-  else if(t.id==='more'){S.champ=null;S.tgt=Math.ceil(stats(curNight())[0].Pts)+10;save();render()}
+    if(!S.hist.at(-1).fr&&st[0]&&st[0].Pts>=S.tgt&&st[0].Pts>(st[1]?.Pts??0))S.champ=st[0].p;S.last={i:S.hist.length-1,line:talk(S.hist.at(-1))};if(S.champ)S.last.champ=champTalk(S.champ);save();render();sayResult(S.hist.at(-1))}
+  else if(t.id==='more'){S.champ=null;S.tgt=Math.ceil((stats(curNight())[0]||{Pts:0}).Pts)+10;save();render()}
   else if(t.id==='undo'&&S.hist.length){const m=S.hist.pop();S.last=null;S.cur={sides:m.sides,out:m.out};S.champ=null;save();render()}
   else if(t.id==='reset')document.getElementById('confirm').hidden=false;
   else if(t.id==='no')document.getElementById('confirm').hidden=true;
-  else if(t.id==='yes'){const keep=S.players,kt=S.tov,km=S.myt;S=blank();S.players=keep;S.tov=kt;S.myt=km;fix();applyTeams();document.getElementById('confirm').hidden=true;save();render()}
+  else if(t.id==='yes'){const keep=S.players,kt=S.tov,km=S.myt,ah=S.adminHash,ln=S.lname,fc=S.fac,pr=S.prt;S=blank();if(ah)S.adminHash=ah;if(ln)S.lname=ln;if(fc)S.fac=fc;if(pr)S.prt=pr;S.players=keep;S.tov=kt;S.myt=km;fix();applyTeams();document.getElementById('confirm').hidden=true;save();render()}
 });
 document.addEventListener('change',e=>{
+  if(e.target.dataset.mses!=null&&!isAdmin()){const el=e.target,v=el.value;el.value=S.hist[+el.dataset.mses].ses;
+    askAdmin(()=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))});return}
   if(e.target.dataset.mses!=null){const m=S.hist[+e.target.dataset.mses];let v=e.target.value;
     if(v==='__new'){v='n'+Date.now().toString(36);S.sessions.push({id:v,name:'Night '+(S.sessions.length+1),date:today()})}
     m.ses=v;S.sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);save();render();return}
@@ -664,28 +738,82 @@ function preview(){const pv=document.getElementById('pv');if(!pv||!S.cur)return;
   const m={g:[+a,+b],sides:S.cur.sides,rd:true,min:gd===4&&mn>=1&&mn<=90?mn:0};
   pv.innerHTML=S.cur.sides.map((sd,i)=>{const p=gd>4?0:ptsFor(m,i);return `<div class="${p>0?'up':''}">${sd.ps.map(esc).join(' & ')}<b>+${+p.toFixed(1)}</b>each${gd===4&&!m.min&&p>0?' · add minute for speed bonus':''}</div>`}).join('')}
 document.getElementById('tgt').addEventListener('change',e=>{S.tgt=Math.max(5,+e.target.value||20);const st=stats(curNight());
-  S.champ=st[0].Pts>=S.tgt&&st[0].Pts>(st[1]?.Pts??0)?st[0].p:null;save();render()});
+  S.champ=st[0]&&st[0].Pts>=S.tgt&&st[0].Pts>(st[1]?.Pts??0)?st[0].p:null;save();render()});
 render();
-// ---- Firebase connection (PIN = Firestore document id under rooms/)
-const pinKey='hd_pin';
-function showGate(msg){const g=document.getElementById('gate');g.hidden=false;document.getElementById('gmsg').textContent=msg||'';try{localStorage.removeItem(pinKey)}catch(e){}
-  setTimeout(()=>document.getElementById('gpin').focus(),50)}
+// ---- Firebase connection: each league is one document rooms/<league code>
+const saveLeagues=()=>{LS('hd_leagues',JSON.stringify(LEAGUES))};
+const newCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(8));r.forEach((x,i)=>{c+=A[x%A.length];if(i===3)c+='-'});return c};
+const normCode=c=>c.trim().toUpperCase().replace(/\s+/g,'');
+function renderGate(){const g=document.getElementById('glist');
+  g.innerHTML=LEAGUES.length?'<h2>Your leagues</h2>'+LEAGUES.map((l,i)=>`<div class="glg"><button data-lopen="${i}" class="${l.code===CUR?'on':''}">${esc(l.name)}${l.code===CUR?' · open':''}</button><button data-lforget="${i}" style="flex:0 0 auto" aria-label="Remove ${esc(l.name)} from this phone">✕</button></div>`).join(''):'';
+  document.getElementById('gclose').hidden=!CUR}
+function showGate(msg){renderGate();const g=document.getElementById('gate');g.hidden=false;document.getElementById('gmsg').textContent=msg||''}
 let UNSUB=null;
-function connect(pin){const F=window.FB;if(!F){setSync('Loading…');setTimeout(()=>connect(pin),300);return}
-  if(UNSUB)UNSUB();DB=F.room(pin);let first=true;const tm=setTimeout(()=>setSync('Offline — saving on this device, will sync when back online'),10000);
+function setLgTitle(){const b=document.getElementById('lgbtn');if(b)b.textContent=(S.lname||(LEAGUES.find(l=>l.code===CUR)||{}).name||'Hat El Dera3')+' ▾'}
+// mode: 'open' (saved league), 'join' (typed code, must exist), 'create' (new league, write it)
+function connect(code,mode,init){const F=window.FB;if(!F){setSync('Loading…');setTimeout(()=>connect(code,mode,init),300);return}
+  if(UNSUB)UNSUB();UNSUB=null;
+  if(code!==CUR){CUR=code;LS('hd_cur',code);let c=null;try{c=JSON.parse(LS(sKey())||'null')}catch(e){}
+    S=init||c||blank([]);fix();applyTeams();UNDO=[];LASTJ=JSON.stringify(S);updUndo();render()}
+  setLgTitle();DB=F.room(code);let first=true;const tm=setTimeout(()=>setSync('Offline — saving on this device, will sync when back online'),10000);
   UNSUB=DB.doc('tourney/state').onSnapshot(snap=>{
     if(snap.metadata.hasPendingWrites)return;
-    if(!snap.metadata.fromCache){clearTimeout(tm);try{localStorage.setItem(pinKey,pin)}catch(e){}document.getElementById('gate').hidden=true}
-    const d=snap.exists?snap.data():null;
-    if(d&&d.s&&Array.isArray(d.s.hist)){const inc=JSON.stringify(d.s);
-      if(inc!==JSON.stringify(S)){S=JSON.parse(inc);fix();applyTeams();LASTJ=JSON.stringify(S);try{localStorage.setItem('fc27n',inc)}catch(e){}render()}
-      if(!snap.metadata.fromCache)setSync('✓ Saved online')}
-    else if(!snap.metadata.fromCache&&first){first=false;pushDb()}
-  },e=>{clearTimeout(tm);if(e&&e.code==='permission-denied')showGate('That PIN was refused. Check it and try again.');else setSync('Online sync stopped — saved on this device. Reopen the app to retry.')})}
-document.getElementById('gok').addEventListener('click',()=>{const p=document.getElementById('gpin').value.trim();if(p.length<4){document.getElementById('gmsg').textContent='Type your group PIN.';return}
-  document.getElementById('gmsg').textContent='Checking…';connect(p)});
+    const d=snap.exists?snap.data():null,fresh=!snap.metadata.fromCache;
+    if(fresh)clearTimeout(tm);
+    if(d&&d.moved){if(fresh){forget(code);showGate('This league’s code was changed. Ask your admin for the new code.')}return}
+    if(mode==='create'&&first&&fresh&&d){first=false;forget(code);showGate('That code is already used by another league — choose a different one.');return}
+    if(d&&d.s&&Array.isArray(d.s.hist)){
+      if(fresh){document.getElementById('gate').hidden=true;const L1=LEAGUES.find(l=>l.code===code);const nm=d.s.lname||(L1&&L1.name)||'League';
+        if(!L1)LEAGUES.push({code,name:nm});else L1.name=nm;saveLeagues()}
+      const inc=JSON.stringify(d.s);
+      if(inc!==JSON.stringify(S)){S=JSON.parse(inc);fix();applyTeams();LASTJ=JSON.stringify(S);LS(sKey(),inc);render();setLgTitle()}
+      if(fresh)setSync('✓ Saved online')}
+    else if(fresh&&first){first=false;
+      if(mode==='create'||(mode==='open'&&(LEAGUES.find(l=>l.code===code)||{}).legacy)){document.getElementById('gate').hidden=true;pushDb();
+        const L1=LEAGUES.find(l=>l.code===code);if(L1&&L1.pending){delete L1.pending;saveLeagues()}
+        if(mode==='create'){go('settings');setTimeout(()=>{document.getElementById('lgmsg').textContent='✓ League created. Share this code with the group: '+code},50)}}
+      else{forget(code,true);showGate('No league found with that code. Check it and try again.')}}
+  },e=>{clearTimeout(tm);if(e&&e.code==='permission-denied'){forget(code,true);showGate('That code isn’t allowed. Codes need at least 4 characters.')}else setSync('Online sync stopped — saved on this device. Reopen the app to retry.')})}
+function forget(code,onlyIfUnsaved){if(onlyIfUnsaved&&LEAGUES.some(l=>l.code===code&&!l.pending))return;
+  LEAGUES=LEAGUES.filter(l=>l.code!==code);saveLeagues();LS('hd_s_'+code,null);if(CUR===code){CUR=null;LS('hd_cur',null);if(UNSUB)UNSUB();UNSUB=null;DB=null}}
+document.getElementById('gok').addEventListener('click',()=>{const c=normCode(document.getElementById('gpin').value);if(c.length<4){document.getElementById('gmsg').textContent='Type the league code (at least 4 characters).';return}
+  document.getElementById('gmsg').textContent='Checking…';connect(c,'join')});
+document.getElementById('gnew').addEventListener('click',async()=>{const nm=document.getElementById('gname').value.trim().slice(0,30),pw=document.getElementById('gadm').value,m=document.getElementById('gmsg');
+  if(!nm){m.textContent='Give the league a name.';return}if(pw.length<4){m.textContent='Choose an admin password (at least 4 characters).';return}
+  const pl=document.getElementById('gpl').value.split(',').map(x=>x.trim().slice(0,24)).filter(Boolean);
+  const want=normCode(document.getElementById('gcode').value);if(want&&(want.length<4||want.includes('/'))){m.textContent='Codes need at least 4 letters or numbers.';return}
+  if(want&&LEAGUES.some(l=>l.code===want)){m.textContent='You already have a league with that code.';return}
+  const code=want||newCode(),st=blank([...new Set(pl)]);st.lname=nm;st.adminHash=await sha(pw);st.sessions=null;
+  LEAGUES.push({code,name:nm,pending:1});saveLeagues();LS('hd_admin_'+code,st.adminHash);m.textContent='Creating…';
+  connect(code,'create',st)});
+document.getElementById('gclose').addEventListener('click',()=>{document.getElementById('gate').hidden=true});
+document.getElementById('admpw').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('admok').click()});
 document.getElementById('gpin').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('gok').click()});
-{let p=null;try{p=localStorage.getItem(pinKey)}catch(e){}if(p)connect(p);else showGate()}
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.id==='lgbtn'||t.id==='lgswitch'){showGate();return}
+  if(t.dataset.lopen!=null){const l=LEAGUES[+t.dataset.lopen];document.getElementById('gate').hidden=true;if(l.code!==CUR)connect(l.code,'open');return}
+  if(t.dataset.lforget!=null){const l=LEAGUES[+t.dataset.lforget];forget(l.code);renderGate();if(!CUR)showGate('Removed from this phone. Join it again any time with its code.');return}
+  if(t.id==='lgcopy'){navigator.clipboard.writeText(CUR).then(()=>{document.getElementById('lgmsg').textContent='✓ Code copied'},()=>{document.getElementById('lgmsg').textContent='Code: '+CUR});return}
+  if(t.id==='lgren'){if(!isAdmin()){askAdmin(()=>t.click());return}const b=document.getElementById('lgchgbox');b.hidden=false;const i=document.getElementById('lgnew');i.placeholder='New league name';i.value=S.lname||'';i.dataset.mode='name';return}
+  if(t.id==='lgchg'){if(!isAdmin()){askAdmin(()=>t.click());return}const b=document.getElementById('lgchgbox');b.hidden=false;const i=document.getElementById('lgnew');i.placeholder='New code, e.g. MARO (empty = random)';i.value='';i.dataset.mode='code';return}
+  if(t.id==='lgchgok'){const i=document.getElementById('lgnew'),m=document.getElementById('lgmsg');
+    if(i.dataset.mode==='name'){const nm=i.value.trim().slice(0,30);if(!nm)return;S.lname=nm;const L1=LEAGUES.find(l=>l.code===CUR);if(L1)L1.name=nm;saveLeagues();save();render();setLgTitle();m.textContent='✓ Renamed';return}
+    const nc=normCode(i.value)||newCode();if(nc.length<4||nc.length>40||nc.includes('/')){m.textContent='Codes need 4–40 letters or numbers.';return}if(nc===CUR)return;
+    const old=CUR,F=window.FB;if(!F){m.textContent='Not connected yet — try again in a moment.';return}
+    m.textContent='Changing code…';
+    F.room(nc).doc().set({s:JSON.parse(JSON.stringify(S)),at:Date.now()}).then(()=>F.room(old).doc().set({moved:true,at:Date.now()})).then(()=>{
+      const L1=LEAGUES.find(l=>l.code===old);if(L1){L1.code=nc;delete L1.legacy}saveLeagues();
+      const ah=LS('hd_admin_'+old);if(ah)LS('hd_admin_'+nc,ah);LS('hd_s_'+nc,JSON.stringify(S));LS('hd_s_'+old,null);LS('hd_admin_'+old,null);
+      if(UNSUB)UNSUB();UNSUB=null;CUR=null;connect(nc,'open');setTimeout(()=>{document.getElementById('lgmsg').textContent='✓ New code: '+nc+' — share it with the group. The old code no longer works.'},100)
+    }).catch(()=>{m.textContent='Couldn’t change the code — check your internet and try again.'});return}
+});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.fac){const k=t.dataset.fac,v=t.checked;if(!isAdmin()){t.checked=!v;askAdmin(()=>{t.checked=v;t.dispatchEvent(new Event('change',{bubbles:true}))});return}
+    S.fac=Object.assign({},FAC(),{[k]:v});save();render();return}
+  if(t.dataset.prt!=null){const n=t.dataset.prt,v=+t.value;if(!isAdmin()){t.value=PRT(n);askAdmin(()=>{t.value=v;t.dispatchEvent(new Event('change',{bubbles:true}))});return}
+    S.prt=Object.assign({},S.prt||{},{[n]:v});save();render();return}
+});
+if(CUR&&LEAGUES.some(l=>l.code===CUR))connect(CUR,'open');else{CUR=null;showGate()}
 // ---- pages
 function go(p){if(!['play','table','matches','stats','settings'].includes(p))p='play';document.body.dataset.pg=p;
   document.querySelectorAll('nav.tabs5 a').forEach(a=>a.classList.toggle('on',a.dataset.go===p));window.scrollTo(0,0)}
