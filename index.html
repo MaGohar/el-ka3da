@@ -36,7 +36,7 @@ header h1{font-size:clamp(36px,7vw,52px);text-transform:none}
 header p{margin:6px 0 0;color:var(--mut)}
 </style>
 <header data-pg="play"><div class="band"><button id="gsw" aria-haspopup="true" aria-expanded="false"></button>
-<div id="gmenu" hidden role="menu"><button data-cg="fifa" role="menuitem"><span>⚽</span><b>Hat El Dera3</b><small dir="rtl">هات الدراع · FIFA</small></button><button data-cg="padel" role="menuitem"><span>🎾</span><b>Hat El Madrab</b><small dir="rtl">هات المضرب · Padel</small></button><button disabled role="menuitem"><span>🃏</span><b>Hat El Kotshena</b><small>Estimation · coming soon</small></button><div id="gnote" hidden></div></div>
+<div id="gmenu" hidden role="menu"><button data-cg="fifa" role="menuitem"><span>⚽</span><b>Hat El Dera3</b><small dir="rtl">هات الدراع · Football</small></button><button data-cg="padel" role="menuitem"><span>🎾</span><b>Hat El Madrab</b><small dir="rtl">هات المضرب · Padel</small></button><button disabled role="menuitem"><span>🃏</span><b>Hat El Kotshena</b><small>Estimation · coming soon</small></button><div id="gnote" hidden></div></div>
 <p id="gtag"></p><button id="vox" style="margin-top:8px">🔊 Announcer: on</button></div></header>
 
 <style>
@@ -115,14 +115,18 @@ nav.tabs5 a.on{color:var(--acc)}
 </style>
 <button id="undoAll" hidden>↩ Undo</button>
 <nav class="tabs5" aria-label="Pages"><a href="#play" data-go="play"><span>⚽</span>Play</a><a href="#table" data-go="table"><span>🏆</span>Table</a><a href="#matches" data-go="matches"><span>📋</span>Matches</a><a href="#stats" data-go="stats"><span>📊</span>Stats</a><a href="#settings" data-go="settings"><span>⚙️</span>Settings</a></nav>
+<div id="guide" hidden><div class="box"><div id="gstep"></div><div class="acts" style="justify-content:center"><button id="gskip">Skip</button><button class="pri" id="gnext">Next</button></div><div class="dots" id="gdots"></div></div></div>
+<style>#guide{position:fixed;inset:0;z-index:57;background:#000c;display:flex;align-items:flex-end;justify-content:center;padding:16px}#guide .box{background:var(--bg);border:1px solid var(--acc);border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center;margin-bottom:calc(70px + env(safe-area-inset-bottom))}
+#guide .big{font-size:54px;line-height:1}#guide h2{margin:10px 0 6px}#guide p{color:var(--mut);margin:0 0 6px}.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}</style>
+<div id="pend" hidden><div class="box"></div></div>
 <div id="gate" hidden><div class="box"><div style="font-size:50px;line-height:1">🛋️🎮🎾</div><h1 style="font-size:46px;margin-top:6px">El Ka3da</h1><p style="font:700 24px Cairo,sans-serif;margin:4px 0 0" dir="rtl">القعدة</p>
 <p class="out" style="font-size:17px">Your game nights with the shella, scored properly. 🏆</p>
-<ul class="feat"><li>🎮 <b>Hat El Dera3</b> — FIFA nights with random teams</li><li>🎾 <b>Hat El Madrab</b> — padel with a live scoreboard</li><li>🎲 Random pairs &amp; teams — no more arguing</li><li>📦 Pack-style team reveals</li><li>🧮 Smart points — underdogs win big</li><li>⚡ 4-goal lead ends it — faster wins pay more</li><li>🏆 Night tables, all-time table &amp; hall of fame</li><li>📊 Player profiles, head-to-head &amp; duo stats</li><li>🗣️ Egyptian trash talk &amp; a match announcer</li><li>👥 Private leagues — just share the code</li></ul>
+<ul class="feat"><li>🎮 <b>Hat El Dera3</b> — football console nights with random teams</li><li>🎾 <b>Hat El Madrab</b> — padel with a live scoreboard</li><li>🎲 Random pairs &amp; teams — no more arguing</li><li>📦 Pack-style team reveals</li><li>🧮 Smart points — underdogs win big</li><li>⚡ 4-goal lead ends it — faster wins pay more</li><li>🏆 Night tables, all-time table &amp; hall of fame</li><li>📊 Player profiles, head-to-head &amp; duo stats</li><li>🗣️ Egyptian trash talk &amp; a match announcer</li><li>👥 Private leagues — just share the code</li></ul>
 <div id="glist"></div>
 <h2 style="margin-top:18px">🔑 Join a league</h2><p class="out" style="margin:0">Got a code from a friend? Type it here.</p>
 <input id="gpin" autocomplete="off" autocapitalize="characters" aria-label="League code" placeholder="League code"><button class="pri" id="gok" style="width:100%;min-height:52px">Join</button>
 <h2 style="margin-top:22px">✨ Start your own league</h2><p class="out" style="margin:0">You’ll be the admin. Share the code with your group.</p>
-<p class="out" style="margin:10px 0 0">Main game (you can switch any night):</p><div class="tabs" style="justify-content:center;margin:6px 0 0"><button data-gg="fifa" class="on" id="gg1">⚽ FIFA</button><button data-gg="padel" id="gg2">🎾 Padel</button></div>
+<p class="out" style="margin:10px 0 0">Main game (you can switch any night):</p><div class="tabs" style="justify-content:center;margin:6px 0 0"><button data-gg="fifa" class="on" id="gg1">⚽ Football</button><button data-gg="padel" id="gg2">🎾 Padel</button></div>
 <input id="gname" maxlength="30" placeholder="League name (e.g. Work friends)" aria-label="League name" style="font-size:18px;letter-spacing:0">
 <input id="gcode" maxlength="40" autocapitalize="characters" placeholder="League code you want (optional, e.g. KARIM)" aria-label="League code" style="font-size:18px;letter-spacing:0">
 <input id="gadm" type="password" autocomplete="new-password" placeholder="Admin password for this league" aria-label="Admin password" style="font-size:18px;letter-spacing:0">
@@ -160,7 +164,11 @@ h2{font-size:32px;margin-bottom:8px}
 .padd{display:flex;gap:8px;margin-top:12px;max-width:420px}
 @media(max-width:600px){.cust{grid-template-columns:1fr}}
 </style>
-<section class="band" data-pg="settings"><h2>📖 How points work</h2><div id="howpts"></div></section>
+<section class="band" data-pg="settings" id="reqsec" hidden><h2>🛡️ League requests</h2><p class="out" style="margin-top:0">New leagues wait for your approval before they can play.</p><div id="reqbox"></div></section>
+<style>.rq{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:6px}.rq small{display:block;color:var(--mut)}
+nav.tabs5 a{position:relative}nav.tabs5 a[data-badge]:not([data-badge=""])::after{content:attr(data-badge);position:absolute;top:4px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:11px;border-radius:999px;padding:1px 6px}
+#pend{position:fixed;inset:0;z-index:58;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}#pend .box{max-width:380px}</style>
+<section class="band" data-pg="settings"><h2>📖 How points work</h2><div id="howpts"></div><div class="acts"><button id="guideopen">📘 Show the quick guide again</button></div></section>
 <style>.how{display:grid;gap:8px}.how .rule{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .how .rule b{font-size:17px}.how .rule p{margin:4px 0 0;color:var(--mut);font-size:15px}.how .off{opacity:.45}
 .how .ex{background:#000;border:1px solid var(--acc);border-radius:14px;padding:12px 14px;font-size:15px}.how .ex b{color:var(--acc)}
@@ -184,6 +192,7 @@ h2{font-size:32px;margin-bottom:8px}
 .nights{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
 .nights select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;max-width:100%}
 .share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.wa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#25d366;color:#04210f;font-weight:700;text-decoration:none}
 .share a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#25d366;color:#04210f;font-weight:700;text-decoration:none}
 #shtxt{width:100%;min-height:160px;margin-top:10px;font:14px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
 .h2h{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;max-width:520px}
@@ -250,12 +259,22 @@ small{color:var(--mut)}
 <div class="scroll"><table><thead><tr><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Goals</th><th>Win %</th></tr></thead><tbody id="tms"></tbody></table></div>
 <p id="tmore"></p></details></section>
 
+<section class="band" data-pg="settings"><h2>🔐 Privacy</h2><div class="priv">
+<p><b>What’s saved:</b> league name, player nicknames, match results, nights and settings. Nothing else — no accounts, emails, phone numbers, location, contacts, ads or tracking.</p>
+<p><b>Where:</b> in Google Firebase (Europe), and a copy on each phone that opens the league so it works offline.</p>
+<p><b>Who can see it:</b> anyone who has the league code or invite link. Keep it inside your group. Use nicknames if you prefer.</p>
+<p><b>Your control:</b> the admin can copy all data (📦 Move data) or delete the whole league below. You can remove a league from your phone any time (✕ in the league list).</p>
+<p><b>Questions or deletion requests:</b> ask Marwan, who runs El Ka3da.</p></div></section>
+<style>.priv p{margin:8px 0;color:var(--mut);font-size:15px}.priv b{color:var(--ink)}</style>
 <section class="band" data-pg="settings"><h2>🗂️ Data</h2>
 <div class="acts"><button id="undo">Undo last result</button><button id="reset">New tournament</button></div>
 <div class="xfer"><h2 style="margin-top:28px">📦 Move data</h2><p class="out" style="margin-top:0">Copy everything (matches, nights, players, team ratings) to paste into another copy of the app.</p>
 <div class="acts"><button id="xexp">📤 Copy all data</button><button id="ximpT">📥 Paste data in</button></div>
 <textarea id="xtxt" hidden aria-label="Data" style="width:100%;min-height:140px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea>
 <div class="acts" id="ximpA" hidden><button class="pri" id="ximp">Replace with pasted data</button></div><p class="out" id="xmsg"></p></div>
+<h2 style="margin-top:28px">🗑️ Delete this league</h2><p class="out" style="margin-top:0">Removes every match, player and setting for everyone. Admin only. This can’t be undone — copy the data first if you might want it.</p>
+<div class="acts"><button id="lgdel" style="border-color:var(--red);color:var(--red)">🗑️ Delete league for everyone</button></div>
+<p id="lgdelc" hidden><small>Type the league code to confirm:</small> <input id="lgdelin" autocapitalize="characters" style="min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--red);background:#000;color:var(--ink);padding:0 10px"> <button id="lgdelok" style="background:var(--red);color:#fff;border-color:var(--red)">Delete</button></p>
 <p id="confirm" hidden><small>Wipe every result?</small> <button id="yes">Yes, reset</button> <button id="no">Keep</button></p>
 </section>
 
@@ -359,6 +378,9 @@ const SEED={"champ":null,"cur":null,"edit":false,"fmt":"2v1","friendly":false,"h
 // ---- leagues on this device: [{code,name}], current code, data cached per league
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 let LEAGUES=[];try{LEAGUES=JSON.parse(LS('hd_leagues')||'[]')}catch(e){}
+const REQ='EK-REQUESTS-7QX2';  // shared list of new-league requests (holds a request id + name, never the league code)
+const isOwner=()=>LS('hd_admin_MARO')===MAIN_ADM;
+const MAIN='MARO',MAIN_ADM='75c9f58adef68e2be0f13cb116fdeedefcf259df6d3c990d142e3d55b529d1bb';
 let CUR=LS('hd_cur');
 {const old=LS('hd_pin');if(old&&!LEAGUES.some(l=>l.code===old)){LEAGUES.push({code:old,name:'OG league',legacy:1});CUR=CUR||old;
    const c=LS('fc27n');if(c)LS('hd_s_'+old,c);LS('hd_leagues',JSON.stringify(LEAGUES));LS('hd_cur',old)}}
@@ -366,7 +388,7 @@ const sKey=()=>'hd_s_'+(CUR||'none');
 try{S=JSON.parse(LS(sKey())||'null')||(CUR&&LEAGUES.find(l=>l.code===CUR&&l.legacy)?JSON.parse(JSON.stringify(SEED)):null)}catch(e){S=null}
 if(!S)S=blank([]);
 fix();applyTeams();
-// one-time: re-rate all teams in saved matches to the latest ratings (FIFA Index sheet, Dec 4)
+// one-time: re-rate all teams in saved matches to the latest ratings (ratings sheet, Dec 4)
 function migrateNat(){if(S.ratev===4)return;const fixT=sd=>{const t=sd.t;if(!t||BASE[t.n]==null)return;
   const old=t.s,nw=BASE[t.n];if(old===nw)return;if(sd.k===MULT[old])sd.k=MULT[nw];t.s=nw};
   S.hist.forEach(m=>m.sides.forEach(fixT));if(S.cur)S.cur.sides.forEach(fixT);
@@ -493,7 +515,7 @@ function renderNights(){const vid=S.tview==='all'?'all':viewId();
 function tableText(){const st=stats(viewHist()),ppm=r=>r.P?r.Pts/r.P:0;
   const v=(S.rank==='ppm'?st.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):st).filter(r=>r.P);
   const title=S.tview==='all'?'All time':sesName(viewId());const md=['🥇','🥈','🥉'];
-  return `⚽ FC 27 Night — ${title}\n`+v.map((r,i)=>`${md[i]||(i+1)+'.'} ${r.p} — ${+r.Pts.toFixed(1)} pts (${r.P}P ${r.W}W ${r.D}D ${r.L}L, ${+ppm(r).toFixed(2)} per match)`).join('\n')}
+  return `${PADEL()?'🎾 Hat El Madrab':'🎮 Hat El Dera3'} · ${S.lname||'El Ka3da'} — ${title}\n`+v.map((r,i)=>`${md[i]||(i+1)+'.'} ${r.p} — ${+r.Pts.toFixed(1)} pts (${r.P}P ${r.W}W ${r.D}D ${r.L}L, ${+ppm(r).toFixed(2)} per match)`).join('\n')}
 function renderH2H(){const a=document.getElementById('ha'),b=document.getElementById('hb'),all=ALL();
   const va=a.value||all[0],vb=b.value||all[1];
   a.innerHTML=all.map(p=>`<option ${p===va?'selected':''}>${esc(p)}</option>`).join('');b.innerHTML=all.map(p=>`<option ${p===vb?'selected':''}>${esc(p)}</option>`).join('');
@@ -606,7 +628,7 @@ function renderTed(){const sel=document.getElementById('tlg'),cur=sel.value||S.t
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hd-admin:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const admKeyF=()=>'hd_admin_'+(CUR||'none');
 const isAdmin=()=>{if(!S.adminHash)return true;return LS(admKeyF())===S.adminHash};
-const LOCKED={undo:1,reset:1,ximp:1,nrdel:1};
+const LOCKED={undo:1,reset:1,ximp:1,nrdel:1,lgdel:1};
 const undoHitsResults=()=>UNDO.length&&JSON.stringify(JSON.parse(UNDO.at(-1)).hist)!==JSON.stringify(S.hist);
 let ADMNEXT=null;
 function askAdmin(next){ADMNEXT=next;const a=document.getElementById('adm');a.hidden=false;document.getElementById('admerr').textContent='';const i=document.getElementById('admpw');i.value='';setTimeout(()=>i.focus(),50)}
@@ -636,10 +658,39 @@ function renderFacs(){const f=FAC(),b=document.getElementById('facs');if(!b)retu
     <label><input type="checkbox" data-fac="pr" ${f.pr?'checked':''}><span><b>⭐ Player rating</b><small>Beat players with a better record → more points</small></span></label>`;return}
   b.innerHTML=`<label><input type="checkbox" data-rule="r4" ${R4()?'checked':''}><span><b>🛑 4-goal rule</b><small>The match ends as soon as a side leads by 4 (needed for ⚡ Speed)</small></span></label>`+
     FACI.map(([k,n,d])=>`<label><input type="checkbox" data-fac="${k}" ${f[k]?'checked':''}><span><b>${n}</b><small>${d}</small></span></label>`).join('')+'<p class="out" style="margin:4px 0 0">Goal difference always counts.</p>'}
+const invUrl=()=>location.origin+location.pathname+'?join='+encodeURIComponent(CUR||'');
 function renderLg(){const b=document.getElementById('lgbox');if(!b)return;const L1=LEAGUES.find(l=>l.code===CUR);
   b.innerHTML=`<p class="out" style="margin:0">League: <b>${esc(S.lname||(L1&&L1.name)||'—')}</b></p><p class="out" style="margin:6px 0 0">League code (share it only with this group):</p><div class="code">${esc(CUR||'—')}</div>
-  <div class="acts"><button id="lgcopy">📋 Copy code</button><button id="lgswitch">🔁 Switch / new league</button><button id="lgren">✏️ Rename</button></div>
+  <div class="acts"><button id="lginv" class="pri">🔗 Copy invite link</button><a id="lgwa" class="wa" target="_blank" rel="noopener">💬 Invite on WhatsApp</a><button id="lgcopy">📋 Copy code</button><button id="lgswitch">🔁 Switch / new league</button><button id="lgren">✏️ Rename</button></div>
   <div id="lgchgbox" hidden><input id="lgnew" maxlength="30" placeholder="New code, e.g. MARO (empty = random)" aria-label="New league code" style="width:100%;min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:#000;color:var(--acc);padding:0 12px;margin-top:10px"><div class="acts"><button class="pri" id="lgchgok">Change code</button></div></div>`}
+// ---- approvals: new leagues wait until the El Ka3da owner approves them
+let REQD=null,REQU=null;
+function watchReq(){const F=window.FB;if(!F){setTimeout(watchReq,400);return}if(REQU)return;
+  REQU=F.room(REQ).doc().onSnapshot(sn=>{REQD=sn.exists?sn.data():{list:[]};
+    if(S&&S.status==='pending'&&S.rid){const r=(REQD.list||[]).find(x=>x.id===S.rid);if(r&&r.ok){S.status='approved';save();say('Your league is approved. Let’s play!')}if(r&&r.no){S.status='declined';save(true)}}
+    render()},()=>{})}
+function sendReq(id,name){const F=window.FB;if(!F)return;const go2=list=>{if(list.some(x=>x.id===id))return;list.push({id,name:String(name).slice(0,30),at:Date.now()});
+    F.room(REQ).doc().set({list:list.slice(-200)}).catch(()=>{})};
+  if(REQD)go2((REQD.list||[]).slice());else{const u=F.room(REQ).doc().onSnapshot(sn=>{if(sn.metadata.fromCache)return;setTimeout(()=>u(),0);go2(((sn.exists?sn.data():{}).list||[]).slice())},()=>{})}}
+function setReq(id,patch){const F=window.FB;if(!F||!REQD)return;const list=(REQD.list||[]).map(x=>x.id===id?Object.assign({},x,patch):x);F.room(REQ).doc().set({list}).catch(()=>{})}
+function renderReq(){const b=document.getElementById('reqbox'),sec=document.getElementById('reqsec');if(!b||!sec)return;sec.hidden=!isOwner();if(!isOwner())return;
+  const L=(REQD&&REQD.list)||[],p=L.filter(x=>!x.ok&&!x.no);
+  b.innerHTML=p.length?p.map(x=>`<div class="rq"><span><b>${esc(x.name)}</b><small>${new Date(x.at).toLocaleString()}</small></span><button class="pri" data-rok="${esc(x.id)}">✓ Approve</button><button data-rno="${esc(x.id)}">✕</button></div>`).join(''):'<p class="out">No leagues waiting. 👌</p>';
+  const tab=document.querySelector('[data-go="settings"]');if(tab)tab.dataset.badge=p.length?String(p.length):''}
+function checkApproval(){if(!S||!S.rid||!REQD||(S.status!=='pending'&&S.status!=='declined'))return;const r=(REQD.list||[]).find(x=>x.id===S.rid);
+  if(r&&r.ok&&S.status!=='approved'){S.status='approved';setTimeout(()=>{save(true);say('Your league is approved. Let’s play!')},0)}else if(r&&r.no&&S.status!=='declined'){S.status='declined';setTimeout(()=>save(true),0)}}
+function renderPend(){checkApproval();const o=document.getElementById('pend');if(!o)return;const st=S&&S.status;o.hidden=!(st==='pending'||st==='declined')||isOwner();
+  if(!o.hidden)o.querySelector('.box').innerHTML=st==='declined'?`<div style="font-size:48px">🚫</div><h2>${esc(S.lname||'League')} wasn’t approved</h2><p class="out">Ask Marwan, or switch to another league.</p><button id="pendsw">🔁 Switch league</button>`:
+  `<div style="font-size:48px">⏳</div><h2>${esc(S.lname||'League')} is waiting for approval</h2><p class="out">Every new league is checked by Marwan. This screen opens by itself once it’s approved — you can already share the code <b>${esc(CUR||'')}</b> with your group.</p><button id="pendsw">🔁 Switch league</button>`}
+const GSTEPS=()=>[['👥','Add your players','On ⚽ Play, scroll to “Players tonight” and add everyone in your group. Bench anyone who isn’t playing tonight.','play'],
+  ['🎮','Pick the game','Tap the big title at the top of Play to switch between 🎮 Hat El Dera3 (football) and 🎾 Hat El Madrab (padel).','play'],
+  ['🎲','Draw a match','Tap “Draw match” — the app picks fair pairs and teams. Play, then enter the score (or tap points for padel) and Save.','play'],
+  ['🏆','Watch the table','Points land in 🏆 Table straight away. Profiles, head-to-head and the hall of fame are in 📊 Stats.','table'],
+  ['🔗','Invite the group','In ⚙️ Settings → League, tap “Copy invite link” or WhatsApp — friends join in one tap.','settings']];
+let GI=0;
+function showGuide(){GI=0;document.getElementById('guide').hidden=false;drawGuide()}
+function drawGuide(){const st=GSTEPS(),[e,h,p,pg]=st[GI];go(pg);document.getElementById('gstep').innerHTML=`<div class="big">${e}</div><h2>${h}</h2><p>${p}</p>`;
+  document.getElementById('gnext').textContent=GI===st.length-1?'Let’s play! 🎉':'Next';document.getElementById('gdots').innerHTML=st.map((_,i)=>`<i class="${i===GI?'on':''}"></i>`).join('')}
 function renderAdm(){const b=document.getElementById('admbox');if(!b)return;
   if(!S.adminHash)b.innerHTML='';
   else if(isAdmin())b.innerHTML='<p class="out">👑 You’re the admin on this phone.</p><div class="acts"><button id="admlock">🔒 Lock this phone</button></div>';
@@ -704,7 +755,8 @@ function render(){
   {const gs=document.getElementById('gsw');if(gs)gs.innerHTML=PADEL()?'🎾 Hat El Madrab <span class="ar" dir="rtl">هات المضرب</span> <span class="car">▾</span>':'🎮 Hat El Dera3 <span class="ar" dir="rtl">هات الدراع</span> <span class="car">▾</span>';
    const tg=document.getElementById('gtag');if(tg)tg.textContent=PADEL()?'🎾 Pass the racket! Live scoreboard, golden points and bragging rights.':'🎮 Pass the controller! Random teams, pack-style reveals and smart points where the underdog wins big. 🔥';}
   document.body.classList.toggle('padel',PADEL());const tc=document.getElementById('tcol');if(tc)tc.content=PADEL()?'#0a1d3a':'#0b2a1c';
-  renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderHow();renderTeams();renderDuos();renderHOF();
+  renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderHow();renderReq();renderPend();
+  {const w=document.getElementById('lgwa');if(w)w.href='https://wa.me/?text='+encodeURIComponent('Join our league "'+(S.lname||'')+'" on El Ka3da 🎮🎾 '+invUrl())}renderTeams();renderDuos();renderHOF();
   document.getElementById('vox').textContent=S.voice===false?'🔇 Announcer: off':'🔊 Announcer: on';if(PROF)openProf(PROF);
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(tableText());
   preview();if(document.getElementById('bonus'))document.getElementById('bonus').innerHTML=Object.entries(MULT).sort((a,b)=>b[0]-a[0]).map(([s,m])=>`<div><div class="stars">${stars(+s)}</div><b>×${m}</b></div>`).join('');
@@ -716,11 +768,11 @@ document.addEventListener('click',e=>{
   if((LOCKED[t.id]||(t.id==='undoAll'&&undoHitsResults()))&&!isAdmin()){askAdmin(()=>t.click());return}
   if(t.id==='admno'){document.getElementById('adm').hidden=true;ADMNEXT=null;return}
   if(t.id==='admok'){sha(document.getElementById('admpw').value).then(h=>{if(h!==S.adminHash){document.getElementById('admerr').textContent='Wrong password.';return}
-      try{localStorage.setItem(admKeyF(),h)}catch(e){}document.getElementById('adm').hidden=true;renderAdm();const n=ADMNEXT;ADMNEXT=null;if(n)n()});return}
+      try{localStorage.setItem(admKeyF(),h)}catch(e){}document.getElementById('adm').hidden=true;renderAdm();render();const n=ADMNEXT;ADMNEXT=null;if(n)n()});return}
   if(t.id==='admunl'){askAdmin(null);return}
   if(t.id==='admset'){const v=document.getElementById('admnew').value;if(v.length<4){document.getElementById('admmsg').textContent='Use at least 4 characters.';return}
     sha(v).then(h=>{S.adminHash=h;try{localStorage.setItem(admKeyF(),h)}catch(e){}save();render();document.getElementById('admmsg').textContent='✓ Admin password saved. This phone is unlocked; other phones are locked.'});return}
-  if(t.id==='admlock'){try{localStorage.removeItem(admKeyF())}catch(e){}renderAdm();document.getElementById('admmsg').textContent='Locked. You’ll need the password to delete.';return}
+  if(t.id==='admlock'){try{localStorage.removeItem(admKeyF())}catch(e){}renderAdm();render();document.getElementById('admmsg').textContent='Locked. You’ll need the password to delete.';return}
   if(t.id==='admclr'){delete S.adminHash;save();render();document.getElementById('admmsg').textContent='Password removed — anyone can delete again.';return}
   if(t.closest&&t.closest('#pk')){if(!done())step();else{RQ.shift();nextCard()}return}
   if(t.dataset.mode){S.mode=t.dataset.mode;save();render();return}
@@ -728,9 +780,9 @@ document.addEventListener('click',e=>{
   if(t.id==='undoAll'){undoStep();return}
   if(t.closest&&t.closest('#gsw')){const m=document.getElementById('gmenu');m.hidden=!m.hidden;document.getElementById('gsw').setAttribute('aria-expanded',String(!m.hidden));
     m.querySelectorAll('[data-cg]').forEach(x=>x.classList.toggle('cur',x.dataset.cg===CG()));
-    const n=document.getElementById('gnote');n.hidden=!S.cur;if(S.cur)n.innerHTML=`⏸️ A ${PADEL()?'padel':'FIFA'} match is still open. Save or cancel it first, then switch.<div class="acts"><button id="gcx">✖ Cancel that match</button></div>`;return}
+    const n=document.getElementById('gnote');n.hidden=!S.cur;if(S.cur)n.innerHTML=`⏸️ A ${PADEL()?'padel':'football'} match is still open. Save or cancel it first, then switch.<div class="acts"><button id="gcx">✖ Cancel that match</button></div>`;return}
   if(t.id==='gcx'){S.cur=null;S.edit=false;save();render();document.getElementById('gnote').hidden=true;return}
-  {const cgb=t.closest&&t.closest('[data-cg]');if(cgb){if(S.cur){const n=document.getElementById('gnote');n.hidden=false;n.innerHTML=`⏸️ A ${PADEL()?'padel':'FIFA'} match is still open. Save or cancel it first, then switch.<div class="acts"><button id="gcx">✖ Cancel that match</button></div>`;return}
+  {const cgb=t.closest&&t.closest('[data-cg]');if(cgb){if(S.cur){const n=document.getElementById('gnote');n.hidden=false;n.innerHTML=`⏸️ A ${PADEL()?'padel':'football'} match is still open. Save or cancel it first, then switch.<div class="acts"><button id="gcx">✖ Cancel that match</button></div>`;return}
     document.getElementById('gmenu').hidden=true;S.cg=cgb.dataset.cg;S.pick=[];fix();save();render();setLgTitle();window.scrollTo(0,0);return}}
   if(t.id==='xexp'){const j=JSON.stringify(S),ta=document.getElementById('xtxt'),m=document.getElementById('xmsg');
     navigator.clipboard.writeText(j).then(()=>{m.textContent='✓ Copied all data ('+S.hist.length+' matches). Paste it into the other app.'},()=>{ta.hidden=false;ta.value=j;ta.select();m.textContent='Select all the text above and copy it.'});return}
@@ -868,11 +920,12 @@ function connect(code,mode,init,alt){const F=window.FB;if(!F){setSync('Loading�
     if(snap.metadata.hasPendingWrites)return;
     const d=snap.exists?snap.data():null,fresh=!snap.metadata.fromCache;
     if(fresh)clearTimeout(tm);
+    if(d&&d.deleted){if(fresh){forget(code);showGate('This league was deleted by its admin.')}return}
     if(d&&d.moved){if(fresh){LEAGUES=LEAGUES.filter(l=>l.code!==code);if(!LEAGUES.some(l=>l.code===MAIN))LEAGUES.push({code:MAIN,name:'OG league'});saveLeagues();
       LS('hd_s_'+code,null);if(UNSUB)UNSUB();UNSUB=null;CUR=null;connect(MAIN,'open')}return}
     if(mode==='create'&&first&&fresh&&d){first=false;forget(code);showGate('That code is already used by another league — choose a different one.');return}
     if(d&&d.s&&Array.isArray(d.s.hist)){
-      if(fresh){document.getElementById('gate').hidden=true;const L1=LEAGUES.find(l=>l.code===code);const nm=d.s.lname||(L1&&L1.name)||'League';
+      if(fresh){document.getElementById('gate').hidden=true;if(!LS('hd_guide')&&d.s.status!=='pending')setTimeout(()=>{if(!LS('hd_guide'))showGuide()},400);const L1=LEAGUES.find(l=>l.code===code);const nm=d.s.lname||(L1&&L1.name)||'League';
         if(!L1)LEAGUES.push({code,name:nm});else L1.name=nm;saveLeagues();
         // the original league (from the old PIN) has no league name yet → move it to MARO
         if(!d.s.lname&&code!==MAIN&&!moving){moving=true;const L2=LEAGUES.find(l=>l.code===code);L2.legacy=1;saveLeagues();LS(sKey(),JSON.stringify(d.s));startMove(L2)}}
@@ -884,7 +937,7 @@ function connect(code,mode,init,alt){const F=window.FB;if(!F){setSync('Loading�
     else if(fresh&&first){first=false;
       if(mode==='create'||(mode==='open'&&(LEAGUES.find(l=>l.code===code)||{}).legacy)){document.getElementById('gate').hidden=true;pushDb();
         const L1=LEAGUES.find(l=>l.code===code);if(L1&&L1.pending){delete L1.pending;saveLeagues()}
-        if(mode==='create'){go('settings');setTimeout(()=>{document.getElementById('lgmsg').textContent='✓ League created. Share this code with the group: '+code},50)}}
+        if(mode==='create'){sendReq(S.rid,S.lname);go('settings');setTimeout(()=>{document.getElementById('lgmsg').textContent='✓ League created — waiting for approval. Share this code with the group: '+code},50)}}
       else{forget(code,true);if(alt&&alt!==code){connect(alt,'join');return}showGate('No league found with that code. Check it and try again.')}}
   },e=>{clearTimeout(tm);if(e&&e.code==='permission-denied'){forget(code,true);if(alt&&alt!==code){connect(alt,'join');return}showGate('That code isn’t allowed. Codes need at least 4 characters.')}else setSync('Online sync stopped — saved on this device. Reopen the app to retry.')})}
 function forget(code,onlyIfUnsaved){if(onlyIfUnsaved&&LEAGUES.some(l=>l.code===code&&!l.pending))return;
@@ -896,7 +949,7 @@ document.getElementById('gnew').addEventListener('click',async()=>{const nm=docu
   const pl=document.getElementById('gpl').value.split(',').map(x=>x.trim().slice(0,24)).filter(Boolean);
   const want=normCode(document.getElementById('gcode').value);if(want&&(want.length<4||want.includes('/'))){m.textContent='Codes need at least 4 letters or numbers.';return}
   if(want&&LEAGUES.some(l=>l.code===want)){m.textContent='You already have a league with that code.';return}
-  const code=want||newCode(),st=blank([...new Set(pl)]);st.lname=nm;if(GG==='padel'){st.cg='padel';st.fmt='2v2'}st.adminHash=await sha(pw);st.sessions=null;
+  const code=want||newCode(),st=blank([...new Set(pl)]);st.lname=nm;st.rid='r'+newCode().replace('-','');st.status='pending';if(GG==='padel'){st.cg='padel';st.fmt='2v2'}st.adminHash=await sha(pw);st.sessions=null;
   LEAGUES.push({code,name:nm,pending:1});saveLeagues();LS('hd_admin_'+code,st.adminHash);m.textContent='Creating…';
   connect(code,'create',st)});
 let GG='fifa';document.addEventListener('click',e=>{const g=e.target.dataset&&e.target.dataset.gg;if(!g)return;GG=g;document.getElementById('gg1').className=g==='fifa'?'on':'';document.getElementById('gg2').className=g==='padel'?'on':''});
@@ -907,6 +960,17 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='lgbtn'||t.id==='lgswitch'){showGate();return}
   if(t.dataset.lopen!=null){const l=LEAGUES[+t.dataset.lopen];document.getElementById('gate').hidden=true;if(l.code!==CUR)connect(l.code,'open');return}
   if(t.dataset.lforget!=null){const l=LEAGUES[+t.dataset.lforget];forget(l.code);renderGate();if(!CUR)showGate('Removed from this phone. Join it again any time with its code.');return}
+  if(t.id==='gnext'){if(GI<GSTEPS().length-1){GI++;drawGuide()}else{document.getElementById('guide').hidden=true;LS('hd_guide','1');go('play')}return}
+  if(t.id==='gskip'){document.getElementById('guide').hidden=true;LS('hd_guide','1');return}
+  if(t.id==='guideopen'){showGuide();return}
+  if(t.dataset.rok){setReq(t.dataset.rok,{ok:true});return}
+  if(t.dataset.rno){setReq(t.dataset.rno,{no:true});return}
+  if(t.id==='pendsw'){showGate();return}
+  if(t.id==='lgdel'){document.getElementById('lgdelc').hidden=false;document.getElementById('lgdelin').focus();return}
+  if(t.id==='lgdelok'){const v=normCode(document.getElementById('lgdelin').value);if(v!==CUR){document.getElementById('lgdelin').style.borderColor='var(--red)';return}
+    if(!isAdmin()){askAdmin(()=>t.click());return}
+    const F=window.FB,code=CUR;if(!F)return;F.room(code).doc().set({deleted:true,at:Date.now()}).then(()=>{forget(code);showGate('League deleted.')}).catch(()=>{document.getElementById('lgmsg').textContent='Couldn’t delete — check your internet.'});return}
+  if(t.id==='lginv'){navigator.clipboard.writeText(invUrl()).then(()=>{document.getElementById('lgmsg').textContent='✓ Invite link copied — anyone who opens it joins this league'},()=>{document.getElementById('lgmsg').textContent=invUrl()});return}
   if(t.id==='lgcopy'){navigator.clipboard.writeText(CUR).then(()=>{document.getElementById('lgmsg').textContent='✓ Code copied'},()=>{document.getElementById('lgmsg').textContent='Code: '+CUR});return}
   if(t.id==='lgren'){if(!isAdmin()){askAdmin(()=>t.click());return}const b=document.getElementById('lgchgbox');b.hidden=false;const i=document.getElementById('lgnew');i.placeholder='New league name';i.value=S.lname||'';i.dataset.mode='name';return}
   if(t.id==='lgchg'){if(!isAdmin()){askAdmin(()=>t.click());return}const b=document.getElementById('lgchgbox');b.hidden=false;const i=document.getElementById('lgnew');i.placeholder='New code, e.g. MARO (empty = random)';i.value='';i.dataset.mode='code';return}
@@ -930,7 +994,7 @@ document.addEventListener('change',e=>{const t=e.target;
     if(PADEL())S.facP=Object.assign({},FAC(),{[k]:v});else S.fac=Object.assign({},FAC(),{[k]:v});save();render();return}
 });
 // one-time: the original league (opened with the old Firebase PIN) moves to code MARO
-const MAIN='MARO',MAIN_ADM='75c9f58adef68e2be0f13cb116fdeedefcf259df6d3c990d142e3d55b529d1bb';
+
 function moveLegacy(old,done){const F=window.FB;if(!F){setTimeout(()=>moveLegacy(old,done),300);return}
   setSync('Moving your league to code '+MAIN+'…');
   const once=(code,cb)=>{let u=null,fired=false;u=F.room(code).doc().onSnapshot(sn=>{if(fired||sn.metadata.fromCache)return;fired=true;setTimeout(()=>u&&u(),0);cb(sn.exists?sn.data():null)},()=>{if(!fired){fired=true;cb(undefined)}})};
@@ -942,7 +1006,11 @@ function startMove(L0){const old=L0.code;moveLegacy(old,()=>{const c=LS('hd_s_'+
    if(UNSUB)UNSUB();UNSUB=null;CUR=null;LS('hd_cur',MAIN);connect(MAIN,'open')})}
 {const L0=LEAGUES.find(l=>l.legacy&&l.code!==MAIN);
  if(L0)startMove(L0)
- else if(CUR&&LEAGUES.some(l=>l.code===CUR))connect(CUR,'open');else{CUR=null;showGate()}}
+ else{const q=new URLSearchParams(location.search).get('join');
+   if(q){history.replaceState(null,'',location.pathname+location.hash);const c=normCode(q);
+     if(LEAGUES.some(l=>l.code===c))connect(c,'open');else if(c.length>=4){showGate('Joining league '+c+'…');connect(c,'join')}else showGate()}
+   else if(CUR&&LEAGUES.some(l=>l.code===CUR))connect(CUR,'open');else{CUR=null;showGate()}}}
+watchReq();
 // ---- pages
 function go(p){if(!['play','table','matches','stats','settings'].includes(p))p='play';document.body.dataset.pg=p;
   document.querySelectorAll('nav.tabs5 a').forEach(a=>a.classList.toggle('on',a.dataset.go===p));window.scrollTo(0,0)}
