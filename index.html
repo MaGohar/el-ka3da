@@ -479,7 +479,12 @@ function liveGet(){const L=S.lives||{},k='hd_live_'+(CUR||'');let id=LS(k);if(id
 function liveSet(v){if(!S.lives)S.lives={};const k='hd_live_'+(CUR||'');let id=LS(k);
   if(!v){if(id)delete S.lives[id];LS(k,null);return}
   if(!id||!S.lives[id]){id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);LS(k,id)}if(!v.at)v.at=Date.now();S.lives[id]=v}
-const fix=()=>{bindS();if(!FEAT_EST&&S.cg==='est')S.cg='fifa';document.querySelectorAll('.fest').forEach(x=>x.hidden=!FEAT_EST);document.querySelectorAll('.fmaf').forEach(x=>x.hidden=!FEAT_MAF);if(!FEAT_MAF&&S.cg==='mafia')S.cg='fifa';if(CG()==='padel'&&S.fmt==='2v1')S.fmt='2v2';if(!S.estPick)S.estPick=[];if(!S.players)S.players=PL0.map(n=>({n,on:true}));if(!S.mode)S.mode='random';
+// a "night" runs until 6 am, so games after midnight still count for the same night
+function gameDay(t){const d=new Date(t-6*3600e3);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nightFor(t){const day=gameDay(t);let x=S.sessions.find(z=>z.id===S.ses&&z.date===day)||S.sessions.find(z=>z.date===day);if(!x){x={id:'n'+Date.now().toString(36),name:'Night',date:day};S.sessions.push(x);sortNights();flash('🌙 New night started: '+x.name)}if(S.ses!==x.id&&gameDay(Date.now())===day)S.ses=x.id;return x.id}
+function sortNights(){S.sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);S.sessions.forEach((x,i)=>{if(!x.name||/^Night( \d+)?$/.test(x.name))x.name='Night '+(i+1)})}
+function pushM(m){m.at=Date.now();m.ses=nightFor(m.at);S.hist.push(m);return S.hist.length}
+const fix=()=>{bindS();if(S.sessions&&S.sessions.length)sortNights();if(!FEAT_EST&&S.cg==='est')S.cg='fifa';document.querySelectorAll('.fest').forEach(x=>x.hidden=!FEAT_EST);document.querySelectorAll('.fmaf').forEach(x=>x.hidden=!FEAT_MAF);if(!FEAT_MAF&&S.cg==='mafia')S.cg='fifa';if(CG()==='padel'&&S.fmt==='2v1')S.fmt='2v2';if(!S.estPick)S.estPick=[];if(!S.players)S.players=PL0.map(n=>({n,on:true}));if(!S.mode)S.mode='random';
   if(!S.sessions){S.sessions=[{id:'n1',name:'Night 1',date:S.hist.length&&S.hist[0].ses==='n1'?'2026-12-03':today()}];S.ses='n1';S.hist.forEach(m=>{if(!m.ses)m.ses='n1'})}
   if(!S.ses)S.ses=S.sessions.at(-1).id;0};
 let HUBV='all';const INGAME=()=>document.body.dataset.ctx==='game',VS=()=>INGAME()?CG():HUBV,inV=m=>VS()==='all'||spOf(m)===VS();
@@ -935,7 +940,7 @@ function estClick(a,v){const c=S.cur,r=c&&c.es&&c.es.r,i=+v;
     const best=p.indexOf(Math.max(...p));say(`Round ${n}: ${c.seats[best]} ${p[best]>0?'scores '+p[best]:'— nobody had a good one'}.`)}
   if(a==='un'){const x=c.es.rounds.pop();if(x){c.es.r=Object.assign(eNewR(),{tr:x.tr,c:x.c,dash:x.dash,w:x.w,cal:x.cal,cm:1,risk:x.risk,tk:x.tk,st:'tricks'})}}
   if(a==='end'){const t=eTot(c),g=[t[0]+t[2],t[1]+t[3]],{es,out,...cm}=c;
-    S.hist.push({...cm,sp:'est',g,est:{len:es.len||'full',seats:c.seats,rounds:es.rounds},min:0,ses:S.ses});S.cur=null;const m=S.hist.at(-1);save();render();
+    pushM({...cm,sp:'est',g,est:{len:es.len||'full',seats:c.seats,rounds:es.rounds},min:0,ses:S.ses});S.cur=null;const m=S.hist.at(-1);save();render();
     const w=g[0]>g[1]?0:g[1]>g[0]?1:-1;say(w<0?`It’s a draw, ${g[0]} all!`:`Game over! ${m.sides[w].ps.join(' and ')} win ${Math.max(...g)} to ${Math.min(...g)}. That’s ${+ptsFor(m,w).toFixed(1)} league points each.`);
     flash(w<0?'Saved — a draw':`Saved — ${m.sides[w].ps.join(' & ')} +${+ptsFor(m,w).toFixed(1)} each`);return}
   save();render()}
@@ -1013,7 +1018,7 @@ function filmClick(a,v){const c=S.cur;
     if(ok)say(`Yes! ${pts} point${pts>1?'s':''} for team ${st.team+1}.`)}
   if(a==='un'&&!f.cur)f.turns.pop();
   if(a==='save'){clearInterval(FTIMER);const T=[0,0];f.turns.forEach(x=>T[x.team]+=x.pts);const {fm,out,...cm}=c;
-    S.hist.push({...cm,sp:'film',g:T,film:{sec:fm.sec,mode:fm.mode,lv:fm.lv,turns:fm.turns},min:0,ses:S.ses});S.cur=null;const m=S.hist.at(-1);save();render();
+    pushM({...cm,sp:'film',g:T,film:{sec:fm.sec,mode:fm.mode,lv:fm.lv,turns:fm.turns},min:0,ses:S.ses});S.cur=null;const m=S.hist.at(-1);save();render();
     const w=T[0]>T[1]?0:T[1]>T[0]?1:-1;say(w<0?`It’s a draw, ${T[0]} all!`:`That’s a wrap! Team ${w+1} wins ${Math.max(...T)} to ${Math.min(...T)}.`);
     flash(w<0?'Saved — a draw':`Saved — ${m.sides[w].ps.join(' & ')} +${+ptsFor(m,w).toFixed(1)} each`);return}
   save();render()}
@@ -1056,7 +1061,7 @@ function skruClick(a,v){const c=S.cur;
     say(hit?`${k.players[r.c]} called it right! Zero points.`:`Ouch! ${k.players[r.c]} called Skru and wasn’t lowest. Doubled!`)}
   if(a==='un'){const x=k.rounds.pop();if(x)k.r={v:x.v.map(String),c:x.c}}
   if(a==='end'){const t=skTot(k),w=Math.min(...t),win=k.players.filter((p,i)=>t[i]===w),lose=k.players.filter((p,i)=>t[i]!==w);
-    const {sk,out,...cm}=c;S.hist.push({...cm,sp:'skru',sides:[{ps:win,t:{n:'Skru',s:3,l:''},k:1},{ps:lose,t:{n:'Skru',s:3,l:''},k:1}],g:lose.length?[1,0]:[0,0],sk:{players:k.players,tot:t,R:k.R,rounds:k.rounds},min:0,ses:S.ses});
+    const {sk,out,...cm}=c;pushM({...cm,sp:'skru',sides:[{ps:win,t:{n:'Skru',s:3,l:''},k:1},{ps:lose,t:{n:'Skru',s:3,l:''},k:1}],g:lose.length?[1,0]:[0,0],sk:{players:k.players,tot:t,R:k.R,rounds:k.rounds},min:0,ses:S.ses});
     S.cur=null;const m=S.hist.at(-1);save();render();say(`Game over! ${win.join(' and ')} win${win.length>1?'':'s'} with ${w}.`);flash(`Saved — ${win.join(' & ')} +${+ptsFor(m,0).toFixed(1)}`);return}
   save();render()}
 document.addEventListener('input',e=>{const i=e.target&&e.target.dataset&&e.target.dataset.skv;if(i==null||!S||!S.cur||S.cur.sp!=='skru')return;const k=S.cur.sk;k.r.v[+i]=e.target.value;save(true);
@@ -1156,7 +1161,7 @@ function mafClick(a,v){
   if(a==='count'&&g.phase==='day'){mResolveVote();return}
   if(a==='cx'){if(!S.estCx){S.estCx=1;render();setTimeout(()=>{S.estCx=0;render()},3000);return}S.estCx=0;mPut({phase:'gone'});S.cur=null;save();render();flash('Mafia game closed');return}
   if(a==='save'&&g.phase==='end'&&!g.saved){const W=g.players.filter(p=>(g.winner==='m')===(g.roles[p]==='m')),L=g.players.filter(p=>!W.includes(p));const c=S.cur||{};
-    S.hist.push({sp:'mafia',sides:[{ps:W,t:{n:'Mafia',s:3,l:''},k:1},{ps:L,t:{n:'Mafia',s:3,l:''},k:1}],g:[1,0],mf:{winner:g.winner,roles:g.roles,dead:g.dead,nights:g.n},fr:!!c.fr,min:0,ses:S.ses});
+    pushM({sp:'mafia',sides:[{ps:W,t:{n:'Mafia',s:3,l:''},k:1},{ps:L,t:{n:'Mafia',s:3,l:''},k:1}],g:[1,0],mf:{winner:g.winner,roles:g.roles,dead:g.dead,nights:g.n},fr:!!c.fr,min:0,ses:S.ses});
     mPut({saved:1});S.cur=null;const m=S.hist.at(-1);save();render();flash(`Saved — ${W.join(', ')} +${ptsFor(m,0)} each`);return}}
 
 // ---- ⭐ TEAM STRENGTH: underdog heroes vs players who pick the big teams
@@ -1275,7 +1280,7 @@ function render(){bindS();setTimeout(()=>{regPing();regWatch();watchReq()},0);
   document.getElementById('tbAll').innerHTML=allv.filter(r=>r.P).map(r=>`<tr class="${r.p===lA?'lead':''}"><td><button class="nm" data-prof="${esc(r.p)}">${esc(r.p)}</button></td><td>${nn[r.p]?nn[r.p].size:0}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GD>0?'+':''}${r.GD}</td><td class="pts">${+r.Pts.toFixed(1)}</td><td>${+ppm(r).toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="9"><small>No matches yet.</small></td></tr>';
   document.getElementById('nwin').innerHTML=S.sessions.length?'<p class="out">Winner of each night: '+S.sessions.map(x=>{const w=stats(S.hist.filter(m=>m.ses===x.id&&counted(m)))[0];return esc(x.name)+' — '+(w&&w.Pts>0?'<b>'+esc(w.p)+'</b> ('+(+w.Pts.toFixed(1))+')':'—')}).join(' · ')+'</p>':'';
   const sOrd={};S.sessions.forEach((x,k)=>sOrd[x.id]=k);
-  const vh=S.hist.map((m,i)=>[m,i]).filter(([m])=>inV(m)).sort((a,b)=>(sOrd[a[0].ses]??-1)-(sOrd[b[0].ses]??-1)||a[1]-b[1]);let lastS=null;
+  const vh=S.hist.map((m,i)=>[m,i]).filter(([m])=>inV(m)).sort((a,b)=>(sOrd[a[0].ses]??-1)-(sOrd[b[0].ses]??-1)||((a[0].at&&b[0].at)?a[0].at-b[0].at:a[1]-b[1]));let lastS=null;
   document.getElementById('hist').innerHTML=vh.length?vh.map(([m,i])=>{const d=m.g[0]-m.g[1];
     const w=d>0?0:d<0?1:-1,pts=w<0?`Draw · +${+ptsFor(m,0).toFixed(2)} / +${+ptsFor(m,1).toFixed(2)} each`:`${m.sides[w].ps.map(esc).join(' & ')} +${+ptsFor(m,w).toFixed(1)} ${m.sides[w].ps.length>1?'each':''}${m.sp!=='fifa'&&m.sp?'':` · gap ×${+RG(m.sides,w).toFixed(2)}`}${m.min?` · ended ${m.min}' (×${+tf(m).toFixed(2)} speed)`:''}`;
     const head=m.ses!==lastS;lastS=m.ses;
@@ -1377,14 +1382,14 @@ document.addEventListener('click',e=>{
     if(!sets.length){msg.textContent='Play at least one set, or type the final score.';return}
     if(!pd.manual&&!st.done){msg.textContent='The match isn’t finished yet — keep scoring, or tap “Type final score”.';return}
     const sw=[0,0];sets.forEach(x=>{if(x[0]>x[1])sw[0]++;else if(x[1]>x[0])sw[1]++});
-    const {draft,pd:_p,...cm}=S.cur;S.hist.push({...cm,sp:'padel',g:sw,sets,min:0,ses:S.ses});S.edit=false;S.cur=null;const st2=stats(curNight());
+    const {draft,pd:_p,...cm}=S.cur;pushM({...cm,sp:'padel',g:sw,sets,min:0,ses:S.ses});S.edit=false;S.cur=null;const st2=stats(curNight());
     if(!S.hist.at(-1).fr&&S.tgtOn&&st2[0]&&st2[0].Pts>=S.tgt&&st2[0].Pts>(st2[1]?.Pts??0))S.champ=st2[0].p;S.last={i:S.hist.length-1,line:talk(S.hist.at(-1))};if(S.champ)S.last.champ=champTalk(S.champ);save();render();sayResult(S.hist.at(-1))}
   else if(t.id==='sv'){const a=document.getElementById('g0').value,b=document.getElementById('g1').value;
     const msg=document.getElementById('msg');
     if(a===''||b===''||+a<0||+b<0){msg.textContent='Enter both scores first.';return}
     const gd=Math.abs(a-b);if(R4()&&gd>4){msg.textContent='The match stops at a 4-goal lead, so the difference can’t be more than 4.';return}
     let min=0;if(R4()&&gd===4){min=Math.round(+document.getElementById('mn').value);if(!(min>=1&&min<=90)){msg.textContent='Enter the minute the 4th goal of the lead went in (1–90).';return}}
-    const {draft,...cm}=S.cur;S.hist.push({...cm,g:[+a,+b],min,rd:true,ses:S.ses});S.edit=false;S.cur=null;const st=stats(curNight());
+    const {draft,...cm}=S.cur;pushM({...cm,g:[+a,+b],min,rd:true,ses:S.ses});S.edit=false;S.cur=null;const st=stats(curNight());
     if(!S.hist.at(-1).fr&&S.tgtOn&&st[0]&&st[0].Pts>=S.tgt&&st[0].Pts>(st[1]?.Pts??0))S.champ=st[0].p;S.last={i:S.hist.length-1,line:talk(S.hist.at(-1))};if(S.champ)S.last.champ=champTalk(S.champ);save();render();sayResult(S.hist.at(-1))}
   else if(t.id==='more'){S.champ=null;S.tgt=Math.ceil((stats(curNight())[0]||{Pts:0}).Pts)+10;save();render()}
   else if(t.id==='undo'&&S.hist.length){const m=S.hist.pop();S.last=null;S.cur={sides:m.sides,out:m.out};S.champ=null;save();render()}
@@ -1397,7 +1402,8 @@ document.addEventListener('change',e=>{
     askAdmin(()=>{el.value=v;el.dispatchEvent(new Event('change',{bubbles:true}))});return}
   if(e.target.dataset.mses!=null){const m=S.hist[+e.target.dataset.mses];let v=e.target.value;
     if(v==='__new'){v='n'+Date.now().toString(36);S.sessions.push({id:v,name:'Night '+(S.sessions.length+1),date:today()})}
-    m.ses=v;S.sessions.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);save();render();return}
+    const idx=+e.target.dataset.mses,from=m.ses;let moved=0;S.hist.forEach((x,j)=>{if(j>=idx&&x.ses===from){x.ses=v;moved++}});
+    sortNights();save();render();const nn=(S.sessions.find(z=>z.id===v)||{}).name||'';flash(moved>1?`Moved ${moved} matches (this one and the ones after it) to ${nn}`:`Moved to ${nn}`);return}
   if(e.target.dataset.tst!=null){const n=e.target.dataset.tst,v=+e.target.value;S.tov=S.tov||{};const o=S.tov[n]||(S.tov[n]={});
     const tm=POOL.find(x=>x.n===n);if(tm&&tm.mine){S.myt.find(x=>x.n===n).s=v;delete o.s}else o.s=v===BASE[n]?undefined:v;
     applyTeams();save();render();return}
