@@ -125,11 +125,10 @@ nav.tabs5 a.on{color:var(--acc)}
 <div id="glist"></div>
 <h2 style="margin-top:18px">🔑 Join a league</h2><p class="out" style="margin:0">Got a code from a friend? Type it here.</p>
 <input id="gpin" autocomplete="off" autocapitalize="characters" aria-label="League code" placeholder="League code"><button class="pri" id="gok" style="width:100%;min-height:52px">Join</button>
-<h2 style="margin-top:22px">✨ Start your own league</h2><p class="out" style="margin:0">You’ll be the admin. Share the code with your group.</p>
+<h2 style="margin-top:22px">✨ Start your own league</h2><p class="out" style="margin:0">No password needed — your phone becomes the league admin, and Marwan approves new leagues before they can play.</p>
 <p class="out" style="margin:10px 0 0">Main game (you can switch any night):</p><div class="tabs" style="justify-content:center;margin:6px 0 0"><button data-gg="fifa" class="on" id="gg1">⚽ Football</button><button data-gg="padel" id="gg2">🎾 Padel</button></div>
 <input id="gname" maxlength="30" placeholder="League name (e.g. Work friends)" aria-label="League name" style="font-size:18px;letter-spacing:0">
 <input id="gcode" maxlength="40" autocapitalize="characters" placeholder="League code you want (optional, e.g. KARIM)" aria-label="League code" style="font-size:18px;letter-spacing:0">
-<input id="gadm" type="password" autocomplete="new-password" placeholder="Admin password for this league" aria-label="Admin password" style="font-size:18px;letter-spacing:0">
 <input id="gpl" placeholder="Players, comma separated (optional)" aria-label="Players" style="font-size:16px;letter-spacing:0">
 <button id="gnew" style="width:100%;min-height:52px">Create league</button>
 <p class="out" id="gmsg"></p><button id="gclose" hidden style="width:100%;margin-top:6px">Back</button></div></div>
@@ -627,11 +626,11 @@ function renderTed(){const sel=document.getElementById('tlg'),cur=sel.value||S.t
 // ---- admin lock (stops accidental or unwanted deletes; not bank-grade security)
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hd-admin:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 const admKeyF=()=>'hd_admin_'+(CUR||'none');
-const isAdmin=()=>{if(!S.adminHash)return true;return LS(admKeyF())===S.adminHash};
+const isAdmin=()=>{if(!S.adminHash)return true;return LS(admKeyF())===S.adminHash||isOwner()};
 const LOCKED={undo:1,reset:1,ximp:1,nrdel:1,lgdel:1};
 const undoHitsResults=()=>UNDO.length&&JSON.stringify(JSON.parse(UNDO.at(-1)).hist)!==JSON.stringify(S.hist);
 let ADMNEXT=null;
-function askAdmin(next){ADMNEXT=next;const a=document.getElementById('adm');a.hidden=false;document.getElementById('admerr').textContent='';const i=document.getElementById('admpw');i.value='';setTimeout(()=>i.focus(),50)}
+function askAdmin(next){if(CUR!==MAIN&&S.adminHash){const m=document.getElementById('lgmsg')||document.getElementById('msg');flash('🔒 Only the league creator or Marwan can do that.');if(m)m.textContent='🔒 Only the league creator or Marwan can do that.';return}ADMNEXT=next;const a=document.getElementById('adm');a.hidden=false;document.getElementById('admerr').textContent='';const i=document.getElementById('admpw');i.value='';setTimeout(()=>i.focus(),50)}
 const FACI=[['bonus','🛡️ Team bonus','Weaker team (fewer stars) = bigger bonus'],['gap','⚖️ Rating gap','Beat a stronger team → more points; a weaker one → fewer'],['speed','⚡ Speed','Win by 4 goals early → up to ×2'],['wolf','🐺 Lone wolf (2 vs 1)','Solo player ×1.5, the pair ×0.75'],['pr','⭐ Player rating','Earned from results: win more → higher rating. Beating better players pays more']];
 function renderHow(){const h=document.getElementById('howpts');if(!h)return;
   if(PADEL()){const c=PCFG();h.innerHTML=`<p class="big1">Win more <span>sets</span>, against <span>better players</span> → more points. 🎾</p><div class="how">
@@ -693,6 +692,7 @@ function drawGuide(){const st=GSTEPS(),[e,h,p,pg]=st[GI];go(pg);document.getElem
   document.getElementById('gnext').textContent=GI===st.length-1?'Let’s play! 🎉':'Next';document.getElementById('gdots').innerHTML=st.map((_,i)=>`<i class="${i===GI?'on':''}"></i>`).join('')}
 function renderAdm(){const b=document.getElementById('admbox');if(!b)return;
   if(!S.adminHash)b.innerHTML='';
+  else if(CUR!==MAIN){b.innerHTML=isAdmin()?'<p class="out">👑 You’re the admin of this league on this phone (you created it).</p>':'<p class="out">🔒 Admin actions (deleting results, settings) are for the league creator and Marwan.</p>'}
   else if(isAdmin())b.innerHTML='<p class="out">👑 You’re the admin on this phone.</p><div class="acts"><button id="admlock">🔒 Lock this phone</button></div>';
   else b.innerHTML='<p class="out">🔒 Admin actions are locked on this phone.</p><div class="acts"><button id="admunl">👑 I’m the admin</button></div>'}
 function flash(t){const m=document.getElementById('msg');if(m)m.textContent=t}
@@ -944,12 +944,12 @@ function forget(code,onlyIfUnsaved){if(onlyIfUnsaved&&LEAGUES.some(l=>l.code===c
   LEAGUES=LEAGUES.filter(l=>l.code!==code);saveLeagues();LS('hd_s_'+code,null);if(CUR===code){CUR=null;LS('hd_cur',null);if(UNSUB)UNSUB();UNSUB=null;DB=null}}
 document.getElementById('gok').addEventListener('click',()=>{const raw=document.getElementById('gpin').value.trim(),c=normCode(raw);if(c.length<4){document.getElementById('gmsg').textContent='Type the league code (at least 4 characters).';return}
   document.getElementById('gmsg').textContent='Checking…';if(raw!==c)connect(raw,'join',null,c);else connect(c,'join')});
-document.getElementById('gnew').addEventListener('click',async()=>{const nm=document.getElementById('gname').value.trim().slice(0,30),pw=document.getElementById('gadm').value,m=document.getElementById('gmsg');
-  if(!nm){m.textContent='Give the league a name.';return}if(pw.length<4){m.textContent='Choose an admin password (at least 4 characters).';return}
+document.getElementById('gnew').addEventListener('click',async()=>{const nm=document.getElementById('gname').value.trim().slice(0,30),m=document.getElementById('gmsg');
+  if(!nm){m.textContent='Give the league a name.';return}
   const pl=document.getElementById('gpl').value.split(',').map(x=>x.trim().slice(0,24)).filter(Boolean);
   const want=normCode(document.getElementById('gcode').value);if(want&&(want.length<4||want.includes('/'))){m.textContent='Codes need at least 4 letters or numbers.';return}
   if(want&&LEAGUES.some(l=>l.code===want)){m.textContent='You already have a league with that code.';return}
-  const code=want||newCode(),st=blank([...new Set(pl)]);st.lname=nm;st.rid='r'+newCode().replace('-','');st.status='pending';if(GG==='padel'){st.cg='padel';st.fmt='2v2'}st.adminHash=await sha(pw);st.sessions=null;
+  const code=want||newCode(),st=blank([...new Set(pl)]);st.lname=nm;st.adminHash=await sha(newCode()+newCode()+Date.now());st.rid='r'+newCode().replace('-','');st.status='pending';if(GG==='padel'){st.cg='padel';st.fmt='2v2'}st.sessions=null;
   LEAGUES.push({code,name:nm,pending:1});saveLeagues();LS('hd_admin_'+code,st.adminHash);m.textContent='Creating…';
   connect(code,'create',st)});
 let GG='fifa';document.addEventListener('click',e=>{const g=e.target.dataset&&e.target.dataset.gg;if(!g)return;GG=g;document.getElementById('gg1').className=g==='fifa'?'on':'';document.getElementById('gg2').className=g==='padel'?'on':''});
