@@ -1599,7 +1599,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDt2XvxRipMYDJ_WPGymEDByaJ8xxOlF4M",authDomain:"hat-el-dera3.firebaseapp.com",projectId:"hat-el-dera3",storageBucket:"hat-el-dera3.firebasestorage.app",messagingSenderId:"1056538817973",appId:"1:1056538817973:web:354ba3cc36a1e1f33c55fc"};
 const app=initializeApp(firebaseConfig);
 let db;try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=initializeFirestore(app,{})}
@@ -1610,12 +1610,11 @@ const mapU=u=>u?{uid:u.uid,name:u.displayName||'',email:u.email||'',photo:u.phot
 const FBX={room:pin=>wrap(doc(db,'rooms',pin)),path:p=>wrap(doc(db,p)),
   col:name=>({onSnapshot:(cb,err)=>onSnapshot(collection(db,name),q=>cb(q.docs.map(d=>Object.assign({},d.data(),{_id:d.id}))),err)}),
   uid:()=>auth.currentUser?auth.currentUser.uid:'',
-  auth:{onChange:cb=>onAuthStateChanged(auth,u=>{if(u)cb(mapU(u))}),
+  auth:{onChange:cb=>onAuthStateChanged(auth,u=>cb(mapU(u))),
     signIn:()=>signInWithPopup(auth,prov).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))return signInWithRedirect(auth,prov);throw e}),
     signOut:()=>signOut(auth)}};
-// every device is signed in before it touches data: Google, or an invisible anonymous account for guests
+// ready once we know whether this phone is signed in with Google (guests stay on this phone only)
 let ready=false;const go=()=>{if(!ready){ready=true;window.FB=FBX}};
-onAuthStateChanged(auth,u=>{if(u)go();else signInAnonymously(auth).catch(()=>go())});
-setTimeout(go,6000);
+onAuthStateChanged(auth,()=>go());setTimeout(go,4000);
 </script>
 </body></html>
