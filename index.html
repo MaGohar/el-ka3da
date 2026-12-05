@@ -22,6 +22,7 @@ button{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pri{background:var(--acc);color:#1a1a00;border-color:var(--acc)}
 [hidden]{display:none!important}
+body.skru{--bg:#0f1a14;--pan:#16271e;--line:#2f5a43;--bg2:#13211a;--nav:#08110c;--bar:#0f1a14e6;--acc:#ff5a5a;--mut:#b9d3c5}
 body.film{--bg:#17080c;--pan:#2a0f17;--line:#5c1d2c;--bg2:#200b11;--nav:#0f0508;--bar:#17080ce6;--acc:#ffd166;--mut:#d9b3bc}
 body.est{--bg:#1f140c;--pan:#2e1e12;--line:#5a3a20;--bg2:#26180e;--nav:#140c06;--bar:#1f140ce6;--acc:#ffb347;--mut:#d2b79a}
 body.padel{--bg:#0a1d3a;--pan:#123061;--line:#25528f;--bg2:#0d2550;--nav:#06142b;--bar:#0a1d3ae6;--acc:#d7f542;--mut:#a9bbd6}
@@ -39,7 +40,7 @@ header h1{font-size:clamp(36px,7vw,52px);text-transform:none}
 header p{margin:6px 0 0;color:var(--mut)}
 </style>
 <header data-pg="play"><div class="band"><a href="#home" class="bk" aria-label="Back to Home">‹ Home</a><button id="gsw" aria-haspopup="true" aria-expanded="false"></button>
-<div id="gmenu" hidden role="menu"><button data-cg="fifa" role="menuitem"><span>⚽</span><b>Hat El Dera3</b><small dir="rtl">هات الدراع · Football</small></button><button data-cg="padel" role="menuitem"><span>🎾</span><b>Hat El Madrab</b><small dir="rtl">هات المضرب · Padel</small></button><button data-cg="est" role="menuitem" class="fest"><span>🃏</span><b>Hat El Kotshena</b><small dir="rtl">هات الكتشينة · Estimation</small></button><button data-cg="film" role="menuitem"><span>🎬</span><b>Hat El Film</b><small dir="rtl">هات الفيلم · Movie charades</small></button><div id="gnote" hidden></div></div>
+<div id="gmenu" hidden role="menu"><button data-cg="fifa" role="menuitem"><span>⚽</span><b>Hat El Dera3</b><small dir="rtl">هات الدراع · Football</small></button><button data-cg="padel" role="menuitem"><span>🎾</span><b>Hat El Madrab</b><small dir="rtl">هات المضرب · Padel</small></button><button data-cg="est" role="menuitem" class="fest"><span>🃏</span><b>Hat El Kotshena</b><small dir="rtl">هات الكتشينة · Estimation</small></button><button data-cg="film" role="menuitem"><span>🎬</span><b>Hat El Film</b><small dir="rtl">هات الفيلم · Movie charades</small></button><button data-cg="skru" role="menuitem"><span>🔩</span><b>Hat El Skru</b><small dir="rtl">هات السكرو · Skru cards</small></button><div id="gnote" hidden></div></div>
 <p id="gtag"></p><button id="vox" style="margin-top:8px">🔊 Announcer: on</button></div></header>
 
 <style>
@@ -97,14 +98,14 @@ header p{margin:6px 0 0;color:var(--mut)}
 .hhero{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 20px;background:radial-gradient(120% 140% at 100% 0%,#1d6b45 0%,var(--pan) 45%,var(--bg) 100%);border:1px solid var(--line);box-shadow:0 18px 40px #0007}
 body.padel .hhero{background:radial-gradient(120% 140% at 100% 0%,#2b5fa8 0%,var(--pan) 45%,var(--bg) 100%)}
 /* neutral (non-game) pages: Home, Table, Matches, Stats, Settings — night purple */
-body:not([data-ctx=game]),body.padel:not([data-ctx=game]),body.est:not([data-ctx=game]),body.film:not([data-ctx=game]){--bg:#160f2b;--pan:#241943;--line:#3b2d6a;--bg2:#1c1436;--nav:#0e0920;--bar:#160f2be6;--acc:#ffc94a;--mut:#b9add8}
+body:not([data-ctx=game]),body.padel:not([data-ctx=game]),body.est:not([data-ctx=game]),body.film:not([data-ctx=game]),body.skru:not([data-ctx=game]){--bg:#160f2b;--pan:#241943;--line:#3b2d6a;--bg2:#1c1436;--nav:#0e0920;--bar:#160f2be6;--acc:#ffc94a;--mut:#b9add8}
 body:not([data-ctx=game]) .hhero{background:radial-gradient(120% 140% at 100% 0%,#6a3fc0 0%,var(--pan) 45%,var(--bg) 100%)}
 .hhero small{color:var(--acc);font-weight:700;letter-spacing:.02em}.hhero h1{font-size:clamp(34px,9vw,48px);margin:6px 0 4px}.hhero p{margin:0;color:var(--mut)}
 .hchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hchips span{background:#0006;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
 .hsec{margin-top:26px}.hsec>h2{font-size:26px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.hsec>h2 a{font:600 14px Inter,sans-serif;color:var(--acc);text-decoration:none}
 .games{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .gcard{position:relative;text-align:left;border-radius:20px;padding:16px;min-height:150px;border:2px solid transparent;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 12px 28px #0006;cursor:pointer}
-.gcard.fb{background:linear-gradient(150deg,#2e9c5e,#0d3b25)}.gcard.pd{background:linear-gradient(150deg,#3b7fd6,#0c2551)}.gcard.cd.fm{background:linear-gradient(150deg,#c2334f,#3a0d17)}.gcard.cd{background:linear-gradient(150deg,#b0763a,#3a210d);grid-column:1/-1;min-height:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}
+.gcard.fb{background:linear-gradient(150deg,#2e9c5e,#0d3b25)}.gcard.pd{background:linear-gradient(150deg,#3b7fd6,#0c2551)}.gcard.cd.fm{background:linear-gradient(150deg,#c2334f,#3a0d17)}.gcard.cd.sk{background:linear-gradient(150deg,#2f9e63 0%,#0f3a24 55%,#7a1d1d 100%)}.gcard.cd{background:linear-gradient(150deg,#b0763a,#3a210d);grid-column:1/-1;min-height:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}
 .gcard.on{border-color:var(--acc)}.gcard .ge{font-size:38px;line-height:1}.gcard b{font:800 24px/1 "Saira Condensed",sans-serif;display:block}.gcard .ga{font:700 15px Cairo,sans-serif;opacity:.85}.gcard small{opacity:.85;font-size:13px}
 .gcard .tn{position:absolute;top:10px;right:10px;background:var(--acc);color:#111;border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px}
 .spot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-radius:20px;padding:16px;background:linear-gradient(135deg,#ffe14a22,transparent 60%),var(--pan);border:1px solid var(--acc)}
@@ -140,6 +141,10 @@ body:not([data-ctx=game]) .hhero{background:radial-gradient(120% 140% at 100% 0%
 .fok{min-height:80px;font-size:26px!important}.fpeek{color:var(--mut);font-size:14px}.fpeek b{display:block;color:var(--ink);font-size:18px;margin-top:4px}
 .flog{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}.flog li{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px}.ftabs button small{display:block;font-size:11px;font-weight:500;opacity:.8}.ftabs button.on small{color:#1a1000;opacity:1}.ftag{justify-self:center;font-size:13px;font-weight:700;color:var(--acc)}.fhint{font-size:13px;margin:10px 2px}.flog .ok{color:#5ee08a}.flog .no{color:var(--mut);text-decoration:line-through}
 .flog i{float:right;font-style:normal;color:var(--mut)}.flog span{font-weight:800;margin-right:4px}.flog .t1{color:#ff9b80}.flog .t2{color:#80cfff}
+.skhead{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}.skhead div{flex:1 0 auto;min-width:80px;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:8px 10px}.skhead small{display:block;color:var(--mut);font-weight:700}.skhead b{font:800 30px/1 "Saira Condensed",sans-serif}.skhead .lead{border-color:#4ee38a}.skhead .lead b{color:#4ee38a}
+.skrow{display:grid;grid-template-columns:minmax(0,1fr) 84px auto;gap:8px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin-bottom:8px}.skrow.cal{border-color:var(--acc)}
+.skrow input{min-height:48px;font:800 24px "Saira Condensed",sans-serif;text-align:center;border-radius:12px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);width:100%;margin:0}.skrow button{min-height:48px;border-radius:12px;font-weight:700}.skrow button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.skpv{grid-column:1/-1;font:800 16px "Saira Condensed",sans-serif;color:var(--acc)}.skpv:empty{display:none}.eboard tr.skt td{border-top:2px solid var(--line)}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:14px;background:#fff;color:#1f1f1f;font:600 17px Inter,sans-serif;border:1px solid #dadce0;box-shadow:0 2px 6px #0004;cursor:pointer}
 .acct{margin:12px 0}.acct select{min-height:48px;border-radius:12px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);padding:0 12px;font-size:16px}.acct .why{color:var(--mut);font-size:14px;margin:8px 2px 0}
 .me{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -167,7 +172,7 @@ body[data-ctx=game] header[data-pg=play]{display:block}
 body[data-ctx=game]:not([data-pg=play]) #gtag,body[data-ctx=game]:not([data-pg=play]) #vox{display:none}
 body[data-ctx=game] .vchips{display:none}body:not([data-ctx=game]) .gonly{display:none}
 .vchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}.vchips button{flex:none;border-radius:999px;padding:8px 14px;font-weight:700;border:1px solid var(--line);background:var(--pan);color:var(--ink);min-height:40px}
-.vchips button.on{background:var(--acc);color:#1a1300;border-color:var(--acc)}.vchips button[data-hv=fifa]:not(.on){border-color:#2e9c5e;color:#9fe7bd}.vchips button[data-hv=padel]:not(.on){border-color:#3b7fd6;color:#a9c9ff}.vchips button[data-hv=est]:not(.on){border-color:#b0763a;color:#ffd2a3}.vchips button[data-hv=film]:not(.on){border-color:#c2334f;color:#ffb3c1}
+.vchips button.on{background:var(--acc);color:#1a1300;border-color:var(--acc)}.vchips button[data-hv=fifa]:not(.on){border-color:#2e9c5e;color:#9fe7bd}.vchips button[data-hv=padel]:not(.on){border-color:#3b7fd6;color:#a9c9ff}.vchips button[data-hv=est]:not(.on){border-color:#b0763a;color:#ffd2a3}.vchips button[data-hv=film]:not(.on){border-color:#c2334f;color:#ffb3c1}.vchips button[data-hv=skru]:not(.on){border-color:#2f9e63;color:#a6f0c6}
 .vchips button[disabled]{opacity:.5;border-style:dashed}.vband{padding-bottom:0}
 #gate{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #gate[hidden]{display:none}
@@ -176,7 +181,7 @@ body[data-ctx=game] .vchips{display:none}body:not([data-ctx=game]) .gonly{displa
 .feat{list-style:none;padding:0;margin:14px 0 6px;text-align:left;display:grid;gap:6px}.feat li{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px}
 .glg{display:flex;gap:8px;margin-top:8px}.glg button{flex:1;min-height:52px;text-align:left}.glg .on{border-color:var(--acc);color:var(--acc)}
 #gate input{width:100%;min-height:52px;font-size:22px;text-align:center;border-radius:12px;border:1px solid var(--line);background:#000;color:var(--acc);margin:14px 0;letter-spacing:.1em}
-body:not([data-pg=play]) #undoAll,body.est #undoAll,body.film #undoAll{display:none!important}
+body:not([data-pg=play]) #undoAll,body.est #undoAll,body.film #undoAll,body.skru #undoAll{display:none!important}
 #undoAll{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;background:var(--acc);color:#1a1a00;border-color:var(--acc);box-shadow:0 8px 24px #0008;border-radius:999px;padding:0 18px}
 #undoAll[hidden]{display:none}
 </style>
@@ -392,7 +397,7 @@ const R4=()=>!(typeof S!=='undefined'&&S&&S.rule4===false)&&!PADEL();
 // ---- 🎾 PADEL ----
 const CG=()=>(typeof S!=='undefined'&&S&&(S.cg||(S.game==='padel'?'padel':'fifa')))||'fifa';
 const PADEL=()=>CG()==='padel';
-const spOf=m=>m&&['padel','est','film'].includes(m.sp)?m.sp:'fifa';const EST=()=>CG()==='est',FILM=()=>CG()==='film';const SPI=m=>({padel:'🎾',est:'🃏',film:'🎬'})[spOf(m)]||'⚽';
+const spOf=m=>m&&['padel','est','film','skru'].includes(m.sp)?m.sp:'fifa';const EST=()=>CG()==='est',FILM=()=>CG()==='film',SKRU=()=>CG()==='skru';const SPI=m=>({padel:'🎾',est:'🃏',film:'🎬',skru:'🔩'})[spOf(m)]||'⚽';
 const PT=()=>({n:'🎾',s:3,l:''});
 const PCFG0={sets:4,mode:'fixed',games:6,deuce:'ask',gn:3};
 const PCFG=()=>Object.assign({},PCFG0,(typeof S!=='undefined'&&S&&S.pcfg)||{});
@@ -429,7 +434,8 @@ const PRT=n=>perfRatings()[n]||3;
 const avgR=(ps,R)=>ps.reduce((a,p)=>a+((R||perfRatings())[p]||3),0)/ps.length;
 // player-rating factor uses ratings from the matches played BEFORE this one
 const PRF=(sides,i,m)=>{const ix=m?S.hist.indexOf(m):-1,R=perfRatings(ix>=0?ix:null,m?spOf(m):CG());return Math.min(2,Math.max(0.4,1+0.2*(avgR(sides[1-i].ps,R)-avgR(sides[i].ps,R))))};
-const ptsFor=(m,i)=>{if(m.sp==='film'){const d=m.g[i]-m.g[1-i];return d>0?Math.max(1,Math.round(d*5)/10):0}
+const ptsFor=(m,i)=>{if(m.sp==='skru'){if(i)return 0;const k=m.sk||{},w=Math.min(...k.tot),rest=k.tot.filter(x=>x>w);return Math.max(1,Math.round((rest.length?Math.min(...rest)-w:10))/10)}
+  if(m.sp==='film'){const d=m.g[i]-m.g[1-i];return d>0?Math.max(1,Math.round(d*5)/10):0}
   if(m.sp==='est'){const d=m.g[i]-m.g[1-i];return d>0?Math.max(1,Math.round(d/2.5)/10):0}
   if(m.sp==='padel'){const f=FACS('padel'),d=(m.g[0]-m.g[1])*(i?-1:1),bag=(m.sets||[]).filter(x=>x[i]>0&&x[1-i]===0).length;
     return (d>0?d+0.5*bag:d===0?1:0)*(f.pr?PRF(m.sides,i,m):1)}
@@ -660,7 +666,7 @@ function talk(m){const d=m.g[0]-m.g[1];if(!d)return pickL(TT.draw);
 function champTalk(c){return pickL(['{C} هو الكبير النهارده 👑 والباقي يتعلموا','{C} شال الليلة كلها على كتفه 💪','محدش يكلم {C} النهارده… هو الملك 🐐','{C} قفل القعدة… حد يعمله تمثال 🗿']).replace(/{C}/g,'\u2068'+c+'\u2069')}
 // ---- duo stats
 function renderDuos(){const o={};
-  viewHist().forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>{if(sd.ps.length<2)return;const my=i?-d:d,k=sd.ps.slice().sort().join(' & ');
+  viewHist().filter(m=>m.sp!=='skru').forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>{if(sd.ps.length<2)return;const my=i?-d:d,k=sd.ps.slice().sort().join(' & ');
     const r=o[k]||(o[k]={n:k,P:0,W:0,D:0,L:0,F:0,A:0,Pts:0});r.P++;r.F+=m.g[i];r.A+=m.g[1-i];r.Pts+=ptsFor(m,i);if(my>0)r.W++;else if(my<0)r.L++;else r.D++})});
   const srt=S.dsort||'win',v=Object.values(o).sort(srt==='pts'?(a,b)=>b.Pts/b.P-a.Pts/a.P||b.P-a.P:srt==='p'?(a,b)=>b.P-a.P||b.W-a.W:(a,b)=>b.W/b.P-a.W/a.P||b.P-a.P||b.Pts-a.Pts);
   ['win','pts','p'].forEach((x,i)=>document.getElementById('ds'+(i+1)).className=srt===x?'on':'');
@@ -711,6 +717,11 @@ let ADMNEXT=null;
 function askAdmin(next){if(CUR!==MAIN&&S.adminHash){const m=document.getElementById('lgmsg')||document.getElementById('msg');flash('🔒 Only the league creator or Marwan can do that.');if(m)m.textContent='🔒 Only the league creator or Marwan can do that.';return}ADMNEXT=next;const a=document.getElementById('adm');a.hidden=false;document.getElementById('admerr').textContent='';const i=document.getElementById('admpw');i.value='';setTimeout(()=>i.focus(),50)}
 const FACI=[['bonus','🛡️ Team bonus','Weaker team (fewer stars) = bigger bonus'],['gap','⚖️ Rating gap','Beat a stronger team → more points; a weaker one → fewer'],['speed','⚡ Speed','Win by 4 goals early → up to ×2'],['wolf','🐺 Lone wolf (2 vs 1)','Solo player ×1.5, the pair ×0.75'],['pr','⭐ Player rating','Earned from results: win more → higher rating. Beating better players pays more']];
 function renderHow(){const h=document.getElementById('howpts');if(!h)return;
+  if(SKRU()){h.innerHTML=`<p class="big1">Lowest <span>total</span> wins — call <span>Skru</span> at the right time. 🔩</p><div class="how">
+    <div class="rule"><b>🃏 The cards</b><p>4 face-down cards each, look at 2 at the start. −1 and Skru Driver (0) are the best; +20 and Red Skru (25) the worst. An action card stuck in your hand counts 10.</p></div>
+    <div class="rule"><b>📣 Calling Skru</b><p>Lowest (or tied lowest) when you call → you score 0 that round. Not the lowest → your total is doubled.</p></div>
+    <div class="rule"><b>🔁 Rounds</b><p>Usually 5 rounds. Add everyone’s cards each round; the lowest total after the last round wins the game.</p></div>
+    <div class="rule"><b>🏆 League points</b><p>Only the winner scores: 1 point for every 10 they finish ahead of 2nd place (min 1).</p></div></div>`;return}
   if(FILM()){h.innerHTML=`<p class="big1">Act it, <span>don’t say it</span> — guess it <span>fast</span>. 🎬</p><div class="how">
     <div class="rule"><b>👥 Teams</b><p>Players tonight are split into 2 random teams. Teams take turns; everyone on a team gets a go at acting.</p></div>
     <div class="rule"><b>🎬 The movie</b><p>The app deals a random movie (Egyptian, foreign or both), or the other team picks one and whispers it. Only the actor looks.</p></div>
@@ -745,6 +756,7 @@ function renderHow(){const h=document.getElementById('howpts');if(!h)return;
   ${r('','🤝 Draw','Everyone gets their team bonus — so even a draw with a weak team is worth something.')}</div>
   <div class="ex" style="margin-top:10px">Example: <b>Wrexham (3.5★)</b> beat <b>Barcelona (5★)</b> 3–1<br>2 goals × 2.5 bonus × 1.38 rating gap = <b>6.9 points each</b> 🎉</div>`}
 function renderFacs(){const f=FAC(),b=document.getElementById('facs');if(!b)return;
+  if(SKRU()){b.innerHTML='<p class="out">🔩 Number of rounds is chosen when you start a game.</p>';return}
   if(FILM()){b.innerHTML='<p class="out">🎬 Time per turn, turns per team and the movie list are chosen when you start a game.</p>';return}
   if(EST()){b.innerHTML='<p class="out">🃏 Estimation uses the standard app scoring (see “How points work”). Nothing to switch on or off here.</p>';return}
   if(PADEL()){const c=PCFG();const sel=(k,opts)=>`<select data-pc="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(c[k])===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;
@@ -943,11 +955,55 @@ function filmClick(a,v){const c=S.cur;
     flash(w<0?'Saved — a draw':`Saved — ${m.sides[w].ps.join(' & ')} +${+ptsFor(m,w).toFixed(1)} each`);return}
   save();render()}
 
+
+// ---- 🔩 HAT EL SKRU: everyone for themselves, lowest total wins
+function skRound(k,r){const t=r.v.map(x=>+x||0),lo=Math.min(...t),c=r.c;return t.map((x,i)=>i!==c?x:(x<=lo?0:x*2))}
+function skTot(k){const t=k.players.map(()=>0);k.rounds.forEach(r=>r.p.forEach((v,i)=>t[i]+=v));return t}
+function skruStage(){const c=S.cur;
+  if(!c||c.sp!=='skru'){const on=ON(),pk=(S.skPick||[]).filter(p=>on.includes(p)),use=pk.length>=2?pk:on,R=S.skR||5;
+    return `<div class="est0"><p class="out">Everyone for themselves. Tap to choose who’s playing (${use.length} playing${pk.length>=2?'':' — everyone tonight'}).</p>
+    <div class="epick">${on.map(p=>`<button data-sk="pk|${esc(p)}" class="${pk.includes(p)?'on':''}">${esc(p)}</button>`).join('')}</div>
+    <p class="out flab">🔁 Rounds</p><div class="ftabs">${[3,5,7].map(n=>`<button data-sk="rn|${n}" class="${R===n?'on':''}">${n}</button>`).join('')}</div>
+    <label class="frl"><input type="checkbox" ${S.friendly?'checked':''} data-sk="fr|0"> 🤝 Friendly (not counted)</label>
+    <button class="pri" data-sk="go|0" style="width:100%;min-height:56px;font-size:20px" ${use.length<2?'disabled':''}>🔩 Deal</button></div>`}
+  const k=c.sk,n=k.rounds.length+1,tot=skTot(k),done=n>k.R,r=k.r,lo=Math.min(...tot),ord=tot.map((t,i)=>[t,i]).sort((a,b)=>a[0]-b[0]);
+  const head=`<div class="skhead">${ord.map(([t,i],j)=>`<div class="${j===0&&k.rounds.length?'lead':''}"><small>${j===0&&k.rounds.length?'👑 ':''}${esc(k.players[i])}</small><b>${t}</b></div>`).join('')}</div>`;
+  let body='';
+  if(done)body=`<div class="eend">🏁 All ${k.R} rounds played!</div>`;
+  else{const pv=r.v.every(x=>x!==''&&x!=null)&&r.c>=0?skRound(k,r):null;
+    body=`<div class="eround"><b>Round ${n}/${k.R}</b><span class="etag">Type each hand’s total · tap 📣 on who called Skru</span></div>
+    ${k.players.map((p,i)=>`<div class="skrow ${r.c===i?'cal':''}"><span class="en">${esc(p)}</span><input type="number" inputmode="numeric" data-skv="${i}" value="${r.v[i]??''}" placeholder="0" aria-label="${esc(p)} hand total"><button data-sk="cl|${i}" class="${r.c===i?'on':''}">📣 Skru</button><span class="skpv" id="skpv${i}">${pv?(pv[i]!==(+r.v[i]||0)?`→ ${pv[i]}`:''):''}</span></div>`).join('')}
+    <p class="eov" id="skmsg">${r.c<0?'Who called Skru? Tap 📣':''}</p>
+    <button class="pri" data-sk="sc|0" style="width:100%;min-height:52px">✓ Score round</button>`}
+  const rows=k.rounds.map((x,j)=>`<tr><td>${j+1}</td>${x.p.map((v,i)=>`<td class="${x.c===i?(v===0?'up':'dn'):''}">${v}${x.c===i?'<small>📣</small>':''}</td>`).join('')}</tr>`).join('');
+  const board=k.rounds.length?`<div class="scroll"><table class="eboard"><thead><tr><th>R</th>${k.players.map(p=>`<th>${esc(p)}</th>`).join('')}</tr></thead><tbody>${rows}<tr class="skt"><td>Σ</td>${tot.map(t=>`<td class="${t===lo?'up':''}">${t}</td>`).join('')}</tr></tbody></table></div>`:'';
+  return `${head}${body}${board}<div class="acts" style="margin-top:12px"><button class="${done?'pri':''}" data-sk="end|0" ${k.rounds.length?'':'disabled'}>🏁 End game &amp; save</button><button data-sk="un|0" ${k.rounds.length?'':'disabled'}>↩ Undo round</button><button data-sk="cx|0">${S.estCx?'Tap again to cancel':'✖ Cancel game'}</button></div>`}
+function skruClick(a,v){const c=S.cur;
+  if(a==='pk'){const p=S.skPick||[];S.skPick=p.includes(v)?p.filter(x=>x!==v):p.concat(v);save();render();return}
+  if(a==='rn'){S.skR=+v;save();render();return}
+  if(a==='fr'){S.friendly=!S.friendly;save();render();return}
+  if(a==='go'){const on=ON(),pk=(S.skPick||[]).filter(p=>on.includes(p)),pl=(pk.length>=2?pk:on).slice().sort(()=>Math.random()-.5);if(pl.length<2){flash('Need at least 2 players');return}
+    S.cur={sp:'skru',sides:[{ps:pl,t:{n:'Skru',s:3,l:''},k:1}],out:[],fr:!!S.friendly,sk:{players:pl,R:S.skR||5,rounds:[],r:{v:pl.map(()=>''),c:-1}}};
+    save();render();say(`Skru! ${pl.join(', ')}. Lowest total wins.`);return}
+  if(!c||c.sp!=='skru')return;const k=c.sk,r=k.r;
+  if(a==='cx'){if(!S.estCx){S.estCx=1;render();setTimeout(()=>{S.estCx=0;render()},3000);return}S.estCx=0;S.cur=null;save();render();flash('Game cancelled');return}
+  if(a==='cl')r.c=r.c===+v?-1:+v;
+  if(a==='sc'){const m=document.getElementById('skmsg');if(r.c<0){if(m)m.textContent='⚠️ Tap 📣 on whoever called Skru first.';return}
+    const p=skRound(k,r),hit=p[r.c]===0;k.rounds.push({v:r.v.map(x=>+x||0),c:r.c,p});k.r={v:k.players.map(()=>''),c:-1};
+    say(hit?`${k.players[r.c]} called it right! Zero points.`:`Ouch! ${k.players[r.c]} called Skru and wasn’t lowest. Doubled!`)}
+  if(a==='un'){const x=k.rounds.pop();if(x)k.r={v:x.v.map(String),c:x.c}}
+  if(a==='end'){const t=skTot(k),w=Math.min(...t),win=k.players.filter((p,i)=>t[i]===w),lose=k.players.filter((p,i)=>t[i]!==w);
+    const {sk,out,...cm}=c;S.hist.push({...cm,sp:'skru',sides:[{ps:win,t:{n:'Skru',s:3,l:''},k:1},{ps:lose,t:{n:'Skru',s:3,l:''},k:1}],g:lose.length?[1,0]:[0,0],sk:{players:k.players,tot:t,R:k.R,rounds:k.rounds},min:0,ses:S.ses});
+    S.cur=null;const m=S.hist.at(-1);save();render();say(`Game over! ${win.join(' and ')} win${win.length>1?'':'s'} with ${w}.`);flash(`Saved — ${win.join(' & ')} +${+ptsFor(m,0).toFixed(1)}`);return}
+  save();render()}
+document.addEventListener('input',e=>{const i=e.target&&e.target.dataset&&e.target.dataset.skv;if(i==null||!S||!S.cur||S.cur.sp!=='skru')return;const k=S.cur.sk;k.r.v[+i]=e.target.value;save(true);
+  const r=k.r,ok=r.v.every(x=>x!==''&&x!=null)&&r.c>=0,pv=ok?skRound(k,r):null;k.players.forEach((p,j)=>{const el=document.getElementById('skpv'+j);if(el)el.textContent=pv&&pv[j]!==(+r.v[j]||0)?'→ '+pv[j]:''})});
+
 // ---- 🏠 HOME: tonight's game + everything combined across games
 function renderHome(){const box=document.getElementById('homeb');if(!box||!S)return;
-  const H=S.hist.filter(m=>!m.fr),HF=H.filter(m=>spOf(m)==='fifa'),HP=H.filter(m=>spOf(m)==='padel'),HE=H.filter(m=>spOf(m)==='est'),HM=H.filter(m=>spOf(m)==='film'),byE={},byM={};
+  const H=S.hist.filter(m=>!m.fr),HF=H.filter(m=>spOf(m)==='fifa'),HP=H.filter(m=>spOf(m)==='padel'),HE=H.filter(m=>spOf(m)==='est'),HM=H.filter(m=>spOf(m)==='film'),HS=H.filter(m=>spOf(m)==='skru'),byE={},byM={},byS={};
   const nightsPlayed=new Set(H.map(m=>m.ses)).size,ses=S.sessions.find(x=>x.id===S.ses)||{};
-  const all=stats(H),sf=stats(HF),sp=stats(HP),byF={},byP={};stats(HE).forEach(r=>byE[r.p]=r);stats(HM).forEach(r=>byM[r.p]=r);sf.forEach(r=>byF[r.p]=r);sp.forEach(r=>byP[r.p]=r);
+  const all=stats(H),sf=stats(HF),sp=stats(HP),byF={},byP={};stats(HE).forEach(r=>byE[r.p]=r);stats(HM).forEach(r=>byM[r.p]=r);stats(HS).forEach(r=>byS[r.p]=r);sf.forEach(r=>byF[r.p]=r);sp.forEach(r=>byP[r.p]=r);
   const rows=all.filter(r=>r.P).sort((a,b)=>b.Pts-a.Pts||b.W-a.W),top=rows[0];
   const last=(arr)=>arr.length?S.sessions.find(x=>x.id===arr.at(-1).ses):null;
   const gc=(k,cls,e,n,ar,arr,extra)=>{const l=last(arr);return `<button class="gcard ${cls} ${CG()===k?'on':''}" data-play="${k}">${CG()===k?'<span class="tn">TONIGHT</span>':''}<span class="ge">${e}</span><span><b>${n}</b><span class="ga" dir="rtl">${ar}</span></span><small>${arr.length} match${arr.length===1?'':'es'}${l?' · last '+esc(l.date):''}${extra||''}</small></button>`};
@@ -955,28 +1011,28 @@ function renderHome(){const box=document.getElementById('homeb');if(!box||!S)ret
   // records across every game
   const rec=[];
   {let bn=null;S.sessions.forEach(x=>{const st=stats(H.filter(m=>m.ses===x.id))[0];if(st&&st.Pts>0&&(!bn||st.Pts>bn.p))bn={p:st.Pts,n:st.p,s:x}});if(bn)rec.push(['🌙','Best night ever',esc(bn.n),`${+bn.p.toFixed(1)} pts · ${esc(bn.s.name)}`])}
-  {let bm=null;H.forEach(m=>[0,1].forEach(i=>{const p=ptsFor(m,i);if(p>0&&(!bm||p>bm.p))bm={p,m,i}}));if(bm)rec.push([SPI(bm.m),'Biggest single win',esc(bm.m.sides[bm.i].ps.join(' & ')),`+${+bm.p.toFixed(1)} ${spOf(bm.m)==='padel'?setsStr(bm.m.sets||[]):spOf(bm.m)==='est'?bm.m.g[bm.i]+'–'+bm.m.g[1-bm.i]+' at cards':spOf(bm.m)==='film'?bm.m.g[bm.i]+'–'+bm.m.g[1-bm.i]+' at movies':bm.m.g[bm.i]+'–'+bm.m.g[1-bm.i]+' with '+esc(bm.m.sides[bm.i].t.n)}`])}
+  {let bm=null;H.forEach(m=>[0,1].forEach(i=>{const p=ptsFor(m,i);if(p>0&&(!bm||p>bm.p))bm={p,m,i}}));if(bm)rec.push([SPI(bm.m),'Biggest single win',esc(bm.m.sides[bm.i].ps.join(' & ')),`+${+bm.p.toFixed(1)} ${spOf(bm.m)==='padel'?setsStr(bm.m.sets||[]):spOf(bm.m)==='est'?bm.m.g[bm.i]+'–'+bm.m.g[1-bm.i]+' at cards':spOf(bm.m)==='film'?bm.m.g[bm.i]+'–'+bm.m.g[1-bm.i]+' at movies':spOf(bm.m)==='skru'?'lowest '+Math.min(...(bm.m.sk||{tot:[0]}).tot)+' at Skru':bm.m.g[bm.i]+'–'+bm.m.g[1-bm.i]+' with '+esc(bm.m.sides[bm.i].t.n)}`])}
   {const cur={},best={};H.forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>sd.ps.forEach(p=>{const my=i?-d:d;cur[p]=my>0?(cur[p]||0)+1:0;best[p]=Math.max(best[p]||0,cur[p])}))});const b=Object.entries(best).sort((a,b)=>b[1]-a[1])[0];if(b&&b[1]>1)rec.push(['🔥','Longest win streak',esc(b[0]),b[1]+' wins in a row (all games)'])}
-  {const du={};H.forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>{if(sd.ps.length<2)return;const k=sd.ps.slice().sort().join(' & '),r=du[k]||(du[k]={P:0,W:0});r.P++;if((i?-d:d)>0)r.W++})});const b=Object.entries(du).filter(x=>x[1].P>=2).sort((a,b)=>b[1].W/b[1].P-a[1].W/a[1].P||b[1].P-a[1].P)[0];if(b)rec.push(['🤝','Dream team',esc(b[0]),`${b[1].W}/${b[1].P} wins together`])}
+  {const du={};H.filter(m=>m.sp!=='skru').forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>{if(sd.ps.length<2)return;const k=sd.ps.slice().sort().join(' & '),r=du[k]||(du[k]={P:0,W:0});r.P++;if((i?-d:d)>0)r.W++})});const b=Object.entries(du).filter(x=>x[1].P>=2).sort((a,b)=>b[1].W/b[1].P-a[1].W/a[1].P||b[1].P-a[1].P)[0];if(b)rec.push(['🤝','Dream team',esc(b[0]),`${b[1].W}/${b[1].P} wins together`])}
   {const b=rows.filter(r=>r.P>=3).sort((a,b)=>b.Pts/b.P-a.Pts/a.P)[0];if(b)rec.push(['🎯','Most efficient',esc(b.p),`${+(b.Pts/b.P).toFixed(2)} pts per match`])}
   {const b=rows.slice().sort((a,b)=>b.P-a.P)[0];if(b)rec.push(['💪','Iron man',esc(b.p),`${b.P} matches played`])}
   {let up=null;HF.forEach(m=>{const d=m.g[0]-m.g[1];if(!d)return;const w=d>0?0:1,gap=m.sides[1-w].t.s-m.sides[w].t.s;if(gap>0&&(!up||gap>up.gap))up={gap,m,w}});if(up)rec.push(['😱','Biggest upset',esc(up.m.sides[up.w].ps.join(' & ')),`${esc(up.m.sides[up.w].t.n)} (${up.m.sides[up.w].t.s}★) beat ${esc(up.m.sides[1-up.w].t.n)} (${up.m.sides[1-up.w].t.s}★)`])}
   {const f=HF.filter(m=>m.min>0).sort((a,b)=>a.min-b.min)[0];if(f){const w=f.g[0]>f.g[1]?0:1;rec.push(['⚡','Fastest knockout',f.min+"'",`${esc(f.sides[w].ps.join(' & '))} · ${f.g[w]}–${f.g[1-w]}`])}}
   const goals=HF.reduce((a,m)=>a+m.g[0]+m.g[1],0),sets=HP.reduce((a,m)=>a+(m.sets||[]).length,0);
   const feed=S.hist.slice(-6).reverse().map(m=>{const d=m.g[0]-m.g[1],w=d>0?0:d<0?1:-1,pad=spOf(m)==='padel';const ic=SPI(m);
-    const wi=w<0?0:w,sc=pad?(m.sets||[]).map(x=>x[wi]+'–'+x[1-wi]).join('  '):m.g[wi]+'–'+m.g[1-wi];const p=w<0?ptsFor(m,0):ptsFor(m,w);
+    const wi=w<0?0:w,sc=m.sp==='skru'?'Skru · lowest '+Math.min(...(m.sk||{tot:[0]}).tot):pad?(m.sets||[]).map(x=>x[wi]+'–'+x[1-wi]).join('  '):m.g[wi]+'–'+m.g[1-wi];const p=w<0?ptsFor(m,0):ptsFor(m,w);
     return `<div class="fi"><span class="fe">${ic}</span><span><b>${esc(w<0?m.sides[0].ps.join(' & '):m.sides[w].ps.join(' & '))}</b> ${w<0?'drew with':'beat'} ${esc((w<0?m.sides[1]:m.sides[1-w]).ps.join(' & '))}<small>${sc}${m.fr?' · friendly':''} · ${esc((S.sessions.find(x=>x.id===m.ses)||{}).name||'')}</small></span><span class="fp">${m.fr?'—':'+'+(+p.toFixed(1))}</span></div>`}).join('');
   const nwin=S.sessions.slice().reverse().map(x=>{const w=stats(H.filter(m=>m.ses===x.id))[0];return w&&w.Pts>0?`<div><small>${esc(x.name)} · ${esc(x.date)}</small>👑 <b>${esc(w.p)}</b><small>${+w.Pts.toFixed(1)} pts</small></div>`:''}).join('');
   box.innerHTML=`<div class="hhero">${!FEAT_SIGN?'':ME?`<button class="hacc" data-go2="settings">${avatar()}${esc((ME.name||"").split(" ")[0])}</button>`:`<button class="hacc out" data-gsign="1">Sign in</button>`}<small>${esc(ses.name||'Tonight')} · ${esc(ses.date||today())}</small><h1>${esc(S.lname||'La3abni')}</h1><p>${myPlayer()?`Welcome back, ${esc(myPlayer())}!`:'Welcome back!'} Pick tonight’s game and let the trash talk begin. 🔥</p>
     <div class="hchips"><span>👥 ${ON().length} playing tonight</span><span>🌙 ${nightsPlayed} night${nightsPlayed===1?'':'s'}</span><span>🎮 ${H.length} matches</span>${top?`<span>👑 ${esc(top.p)}</span>`:''}</div></div>
-  ${S.cur?`<div class="hsec"><button class="spot" data-play="${CG()}" style="width:100%;text-align:left;color:var(--ink);cursor:pointer"><span class="cr">⏸️</span><span><small>Game in progress · ${({padel:'🎾 Hat El Madrab',est:'🃏 Hat El Kotshena',film:'🎬 Hat El Film'})[CG()]||'🎮 Hat El Dera3'}</small><b>Resume match ›</b><small>${esc(S.cur.sides?S.cur.sides.map(x=>x.ps.join(' & ')).join(' vs '):'')}</small></span></button></div>`:''}
+  ${S.cur?`<div class="hsec"><button class="spot" data-play="${CG()}" style="width:100%;text-align:left;color:var(--ink);cursor:pointer"><span class="cr">⏸️</span><span><small>Game in progress · ${({padel:'🎾 Hat El Madrab',est:'🃏 Hat El Kotshena',film:'🎬 Hat El Film',skru:'🔩 Hat El Skru'})[CG()]||'🎮 Hat El Dera3'}</small><b>Resume match ›</b><small>${esc(S.cur.sides?S.cur.sides.map(x=>x.ps.join(' & ')).join(' vs '):'')}</small></span></button></div>`:''}
   <div class="hsec"><h2>What are we playing tonight?</h2><div class="games">
     ${gc('fifa','fb','🎮','Hat El Dera3','هات الدراع',HF)}${gc('padel','pd','🎾','Hat El Madrab','هات المضرب',HP)}
-    ${FEAT_EST?gc('est','cd','🃏','Hat El Kotshena','هات الكتشينة',HE,' · Estimation'):'<div class="gcard cd" style="opacity:.6;cursor:default"><span class="ge">🃏</span><span><b>Hat El Kotshena</b><small>Estimation · coming soon</small></span></div>'}${gc('film','cd fm','🎬','Hat El Film','هات الفيلم',HM,' · Movie charades')}</div></div>
-  ${top?`<div class="hsec"><div class="spot"><span class="cr">👑</span><span><small>Overall leader · all games</small><b>${esc(top.p)}</b><small>${+top.Pts.toFixed(1)} pts · 🎮 ${+((byF[top.p]||{}).Pts||0).toFixed(1)} · 🎾 ${+((byP[top.p]||{}).Pts||0).toFixed(1)} · 🃏 ${+((byE[top.p]||{}).Pts||0).toFixed(1)} · 🎬 ${+((byM[top.p]||{}).Pts||0).toFixed(1)} · ${top.W}W in ${top.P}</small></span></div></div>`:''}
-  <div class="hsec"><h2>🏆 All-games table <a href="#table">Full table ›</a></h2>${rows.length?`<div class="scroll"><table class="ctab"><thead><tr><th>Player</th><th>🎮</th><th>🎾</th>${FEAT_EST?'<th>🃏</th>':''}<th>🎬</th><th>Total</th><th>M</th><th>Win %</th></tr></thead><tbody>
-    ${rows.map((r,i)=>`<tr class="${r.p===myPlayer()?'mine':''}"><td><span class="med">${medal(i)}</span> <button class="nm" data-prof="${esc(r.p)}">${esc(r.p)}</button></td><td>${+((byF[r.p]||{}).Pts||0).toFixed(1)}</td><td>${+((byP[r.p]||{}).Pts||0).toFixed(1)}</td>${FEAT_EST?`<td>${+((byE[r.p]||{}).Pts||0).toFixed(1)}</td>`:''}<td>${+((byM[r.p]||{}).Pts||0).toFixed(1)}</td><td class="tot">${+r.Pts.toFixed(1)}</td><td>${r.P}</td><td>${Math.round(100*r.W/r.P)}%</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matches yet — pick a game above and play the first one! 🎲</div>'}</div>
-  <div class="hsec"><h2>📊 Numbers</h2><div class="tiles"><div class="tile"><small>Matches</small><b>${H.length}</b><span>🎮 ${HF.length} · 🎾 ${HP.length} · 🃏 ${HE.length} · 🎬 ${HM.length}</span></div><div class="tile"><small>Nights</small><b>${nightsPlayed}</b><span>${S.sessions.length} created</span></div>
+    ${FEAT_EST?gc('est','cd','🃏','Hat El Kotshena','هات الكتشينة',HE,' · Estimation'):'<div class="gcard cd" style="opacity:.6;cursor:default"><span class="ge">🃏</span><span><b>Hat El Kotshena</b><small>Estimation · coming soon</small></span></div>'}${gc('film','cd fm','🎬','Hat El Film','هات الفيلم',HM,' · Movie charades')}${gc('skru','cd sk','🔩','Hat El Skru','هات السكرو',HS,' · Skru cards')}</div></div>
+  ${top?`<div class="hsec"><div class="spot"><span class="cr">👑</span><span><small>Overall leader · all games</small><b>${esc(top.p)}</b><small>${+top.Pts.toFixed(1)} pts · 🎮 ${+((byF[top.p]||{}).Pts||0).toFixed(1)} · 🎾 ${+((byP[top.p]||{}).Pts||0).toFixed(1)} · 🃏 ${+((byE[top.p]||{}).Pts||0).toFixed(1)} · 🎬 ${+((byM[top.p]||{}).Pts||0).toFixed(1)} · 🔩 ${+((byS[top.p]||{}).Pts||0).toFixed(1)} · ${top.W}W in ${top.P}</small></span></div></div>`:''}
+  <div class="hsec"><h2>🏆 All-games table <a href="#table">Full table ›</a></h2>${rows.length?`<div class="scroll"><table class="ctab"><thead><tr><th>Player</th><th>🎮</th><th>🎾</th>${FEAT_EST?'<th>🃏</th>':''}<th>🎬</th><th>🔩</th><th>Total</th><th>M</th><th>Win %</th></tr></thead><tbody>
+    ${rows.map((r,i)=>`<tr class="${r.p===myPlayer()?'mine':''}"><td><span class="med">${medal(i)}</span> <button class="nm" data-prof="${esc(r.p)}">${esc(r.p)}</button></td><td>${+((byF[r.p]||{}).Pts||0).toFixed(1)}</td><td>${+((byP[r.p]||{}).Pts||0).toFixed(1)}</td>${FEAT_EST?`<td>${+((byE[r.p]||{}).Pts||0).toFixed(1)}</td>`:''}<td>${+((byM[r.p]||{}).Pts||0).toFixed(1)}</td><td>${+((byS[r.p]||{}).Pts||0).toFixed(1)}</td><td class="tot">${+r.Pts.toFixed(1)}</td><td>${r.P}</td><td>${Math.round(100*r.W/r.P)}%</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matches yet — pick a game above and play the first one! 🎲</div>'}</div>
+  <div class="hsec"><h2>📊 Numbers</h2><div class="tiles"><div class="tile"><small>Matches</small><b>${H.length}</b><span>🎮 ${HF.length} · 🎾 ${HP.length} · 🃏 ${HE.length} · 🎬 ${HM.length} · 🔩 ${HS.length}</span></div><div class="tile"><small>Nights</small><b>${nightsPlayed}</b><span>${S.sessions.length} created</span></div>
     <div class="tile"><small>Goals scored</small><b>${goals}</b><span>${HF.length?+(goals/HF.length).toFixed(1)+' per match':'—'}</span></div><div class="tile"><small>Padel sets</small><b>${sets}</b><span>${HP.length?+(sets/HP.length).toFixed(1)+' per match':'—'}</span></div></div></div>
   ${rec.length?`<div class="hsec"><h2>🏛️ Hall of fame <a href="#stats">All stats ›</a></h2><div class="tiles">${rec.map(([e,t,v,d])=>`<div class="tile"><small>${e} ${t}</small><b style="font-size:22px">${v}</b><span>${d}</span></div>`).join('')}</div></div>`:''}
   ${nwin?`<div class="hsec"><h2>👑 Night champions</h2><div class="nw">${nwin}</div></div>`:''}
@@ -1007,6 +1063,7 @@ function render(){
   const keep={};['g0','g1','mn'].forEach(k=>{const el=document.getElementById(k);if(el)keep[k]=el.value});
   const st=stats(viewHist()),stN=stats(curNight()),stage=document.getElementById('stage');
   document.getElementById('tgt').value=S.tgt;
+  if(SKRU()){stage.innerHTML=skruStage()}else
   if(FILM()){stage.innerHTML=filmStage();filmTick()}else
   if(EST()){stage.innerHTML=estStage()}else
   if(S.champ){stage.innerHTML=`<div class="champ"><div>🏆 Champion of the night</div><div class="big">${esc(S.champ)}</div>${S.last&&S.last.champ?`<p class="tt" dir="rtl">${esc(S.last.champ)}</p>`:''}
@@ -1042,14 +1099,14 @@ function render(){
   document.getElementById('hist').innerHTML=vh.length?vh.map(([m,i])=>{const d=m.g[0]-m.g[1];
     const w=d>0?0:d<0?1:-1,pts=w<0?`Draw · +${+ptsFor(m,0).toFixed(2)} / +${+ptsFor(m,1).toFixed(2)} each`:`${m.sides[w].ps.map(esc).join(' & ')} +${+ptsFor(m,w).toFixed(1)} ${m.sides[w].ps.length>1?'each':''}${m.sp!=='fifa'&&m.sp?'':` · gap ×${+RG(m.sides,w).toFixed(2)}`}${m.min?` · ended ${m.min}' (×${+tf(m).toFixed(2)} speed)`:''}`;
     const head=m.ses!==lastS;lastS=m.ses;
-    return `${''}<li${m.fr?' style="opacity:.75"':''} data-ses="${esc(m.ses)}"><small>#${i+1}${m.fr?' · 🤝 Friendly — not counted':''}</small> <select class="mses" data-mses="${i}" aria-label="Night for match ${i+1}">${S.sessions.map(x=>`<option value="${esc(x.id)}" ${x.id===m.ses?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new">➕ New night</option></select> 🌙<br>${m.sp==='film'?`🎬 ${m.sides[0].ps.map(esc).join(' & ')} <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} · ${(m.film&&m.film.turns||[]).reduce((n,x)=>n+(x.items?x.items.filter(y=>y.ok).length:x.ok?1:0),0)} movies guessed${m.film&&m.film.mode==='rush'?' · ⚡ rush':''}`:m.sp==='est'?`🃏 ${m.sides[0].ps.map(esc).join(' & ')} <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} · ${(m.est&&m.est.rounds||[]).length} rounds${m.est&&m.est.len?' · '+ELEN[m.est.len][2]:''}`:m.sp==='padel'?`🎾 ${m.sides[0].ps.map(esc).join(' & ')} <b>${setsStr(m.sets||[])}</b> ${m.sides[1].ps.map(esc).join(' & ')}`:`⚽ ${m.sides[0].ps.map(esc).join(' & ')} (${esc(m.sides[0].t.n)}) <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} (${esc(m.sides[1].t.n)})`}<br><small>${m.fr?'Friendly — would have been: ':''}${pts}</small></li>`}).reverse().reduce((acc,h,k,arr)=>{const sid=(h.match(/data-ses="([^"]*)"/)||[])[1];const prev=k?(arr[k-1].match(/data-ses="([^"]*)"/)||[])[1]:null;
+    return `${''}<li${m.fr?' style="opacity:.75"':''} data-ses="${esc(m.ses)}"><small>#${i+1}${m.fr?' · 🤝 Friendly — not counted':''}</small> <select class="mses" data-mses="${i}" aria-label="Night for match ${i+1}">${S.sessions.map(x=>`<option value="${esc(x.id)}" ${x.id===m.ses?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new">➕ New night</option></select> 🌙<br>${m.sp==='skru'?`🔩 ${(m.sk.players||[]).map((p,k)=>`${esc(p)} <b>${m.sk.tot[k]}</b>`).join(' · ')} · ${m.sk.rounds.length} rounds`:m.sp==='film'?`🎬 ${m.sides[0].ps.map(esc).join(' & ')} <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} · ${(m.film&&m.film.turns||[]).reduce((n,x)=>n+(x.items?x.items.filter(y=>y.ok).length:x.ok?1:0),0)} movies guessed${m.film&&m.film.mode==='rush'?' · ⚡ rush':''}`:m.sp==='est'?`🃏 ${m.sides[0].ps.map(esc).join(' & ')} <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} · ${(m.est&&m.est.rounds||[]).length} rounds${m.est&&m.est.len?' · '+ELEN[m.est.len][2]:''}`:m.sp==='padel'?`🎾 ${m.sides[0].ps.map(esc).join(' & ')} <b>${setsStr(m.sets||[])}</b> ${m.sides[1].ps.map(esc).join(' & ')}`:`⚽ ${m.sides[0].ps.map(esc).join(' & ')} (${esc(m.sides[0].t.n)}) <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} (${esc(m.sides[1].t.n)})`}<br><small>${m.fr?'Friendly — would have been: ':''}${pts}</small></li>`}).reverse().reduce((acc,h,k,arr)=>{const sid=(h.match(/data-ses="([^"]*)"/)||[])[1];const prev=k?(arr[k-1].match(/data-ses="([^"]*)"/)||[])[1]:null;
       if(sid!==prev){const x=S.sessions.find(z=>esc(z.id)===sid);acc+=`<li class="nhead">${x?esc(x.name+' · '+x.date):'No night'} — ${S.hist.filter(m=>esc(m.ses)===sid&&inV(m)).length} matches</li>`}return acc+h},''):'<li><small>No results yet.</small></li>';
   document.getElementById('plist').innerHTML=S.players.map((p,i)=>`<div class="pchip ${p.on?'':'off'}"><span>${esc(p.n)}</span><span class="prs" title="Rating from results">${PRT(p.n)}★</span><button data-hold="${i}">${p.on?'Playing':'On hold'}</button></div>`).join('');
-  {const gs=document.getElementById('gsw');if(gs)gs.innerHTML=FILM()?'🎬 Hat El Film <span class="ar" dir="rtl">هات الفيلم</span> <span class="car">▾</span>':EST()?'🃏 Hat El Kotshena <span class="ar" dir="rtl">هات الكتشينة</span> <span class="car">▾</span>':PADEL()?'🎾 Hat El Madrab <span class="ar" dir="rtl">هات المضرب</span> <span class="car">▾</span>':'🎮 Hat El Dera3 <span class="ar" dir="rtl">هات الدراع</span> <span class="car">▾</span>';
-   const tg=document.getElementById('gtag');if(tg)tg.textContent=FILM()?'🎬 No talking! Act it out, your team guesses before the clock runs out.':EST()?'🃏 Shuffle up! Estimation in teams — call it, make it, brag about it.':PADEL()?'🎾 Pass the racket! Live scoreboard, golden points and bragging rights.':'🎮 Pass the controller! Random teams, pack-style reveals and smart points where the underdog wins big. 🔥';}
-  document.body.classList.toggle('padel',PADEL());document.body.classList.toggle('est',EST());document.body.classList.toggle('film',FILM());tcol();
-  {const lab={all:'🌐 All games',fifa:'🎮 Hat El Dera3',padel:'🎾 Hat El Madrab',est:'🃏 Hat El Kotshena',film:'🎬 Hat El Film'};document.querySelectorAll('.vchips').forEach(v=>v.innerHTML=['all','fifa','padel','est','film'].filter(k=>k!=='est'||FEAT_EST).map(k=>`<button data-hv="${k}" class="${HUBV===k?'on':''}">${lab[k]}</button>`).join(''));
-   const gi=document.getElementById('gnico');if(gi)gi.textContent=PADEL()?'🎾':EST()?'🃏':FILM()?'🎬':'🎮'}
+  {const gs=document.getElementById('gsw');if(gs)gs.innerHTML=SKRU()?'🔩 Hat El Skru <span class="ar" dir="rtl">هات السكرو</span> <span class="car">▾</span>':FILM()?'🎬 Hat El Film <span class="ar" dir="rtl">هات الفيلم</span> <span class="car">▾</span>':EST()?'🃏 Hat El Kotshena <span class="ar" dir="rtl">هات الكتشينة</span> <span class="car">▾</span>':PADEL()?'🎾 Hat El Madrab <span class="ar" dir="rtl">هات المضرب</span> <span class="car">▾</span>':'🎮 Hat El Dera3 <span class="ar" dir="rtl">هات الدراع</span> <span class="car">▾</span>';
+   const tg=document.getElementById('gtag');if(tg)tg.textContent=SKRU()?'🔩 Dump the heavy cards, call Skru at the right moment — lowest total wins.':FILM()?'🎬 No talking! Act it out, your team guesses before the clock runs out.':EST()?'🃏 Shuffle up! Estimation in teams — call it, make it, brag about it.':PADEL()?'🎾 Pass the racket! Live scoreboard, golden points and bragging rights.':'🎮 Pass the controller! Random teams, pack-style reveals and smart points where the underdog wins big. 🔥';}
+  document.body.classList.toggle('padel',PADEL());document.body.classList.toggle('est',EST());document.body.classList.toggle('film',FILM());document.body.classList.toggle('skru',SKRU());tcol();
+  {const lab={all:'🌐 All games',fifa:'🎮 Hat El Dera3',padel:'🎾 Hat El Madrab',est:'🃏 Hat El Kotshena',film:'🎬 Hat El Film',skru:'🔩 Hat El Skru'};document.querySelectorAll('.vchips').forEach(v=>v.innerHTML=['all','fifa','padel','est','film','skru'].filter(k=>k!=='est'||FEAT_EST).map(k=>`<button data-hv="${k}" class="${HUBV===k?'on':''}">${lab[k]}</button>`).join(''));
+   const gi=document.getElementById('gnico');if(gi)gi.textContent=PADEL()?'🎾':EST()?'🃏':FILM()?'🎬':SKRU()?'🔩':'🎮'}
   renderAcct();renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderHow();renderReq();renderPend();renderHome();
   {const w=document.getElementById('lgwa');if(w)w.href='https://wa.me/?text='+encodeURIComponent('Join our league "'+(S.lname||'')+'" on La3abni 🎮🎾 '+invUrl())}renderTeams();renderDuos();renderHOF();
   document.getElementById('vox').textContent=S.voice===false?'🔇 Announcer: off':'🔊 Announcer: on';if(PROF)openProf(PROF);
@@ -1075,9 +1132,9 @@ document.addEventListener('click',e=>{
   if(t.id==='undoAll'){undoStep();return}
   if(t.closest&&t.closest('#gsw')){const m=document.getElementById('gmenu');m.hidden=!m.hidden;document.getElementById('gsw').setAttribute('aria-expanded',String(!m.hidden));
     m.querySelectorAll('[data-cg]').forEach(x=>x.classList.toggle('cur',x.dataset.cg===CG()));
-    const n=document.getElementById('gnote');n.hidden=!S.cur;if(S.cur)n.innerHTML=`⏸️ A ${({est:'card',padel:'padel',film:'movie'})[S.cur&&S.cur.sp]||'football'} game is still open. Save or cancel it first, then switch.<div class="acts"><button id="gcx">✖ Cancel that match</button></div>`;return}
+    const n=document.getElementById('gnote');n.hidden=!S.cur;if(S.cur)n.innerHTML=`⏸️ A ${({est:'card',padel:'padel',film:'movie',skru:'Skru'})[S.cur&&S.cur.sp]||'football'} game is still open. Save or cancel it first, then switch.<div class="acts"><button id="gcx">✖ Cancel that match</button></div>`;return}
   if(t.id==='gcx'){S.cur=null;S.edit=false;save();render();document.getElementById('gnote').hidden=true;return}
-  {const cgb=t.closest&&t.closest('[data-cg]');if(cgb){if(S.cur){const n=document.getElementById('gnote');n.hidden=false;n.innerHTML=`⏸️ A ${({est:'card',padel:'padel',film:'movie'})[S.cur&&S.cur.sp]||'football'} game is still open. Save or cancel it first, then switch.<div class="acts"><button id="gcx">✖ Cancel that match</button></div>`;return}
+  {const cgb=t.closest&&t.closest('[data-cg]');if(cgb){if(S.cur){const n=document.getElementById('gnote');n.hidden=false;n.innerHTML=`⏸️ A ${({est:'card',padel:'padel',film:'movie',skru:'Skru'})[S.cur&&S.cur.sp]||'football'} game is still open. Save or cancel it first, then switch.<div class="acts"><button id="gcx">✖ Cancel that match</button></div>`;return}
     document.getElementById('gmenu').hidden=true;S.cg=cgb.dataset.cg;S.pick=[];fix();save();render();setLgTitle();window.scrollTo(0,0);return}}
   if(t.id==='xexp'){const j=JSON.stringify(S),ta=document.getElementById('xtxt'),m=document.getElementById('xmsg');
     navigator.clipboard.writeText(j).then(()=>{m.textContent='✓ Copied all data ('+S.hist.length+' matches). Paste it into the other app.'},()=>{ta.hidden=false;ta.value=j;ta.select();m.textContent='Select all the text above and copy it.'});return}
@@ -1286,6 +1343,7 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='gskip'){document.getElementById('guide').hidden=true;LS('hd_guide','1');return}
   if(t.id==='guideopen'){showGuide();return}
   {const pc=t.closest&&t.closest('[data-play]');if(pc){const k=pc.dataset.play;if(S.cur&&k!==CG()){go('play');flash('⏸️ A match is still open — save or cancel it first.');return}if(k!==CG()){S.cg=k;S.pick=[];fix();save();render();setLgTitle()}go('play');return}}
+  {const sb=t.closest&&t.closest('[data-sk]');if(sb){const [a,...v]=sb.dataset.sk.split('|');skruClick(a,v.join('|'));return}}
   {const fb=t.closest&&t.closest('[data-fm]');if(fb){const [a,...v]=fb.dataset.fm.split('|');filmClick(a,v.join('|'));return}}
   {const eb=t.closest&&t.closest('[data-es]');if(eb){const [a,...v]=eb.dataset.es.split('|');estClick(a,v.join('|'));if(a==='fr')e.preventDefault&&0;return}}
   {const gs=t.closest&&t.closest('[data-gsign]');if(gs){gSign();return}}
@@ -1341,7 +1399,7 @@ function startMove(L0){const old=L0.code;moveLegacy(old,()=>{const c=LS('hd_s_'+
    else if(CUR&&LEAGUES.some(l=>l.code===CUR))connect(CUR,'open');else{CUR=null;showGate()}}}
 watchReq();
 // ---- pages
-function tcol(){const tc=document.getElementById('tcol');if(tc)tc.content=document.body.dataset.ctx!=='game'?'#160f2b':PADEL()?'#0a1d3a':EST()?'#1f140c':FILM()?'#17080c':'#0b2a1c'}
+function tcol(){const tc=document.getElementById('tcol');if(tc)tc.content=document.body.dataset.ctx!=='game'?'#160f2b':PADEL()?'#0a1d3a':EST()?'#1f140c':FILM()?'#17080c':SKRU()?'#0f1a14':'#0b2a1c'}
 function go(p){if(!['home','play','table','matches','stats','settings','g-table','g-matches','g-stats'].includes(p))p='home';if(location.hash!=='#'+p)history.pushState(null,'','#'+p);
   const ctx=p==='play'||p.startsWith('g-')?'game':'hub',ch=document.body.dataset.ctx!==ctx;document.body.dataset.pg=p.replace('g-','');document.body.dataset.ctx=ctx;if(ch&&typeof S!=='undefined'&&S)render();
   document.querySelectorAll('nav.tabs5 a').forEach(a=>a.classList.toggle('on',a.dataset.go===p));if(typeof S!=='undefined'&&S)tcol();window.scrollTo(0,0)}
