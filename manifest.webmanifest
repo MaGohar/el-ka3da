@@ -1,7 +1,7 @@
 {
-  "name": "Hat El Dera3 · هات الدراع",
-  "short_name": "Hat El Dera3",
-  "description": "Our FC tournament: random teams, points, nights and stats.",
+  "name": "El Ka3da · القعدة",
+  "short_name": "El Ka3da",
+  "description": "Game nights with the shella: FIFA, padel and more — tables, stats and bragging rights.",
   "start_url": "./#play",
   "scope": "./",
   "display": "standalone",
