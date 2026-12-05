@@ -493,9 +493,9 @@ const SEED={"champ":null,"cur":null,"edit":false,"fmt":"2v1","friendly":false,"h
 // ---- leagues on this device: [{code,name}], current code, data cached per league
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 const FEAT_EST=false,FEAT_SIGN=true,FEAT_MAF=true; // release switches: unfinished games/features stay hidden in the live app
-var REG='EK-LEAGUES-9ZK4',REGD=null,REGU=null;
+var REGD=null,REGU=null;
 let ME=null,ACCT=null,ACCU=null;let LEAGUES=[];try{LEAGUES=JSON.parse(LS('hd_leagues')||'[]')}catch(e){}
-const REQ='EK-REQUESTS-7QX2';  // shared list of new-league requests (holds a request id + name, never the league code)
+const OLD_REQ='EK-REQUESTS-7QX2';  // old shared list (copied once into the protected 'approvals' collection)
 const isOwner=()=>LS('hd_admin_MARO')===MAIN_ADM;
 const MAIN='MARO',MAIN_ADM='75c9f58adef68e2be0f13cb116fdeedefcf259df6d3c990d142e3d55b529d1bb';
 let CUR=LS('hd_cur');
@@ -815,16 +815,20 @@ function renderLg(){const b=document.getElementById('lgbox');if(!b)return;const 
   <div class="acts"><button id="lginv" class="pri">🔗 Copy invite link</button><a id="lgwa" class="wa" target="_blank" rel="noopener">💬 Invite on WhatsApp</a><button id="lgcopy">📋 Copy code</button><button id="lgswitch">🔁 Switch / new league</button><button id="lgren">✏️ Rename</button></div>
   <div id="lgchgbox" hidden><input id="lgnew" maxlength="30" placeholder="New code, e.g. MARO (empty = random)" aria-label="New league code" style="width:100%;min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:#000;color:var(--acc);padding:0 12px;margin-top:10px"><div class="acts"><button class="pri" id="lgchgok">Change code</button></div></div>`}
 // ---- approvals: new leagues wait until the La3abni owner approves them
-let REQD=null,REQU=null;
-function watchReq(){const F=window.FB;if(!F){setTimeout(watchReq,400);return}if(REQU)return;
-  REQU=F.room(REQ).doc().onSnapshot(sn=>{REQD=sn.exists?sn.data():{list:[]};
-    if(S&&S.rid&&CUR){const r0=(REQD.list||[]).find(x=>x.id===S.rid);if(r0&&r0.code!==CUR)setTimeout(()=>setReq(S.rid,{code:CUR}),0)}
-    if(S&&S.status==='pending'&&S.rid){const r=(REQD.list||[]).find(x=>x.id===S.rid);if(r&&r.ok){S.status='approved';save();say('Your league is approved. Let’s play!')}if(r&&r.no){S.status='declined';save(true)}}
-    render()},()=>{})}
-function sendReq(id,name){const F=window.FB;if(!F)return;const go2=list=>{if(list.some(x=>x.id===id))return;list.push({id,name:String(name).slice(0,30),code:CUR||'',at:Date.now()});
-    F.room(REQ).doc().set({list:list.slice(-200)}).catch(()=>{})};
-  if(REQD)go2((REQD.list||[]).slice());else{const u=F.room(REQ).doc().onSnapshot(sn=>{if(sn.metadata.fromCache)return;setTimeout(()=>u(),0);go2(((sn.exists?sn.data():{}).list||[]).slice())},()=>{})}}
-function setReq(id,patch){const F=window.FB;if(!F||!REQD)return;const list=(REQD.list||[]).map(x=>x.id===id?Object.assign({},x,patch):x);F.room(REQ).doc().set({list}).catch(()=>{})}
+let REQD=null,REQU=null,REQK='';
+function reqAfter(){if(S&&S.rid&&CUR){const r0=(REQD.list||[]).find(x=>x.id===S.rid);if(r0&&r0.code!==CUR)setTimeout(()=>setReq(S.rid,{code:CUR}),0)}
+  if(S&&S.status==='pending'&&S.rid){const r=(REQD.list||[]).find(x=>x.id===S.rid);if(r&&r.ok){S.status='approved';save();say('Your league is approved. Let’s play!')}if(r&&r.no){S.status='declined';save(true)}}
+  render()}
+function watchReq(){const F=window.FB;if(!F){setTimeout(watchReq,400);return}
+  const key=isOwner()?'*':(S&&S.rid?S.rid:'');if(key===REQK)return;if(REQU){REQU();REQU=null}REQK=key;REQD=null;if(!key)return;
+  if(key==='*'){REQU=F.col('approvals').onSnapshot(list=>{REQD={list:list.map(x=>Object.assign({id:x._id},x))};copyOld();reqAfter()},()=>{})}
+  else REQU=F.path('approvals/'+key).doc().onSnapshot(sn=>{REQD={list:sn.exists?[Object.assign({id:key},sn.data())]:[]};reqAfter()},()=>{})}
+// one-time copy of the old open lists into the protected collections (owner's phone does it)
+function copyOld(){const F=window.FB;if(!F||!isOwner()||LS('hd_sec_copied'))return;LS('hd_sec_copied','1');
+  const u1=F.room(OLD_REQ).doc().onSnapshot(o=>{if(o.metadata&&o.metadata.fromCache)return;setTimeout(()=>u1(),0);((o.exists&&o.data().list)||[]).forEach(x=>F.path('approvals/'+x.id).doc().merge(x).catch(()=>{}))},()=>{});
+  ['EK-LEAGUES-9ZK4','app-all-leagues'].forEach(id=>{const u2=F.room(id).doc().onSnapshot(o=>{if(o.metadata&&o.metadata.fromCache)return;setTimeout(()=>u2(),0);Object.entries((o.exists&&o.data().L)||{}).forEach(([c,v])=>F.path('leagues_index/'+c).doc().merge(v).catch(()=>{}))},()=>{})})}
+function sendReq(id,name){const F=window.FB;if(!F)return;F.path('approvals/'+id).doc().set({name:String(name).slice(0,30),code:CUR||'',at:Date.now(),by:F.uid()}).catch(()=>{});setTimeout(watchReq,0)}
+function setReq(id,patch){const F=window.FB;if(!F)return;F.path('approvals/'+id).doc().merge(patch).catch(()=>{})}
 function renderReq(){const b=document.getElementById('reqbox'),sec=document.getElementById('reqsec');if(!b||!sec)return;sec.hidden=!isOwner();if(!isOwner())return;
   const L=(REQD&&REQD.list)||[],p=L.filter(x=>!x.ok&&!x.no);
   b.innerHTML=p.length?p.map(x=>`<div class="rq"><span><b>${esc(x.name)}</b><small>${new Date(x.at).toLocaleString()}</small></span><button class="pri" data-rok="${esc(x.id)}">✓ Approve</button><button data-rno="${esc(x.id)}">✕</button></div>`).join(''):'<p class="out">No leagues waiting. 👌</p>';
@@ -1214,7 +1218,7 @@ function padBoard(c){const pd=c.pd||{log:[]};if(pd.manual)return `<div class="pb
   <div id="pmanB" hidden><input id="pman" placeholder="e.g. 6-4 3-6 6-2 6-1 (side A first)" aria-label="Final set scores"><div class="acts"><button class="pri" id="pmanOk">Use this score</button></div></div></div>`}
 function side(sd,i){if(PADEL())return padSide(sd,i);return `<div class="side"><div class="team">${esc(sd.t.n)}</div>${teamEdit(sd,i)}${whoHtml(sd,i)}<div class="lg">${esc(lgOf(sd.t))}</div><div class="stars">${stars(sd.t.s)}</div>
 ${FAC().bonus?`<span class="mult">×${+K(sd).toFixed(2)} bonus</span> `:''}${FAC().gap?`<span class="mult gap">×${+RG(S.cur.sides,i).toFixed(2)} rating gap</span>`:''}${FAC().wolf&&SZ(S.cur.sides,i)!==1?` <span class="mult gap">×${SZ(S.cur.sides,i)} ${SZ(S.cur.sides,i)>1?'lone wolf':'2 vs 1'}</span>`:''}${FAC().pr?` <span class="mult gap">×${+PRF(S.cur.sides,i).toFixed(2)} player rating</span>`:''}<br><button class="re" data-re="${i}">Re-roll team</button></div>`}
-function render(){bindS();setTimeout(()=>{regPing();regWatch()},0);
+function render(){bindS();setTimeout(()=>{regPing();regWatch();watchReq()},0);
   const keep={};['g0','g1','mn'].forEach(k=>{const el=document.getElementById(k);if(el)keep[k]=el.value});
   const st=stats(viewHist()),stN=stats(curNight()),stage=document.getElementById('stage');
   document.getElementById('tgt').value=S.tgt;{const on=document.getElementById('tgton');if(on)on.checked=!!S.tgtOn;const rw=document.getElementById('tgtrow');if(rw)rw.hidden=!S.tgtOn}
@@ -1410,19 +1414,20 @@ document.getElementById('tgt').addEventListener('change',e=>{S.tgt=Math.max(5,+e
   S.champ=S.tgtOn&&st[0]&&st[0].Pts>=S.tgt&&st[0].Pts>(st[1]?.Pts??0)?st[0].p:null;save();render()});
 render();
 // ---- Firebase connection: each league is one document rooms/<league code>
-function regPing(force){try{if(!S||!CUR||!window.FB||!window.FB.room(REG).doc().merge)return;const k='hd_reg_'+CUR,sig=(S.status||'')+'|'+(S.lname||'')+'|'+(S.hist||[]).length;if(!force&&localStorage.getItem(k+'s')===sig&&Date.now()-(+localStorage.getItem(k)||0)<3e5)return;localStorage.setItem(k,String(Date.now()));localStorage.setItem(k+'s',sig);
-  window.FB.room(REG).doc().merge({L:{[CUR]:{n:String(S.lname||CUR).slice(0,30),st:S.status||'approved',p:(S.players||[]).length,m:(S.hist||[]).length,at:Date.now(),rid:S.rid||''}}}).catch(()=>{})}catch(e){}}
-function regWatch(){if(REGU||!isOwner()||!window.FB)return;REGU=window.FB.room(REG).doc().onSnapshot(sn=>{REGD=sn.exists?sn.data():{L:{}};renderReq()},()=>{})}
+function regPing(force){try{if(!S||!CUR||!window.FB||!window.FB.path)return;const k='hd_reg_'+CUR,sig=(S.status||'')+'|'+(S.lname||'')+'|'+(S.hist||[]).length;if(!force&&localStorage.getItem(k+'s')===sig&&Date.now()-(+localStorage.getItem(k)||0)<3e5)return;localStorage.setItem(k,String(Date.now()));localStorage.setItem(k+'s',sig);
+  window.FB.path('leagues_index/'+CUR).doc().merge({n:String(S.lname||CUR).slice(0,30),st:S.status||'approved',p:(S.players||[]).length,m:(S.hist||[]).length,at:Date.now(),rid:S.rid||''}).catch(()=>{})}catch(e){}}
+function regWatch(){if(REGU||!isOwner()||!window.FB||!window.FB.col)return;REGU=window.FB.col('leagues_index').onSnapshot(list=>{const L={};list.forEach(x=>{L[x._id]=x});REGD={L};renderReq()},()=>{})}
 function OVR(){try{return JSON.parse(localStorage.getItem('hd_ovr')||'[]')}catch(e){return[]}}function setOVR(a){try{localStorage.setItem('hd_ovr',JSON.stringify([...new Set(a)]))}catch(e){}}
 const saveLeagues=()=>{LS('hd_leagues',JSON.stringify(LEAGUES));pushAcct()};
 // ---- 👤 Google sign-in: your leagues, admin rights and "which player am I" follow your account to any phone
-const ACCK=()=>'U-'+ME.uid;
+const acctRef=()=>window.FB.path('users/'+ME.uid).doc();let AUTHU=null;
 function admKeys(){const o={};Object.keys(localStorage).forEach(k=>{if(k.startsWith('hd_admin_'))o[k.slice(9)]=LS(k)});return o}
 function pushAcct(){const F=window.FB;if(!ME||!F||!ACCT)return;ACCT={name:ME.name,leagues:LEAGUES.filter(l=>!l.pending).map(l=>({code:l.code,name:l.name})),adm:Object.assign({},ACCT.adm||{},admKeys()),me:ACCT.me||{},at:Date.now()};
-  F.room(ACCK()).doc().set(ACCT).catch(()=>{})}
-function onUser(u){if(u)LS('hd_guest',null);ME=u||GUEST();if(ACCU){ACCU();ACCU=null}ACCT=null;
+  acctRef().set(ACCT).catch(()=>{})}
+function onUser(u){if(u!==undefined)AUTHU=u;const g=GUEST();ME=AUTHU&&!AUTHU.anon?AUTHU:(g?{uid:AUTHU?AUTHU.uid:'guest-'+DEV,name:g.name,guest:true}:null);if(ACCU){ACCU();ACCU=null}ACCT=null;
   if(!ME){renderAcct();if(S)render();return}
-  const F=window.FB;ACCU=F.room(ACCK()).doc().onSnapshot(sn=>{const first=!ACCT;ACCT=sn.exists?sn.data():{leagues:[],adm:{},me:{}};
+  const F=window.FB;if(!F||!F.path||ME.uid.startsWith('guest-')){ACCT={leagues:[],adm:{},me:{}};renderAcct();if(S)render();return}
+  ACCU=acctRef().onSnapshot(sn=>{if(!sn.exists&&!(sn.metadata&&sn.metadata.fromCache)&&!ME.guest&&!LS('hd_accmig_'+ME.uid)){LS('hd_accmig_'+ME.uid,'1');const u=F.room('U-'+ME.uid).doc().onSnapshot(o=>{if(o.metadata&&o.metadata.fromCache)return;setTimeout(()=>u(),0);if(o.exists)acctRef().merge(o.data()).catch(()=>{})},()=>{})}const first=!ACCT;ACCT=sn.exists?sn.data():{leagues:[],adm:{},me:{}};
     if(first){let add=0;(ACCT.leagues||[]).forEach(l=>{if(!LEAGUES.some(x=>x.code===l.code)){LEAGUES.push({code:l.code,name:l.name});add++}});
       Object.entries(ACCT.adm||{}).forEach(([c,h])=>{if(h&&!LS('hd_admin_'+c))LS('hd_admin_'+c,h)});
       LS('hd_leagues',JSON.stringify(LEAGUES));pushAcct();if(add&&!document.getElementById('gate').hidden)renderGate()}
@@ -1434,7 +1439,7 @@ function setMyPlayer(n){if(!ME||!S)return;const L=Object.assign({},S.links||{});
   if(n){if(L[n]&&L[n].uid!==ME.uid){flash(n+' is already linked to someone else');return}L[n]={uid:ME.uid,nm:ME.name||'',k:ME.guest?'u':'g'}}
   S.links=L;if(ACCT){ACCT.me=Object.assign({},ACCT.me||{},{[CUR]:n});pushAcct()}save();render()}
 function guestIn(name){name=String(name||'').trim().slice(0,24);if(!name){flash('Type your name first');return}
-  const g={uid:'guest-'+DEV,name,guest:true};LS('hd_guest',JSON.stringify(g));onUser(null);flash('Hi '+name+' 👋')}
+  LS('hd_guest',JSON.stringify({name}));onUser();flash('Hi '+name+' 👋')}
 function GBTN(){return '<button class="gbtn" data-gsign="1"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Sign in with Google</button>'}
 function idBlock(){const gin=`<div class="gst"><input id="gname2" maxlength="24" placeholder="Your name" aria-label="Your name"><button data-guest="1">👤 Continue as guest</button></div>`;
   return `${FEAT_SIGN?GBTN()+'<p class="why">✓ Your leagues on every phone &nbsp;✓ Admin rights follow you</p><div class="or"><span>or</span></div>':''}${gin}<p class="why">${FEAT_SIGN?'Guest = just this phone. You can switch to Google later.':'Guest = saved on this phone.'}</p>`}
@@ -1457,7 +1462,7 @@ function idSheet(){const sh=document.getElementById('idsheet');if(!sh)return;con
     ${ME?linkPicker():idBlock()}<button class="ghost" data-idskip="1" style="width:100%;margin-top:10px">Skip for now</button></div>`}
 function gSign(){const F=window.FB;if(!F||!F.auth){flash('Loading… try again in a second');return}F.auth.signIn().catch(e=>{if(e&&e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request')flash('Couldn’t sign in: '+(e.code||e.message||e))})}
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='mysel')setMyPlayer(e.target.value)});
-(function waitAuth(){const F=window.FB;if(!F||!F.auth){setTimeout(waitAuth,300);return}if(!FEAT_SIGN){onUser(null);return}F.auth.onChange(onUser)})();
+(function waitAuth(){const F=window.FB;if(!F||!F.auth){setTimeout(waitAuth,300);return}F.auth.onChange(u=>onUser(!FEAT_SIGN&&u&&!u.anon?Object.assign({},u,{anon:true}):u));setTimeout(()=>{if(AUTHU===null)onUser(null)},1500)})();
 const newCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(8));r.forEach((x,i)=>{c+=A[x%A.length];if(i===3)c+='-'});return c};
 const normCode=c=>c.trim().toUpperCase().replace(/\s+/g,'');
 function renderGate(){const g=document.getElementById('glist');
@@ -1525,7 +1530,7 @@ document.addEventListener('click',e=>{const t=e.target;
   {const fb=t.closest&&t.closest('[data-fm]');if(fb){const [a,...v]=fb.dataset.fm.split('|');filmClick(a,v.join('|'));return}}
   {const eb=t.closest&&t.closest('[data-es]');if(eb){const [a,...v]=eb.dataset.es.split('|');estClick(a,v.join('|'));if(a==='fr')e.preventDefault&&0;return}}
   {const gs=t.closest&&t.closest('[data-gsign]');if(gs){gSign();return}}
-  if(t.dataset.gout){if(ME&&ME.guest){LS('hd_guest',null);onUser(null)}else window.FB&&window.FB.auth&&window.FB.auth.signOut();flash('Signed out');return}
+  if(t.dataset.gout){if(ME&&ME.guest){LS('hd_guest',null);onUser()}else window.FB&&window.FB.auth&&window.FB.auth.signOut();flash('Signed out');return}
   if(t.dataset.guest){const box=t.parentElement.querySelector('input');guestIn(box&&box.value);return}
   {const lk=t.closest&&t.closest('[data-link]');if(lk){const v=lk.dataset.link;if(v==='__none')setMyPlayer('');else if(v==='__new'){const n=(ME&&ME.name||'').trim();if(!n)return;if(!S.players.some(p=>p.n===n))S.players.push({n,on:true});setMyPlayer(n)}else setMyPlayer(v);return}}
   if(t.dataset.idskip){LS('hd_idskip_'+CUR,'1');idSheet();return}
@@ -1593,17 +1598,24 @@ if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceW
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyDt2XvxRipMYDJ_WPGymEDByaJ8xxOlF4M",authDomain:"hat-el-dera3.firebaseapp.com",projectId:"hat-el-dera3",storageBucket:"hat-el-dera3.firebasestorage.app",messagingSenderId:"1056538817973",appId:"1:1056538817973:web:354ba3cc36a1e1f33c55fc"};
 const app=initializeApp(firebaseConfig);
 let db;try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=initializeFirestore(app,{})}
-window.FB={room(pin){const ref=doc(db,'rooms',pin);return{doc(){return{
-  set:d=>setDoc(ref,d),merge:d=>setDoc(ref,d,{merge:true}),
-  onSnapshot:(cb,err)=>onSnapshot(ref,{includeMetadataChanges:true},s=>cb({exists:s.exists(),data:()=>s.data(),metadata:s.metadata}),err)}}}}};
+const wrap=ref=>({doc(){return{set:d=>setDoc(ref,d),merge:d=>setDoc(ref,d,{merge:true}),
+  onSnapshot:(cb,err)=>onSnapshot(ref,{includeMetadataChanges:true},x=>cb({exists:x.exists(),data:()=>x.data(),metadata:x.metadata}),err)}}});
 const auth=getAuth(app),prov=new GoogleAuthProvider();prov.setCustomParameters({prompt:'select_account'});getRedirectResult(auth).catch(()=>{});
-window.FB.auth={onChange:cb=>onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,name:u.displayName||'',email:u.email||'',photo:u.photoURL||''}:null)),
-  signIn:()=>signInWithPopup(auth,prov).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))return signInWithRedirect(auth,prov);throw e}),
-  signOut:()=>signOut(auth)};
+const mapU=u=>u?{uid:u.uid,name:u.displayName||'',email:u.email||'',photo:u.photoURL||'',anon:!!u.isAnonymous}:null;
+const FBX={room:pin=>wrap(doc(db,'rooms',pin)),path:p=>wrap(doc(db,p)),
+  col:name=>({onSnapshot:(cb,err)=>onSnapshot(collection(db,name),q=>cb(q.docs.map(d=>Object.assign({},d.data(),{_id:d.id}))),err)}),
+  uid:()=>auth.currentUser?auth.currentUser.uid:'',
+  auth:{onChange:cb=>onAuthStateChanged(auth,u=>{if(u)cb(mapU(u))}),
+    signIn:()=>signInWithPopup(auth,prov).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))return signInWithRedirect(auth,prov);throw e}),
+    signOut:()=>signOut(auth)}};
+// every device is signed in before it touches data: Google, or an invisible anonymous account for guests
+let ready=false;const go=()=>{if(!ready){ready=true;window.FB=FBX}};
+onAuthStateChanged(auth,u=>{if(u)go();else signInAnonymously(auth).catch(()=>go())});
+setTimeout(go,6000);
 </script>
 </body></html>
