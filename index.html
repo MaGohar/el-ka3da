@@ -347,6 +347,7 @@ small{color:var(--mut)}
 .hof span{font-size:14px}
 </style>
 <section class="band" data-pg="stats"><h2>🏛️ Hall of fame</h2><p class="out" style="margin-top:0">All-time records across every night.</p><div class="hof" id="hof"></div></section>
+<section class="band" data-pg="stats" id="starsec"><h2>⭐ Team strength</h2><p class="out" style="margin-top:0">Who wins with weaker teams, and who leans on the big ones. Matsh only · follows the night filter.</p><div id="starbox"></div></section>
 <section class="band" data-pg="stats"><h2>🤝 Duo stats</h2><p class="out" style="margin-top:0">How each pair does together. Follows what “Showing” is set to above the table.</p>
 <div class="tabs" style="margin-bottom:8px"><button data-dsort="win" id="ds1">Best win %</button><button data-dsort="pts" id="ds2">Most points</button><button data-dsort="p" id="ds3">Most played</button></div>
 <div class="scroll"><table><thead><tr><th>Duo</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Goals</th><th>Win %</th><th>Pts/M</th></tr></thead><tbody id="duo"></tbody></table></div>
@@ -1158,6 +1159,23 @@ function mafClick(a,v){
     S.hist.push({sp:'mafia',sides:[{ps:W,t:{n:'Mafia',s:3,l:''},k:1},{ps:L,t:{n:'Mafia',s:3,l:''},k:1}],g:[1,0],mf:{winner:g.winner,roles:g.roles,dead:g.dead,nights:g.n},fr:!!c.fr,min:0,ses:S.ses});
     mPut({saved:1});S.cur=null;const m=S.hist.at(-1);save();render();flash(`Saved — ${W.join(', ')} +${ptsFor(m,0)} each`);return}}
 
+// ---- ⭐ TEAM STRENGTH: underdog heroes vs players who pick the big teams
+function renderStars(){const b=document.getElementById('starbox'),sec=document.getElementById('starsec');if(!b||!sec||!S)return;const no=VS()!=='fifa'&&VS()!=='all';sec.hidden=no;if(no)return;
+  const H=viewHist().filter(m=>spOf(m)==='fifa'&&m.sides.length===2&&m.sides.every(sd=>sd.t&&sd.t.s!=null)),o={};
+  H.forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>{const my=i?-d:d,ms=+sd.t.s,gap=ms-(+m.sides[1-i].t.s),pts=ptsFor(m,i);
+    sd.ps.forEach(p=>{const r=o[p]||(o[p]={p,n:0,st:0,gap:0,uN:0,uW:0,uD:0,uL:0,uP:0,fN:0,fW:0});r.n++;r.st+=ms;r.gap+=gap;
+      if(gap<0){r.uN++;if(my>0)r.uW++;else if(my<0)r.uL++;else r.uD++;r.uP+=pts}if(gap>0){r.fN++;if(my>0)r.fW++}})})});
+  const R=Object.values(o).filter(r=>r.n>=2);if(!R.length){b.innerHTML='<div class="empty">Play a few Matsh games to see this.</div>';return}
+  const f1=x=>(+x.toFixed(1)).toString(),sg=x=>(x>0?'+':'')+f1(x);
+  const ud=R.filter(r=>r.uN>=2).sort((a,b)=>b.uP/b.uN-a.uP/a.uN||b.uW-a.uW)[0],ez=R.slice().sort((a,b)=>b.gap/b.n-a.gap/a.n)[0],lo=R.slice().sort((a,b)=>a.st/a.n-b.st/b.n)[0];
+  const card=(e,t,r,txt)=>r?`<div class="tile"><small>${e} ${t}</small><b style="font-size:22px">${esc(r.p)}</b><span>${txt}</span></div>`:'';
+  b.innerHTML=`<div class="tiles">${card('🐜','Underdog king',ud,ud?`${f1(ud.uP/ud.uN)} pts a match with the weaker team · ${ud.uW}W ${ud.uD}D ${ud.uL}L`:'')}
+    ${card('🛋️','Easy mode',ez,`Usually ${sg(ez.gap/ez.n)}★ stronger than the opponent · ${ez.fN?Math.round(100*ez.fW/ez.fN):0}% wins when stronger`)}
+    ${card('🧢','Plays it humble',lo,`Lowest-rated teams · avg ${f1(lo.st/lo.n)}★`)}</div>
+    <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Player</th><th>Avg ★</th><th>Gap</th><th>Underdog</th><th>Pts/UD</th></tr></thead><tbody>
+    ${R.sort((a,b)=>b.gap/b.n-a.gap/a.n).map(r=>`<tr><td>${esc(r.p)}</td><td>${f1(r.st/r.n)}</td><td class="${r.gap>0?'dn':r.gap<0?'up':''}">${sg(r.gap/r.n)}</td><td>${r.uN?`${r.uW}-${r.uD}-${r.uL}`:'—'}</td><td>${r.uN?f1(r.uP/r.uN):'—'}</td></tr>`).join('')}</tbody></table></div>
+    <p class="out" style="font-size:12px">Gap = how many stars stronger (+) or weaker (−) your team was than the other side, on average. Underdog = matches with the weaker team (W-D-L).</p>`}
+
 // ---- 🏠 HOME: tonight's game + everything combined across games
 function renderHome(){const box=document.getElementById('homeb');if(!box||!S)return;
   const H=S.hist.filter(m=>!m.fr),HF=H.filter(m=>spOf(m)==='fifa'),HP=H.filter(m=>spOf(m)==='padel'),HE=H.filter(m=>spOf(m)==='est'),HM=H.filter(m=>spOf(m)==='film'),HS=H.filter(m=>spOf(m)==='skru'),HMF=H.filter(m=>spOf(m)==='mafia'),byE={},byM={},byS={},byF2={};
@@ -1269,7 +1287,7 @@ function render(){bindS();setTimeout(()=>{regPing();regWatch();watchReq()},0);
   document.body.classList.toggle('padel',PADEL());document.body.classList.toggle('est',EST());document.body.classList.toggle('film',FILM());document.body.classList.toggle('skru',SKRU());document.body.classList.toggle('mafia',MAF());tcol();
   {const lab={all:'🌐 All games',fifa:'🎮 La3abni Matsh',padel:'🎾 La3abni Padel',est:'🃏 La3abni Estimation',film:'🎬 La3abni Sima',skru:'🔩 La3abni Skru',mafia:'🕵️ La3abni Mafia'};document.querySelectorAll('.vchips').forEach(v=>v.innerHTML=['all','fifa','padel','est','film','skru','mafia'].filter(k=>(k!=='est'||FEAT_EST)&&(k!=='mafia'||FEAT_MAF)).map(k=>`<button data-hv="${k}" class="${HUBV===k?'on':''}">${lab[k]}</button>`).join(''));
    const gi=document.getElementById('gnico');if(gi)gi.textContent=PADEL()?'🎾':EST()?'🃏':FILM()?'🎬':SKRU()?'🔩':MAF()?'🕵️':'🎮'}
-  renderAcct();renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderHow();renderReq();renderPend();renderHome();
+  renderAcct();renderNights();renderH2H();renderStars();renderAdm();renderFacs();renderLg();renderHow();renderReq();renderPend();renderHome();
   {const w=document.getElementById('lgwa');if(w)w.href='https://wa.me/?text='+encodeURIComponent('Join our league "'+(S.lname||'')+'" on La3abni 🎮🎾 '+invUrl())}renderTeams();renderDuos();renderHOF();
   document.getElementById('vox').textContent=S.voice===false?'🔇 Announcer: off':'🔊 Announcer: on';if(PROF)openProf(PROF);
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(tableText());
