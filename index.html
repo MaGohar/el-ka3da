@@ -159,6 +159,7 @@ body:not([data-ctx=game]) .hhero{background:radial-gradient(120% 140% at 100% 0%
 .av.gu{background:#8a8fa3;color:#fff}.lkb{font-size:11px;margin-left:4px}
 .tvf{display:flex;align-items:center;gap:10px;margin:0 0 10px}.tvf label{color:var(--mut);font-weight:700;white-space:nowrap}.tvf select{flex:1;min-height:46px;border-radius:12px;background:var(--pan);color:var(--ink);border:1px solid var(--line);padding:0 12px;font-size:16px;margin:0}
 .tt:empty{display:none}
+.lst{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:middle}.lst.y{background:#5ee08a22;color:#5ee08a}.lst.p{background:#ffc94a22;color:#ffc94a}.lst.n{background:#ff6b6b22;color:#ff6b6b}
 .lrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;color:var(--ink);cursor:pointer;font:inherit}.lrow small{display:block;color:var(--mut);font-size:13px}.lrow .lgo{color:var(--acc);font-weight:800;white-space:nowrap}.lrow.here{border-color:var(--acc)}.lrow[disabled]{cursor:default}.lrow[disabled]:not(.here){opacity:.6}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:14px;background:#fff;color:#1f1f1f;font:600 17px Inter,sans-serif;border:1px solid #dadce0;box-shadow:0 2px 6px #0004;cursor:pointer}
 .acct{margin:12px 0}.acct select{min-height:48px;border-radius:12px;background:var(--bg2);color:var(--ink);border:1px solid var(--line);padding:0 12px;font-size:16px}.acct .why{color:var(--mut);font-size:14px;margin:8px 2px 0}
@@ -492,6 +493,7 @@ const SEED={"champ":null,"cur":null,"edit":false,"fmt":"2v1","friendly":false,"h
 // ---- leagues on this device: [{code,name}], current code, data cached per league
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
 const FEAT_EST=false,FEAT_SIGN=true,FEAT_MAF=true; // release switches: unfinished games/features stay hidden in the live app
+var REG='EK-LEAGUES-9ZK4',REGD=null,REGU=null;
 let ME=null,ACCT=null,ACCU=null;let LEAGUES=[];try{LEAGUES=JSON.parse(LS('hd_leagues')||'[]')}catch(e){}
 const REQ='EK-REQUESTS-7QX2';  // shared list of new-league requests (holds a request id + name, never the league code)
 const isOwner=()=>LS('hd_admin_MARO')===MAIN_ADM;
@@ -826,12 +828,18 @@ function setReq(id,patch){const F=window.FB;if(!F||!REQD)return;const list=(REQD
 function renderReq(){const b=document.getElementById('reqbox'),sec=document.getElementById('reqsec');if(!b||!sec)return;sec.hidden=!isOwner();if(!isOwner())return;
   const L=(REQD&&REQD.list)||[],p=L.filter(x=>!x.ok&&!x.no);
   b.innerHTML=p.length?p.map(x=>`<div class="rq"><span><b>${esc(x.name)}</b><small>${new Date(x.at).toLocaleString()}</small></span><button class="pri" data-rok="${esc(x.id)}">✓ Approve</button><button data-rno="${esc(x.id)}">✕</button></div>`).join(''):'<p class="out">No leagues waiting. 👌</p>';
-  const ok=L.filter(x=>x.ok),ovr=OVR(),row=x=>{const here=x.code===CUR,can=x.code&&!here;
-      return `<button class="lrow ${here?'here':''}" ${can?`data-ropen="${esc(x.code)}"`:'disabled'}><span><b>${esc(x.name)}</b><small>${x.code?'Code '+esc(x.code):'Code shows once its creator opens the app again'}</small></span><span class="lgo">${here?'Open now':x.code?'Open ›':'⏳'}</span></button>`};
-    const mine=LEAGUES.filter(l=>!l.pending&&!ovr.includes(l.code)).map(l=>({name:l.name||l.code,code:l.code}));
-    const seen=new Set(mine.map(x=>x.code)),over=ok.filter(x=>!seen.has(x.code)).map(x=>({name:x.name,code:x.code||''}));
-    b.innerHTML+=`<h3 style="margin:18px 0 6px">🙋 Leagues I’m in</h3>${mine.length?mine.map(row).join(''):'<p class="out">None yet.</p>'}
-      <h3 style="margin:18px 0 6px">👁️ Leagues I oversee</h3><p class="out" style="margin:0 0 8px;font-size:13px">Leagues you approved. You’re admin in all of them.</p>${over.length?over.map(row).join(''):'<p class="out">No other leagues yet.</p>'}`;
+  const RL2=(REGD&&REGD.L)||{},byRid={};Object.entries(RL2).forEach(([c,v])=>{if(v.rid)byRid[v.rid]=c});
+  const ovr=OVR(),all={};Object.entries(RL2).forEach(([c,v])=>all[c]={code:c,name:v.n||c,st:v.st,p:v.p,m:v.m,at:v.at});
+  L.filter(x=>x.ok).forEach(x=>{const c=x.code||byRid[x.id];if(c){all[c]=Object.assign({code:c,name:x.name},all[c]||{})}else all['?'+x.id]={code:'',name:x.name,st:'approved'}});
+  if(!all[MAIN])all[MAIN]={code:MAIN,name:'OG league'};
+  const ago=t=>{if(!t)return '';const m=Math.round((Date.now()-t)/6e4);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+  const badge=st=>st==='pending'?'<span class="lst p">⏳ waiting</span>':st==='declined'?'<span class="lst n">✕ declined</span>':'<span class="lst y">✓ active</span>';
+  const row=x=>{const here=x.code===CUR,can=x.code&&!here;
+    return `<button class="lrow ${here?'here':''}" ${can?`data-ropen="${esc(x.code)}"`:'disabled'}><span><b>${esc(x.name)} ${badge(x.st)}</b><small>${x.code?'Code '+esc(x.code):'Code shows once someone in it opens the app'}${x.p!=null?` · ${x.p} players · ${x.m} matches`:''}${x.at?' · seen '+ago(x.at):''}</small></span><span class="lgo">${here?'Open now':x.code?'Open ›':'⏳'}</span></button>`};
+  const mineC=new Set(LEAGUES.filter(l=>!l.pending&&!ovr.includes(l.code)).map(l=>l.code));LEAGUES.forEach(l=>{if(mineC.has(l.code)&&!all[l.code])all[l.code]={code:l.code,name:l.name||l.code}});
+  const list=Object.values(all).sort((a,b)=>(b.at||0)-(a.at||0)),mine=list.filter(x=>mineC.has(x.code)),over=list.filter(x=>!mineC.has(x.code));
+  b.innerHTML+=`<h3 style="margin:18px 0 6px">🙋 Leagues I’m in</h3>${mine.length?mine.map(row).join(''):'<p class="out">None yet.</p>'}
+    <h3 style="margin:18px 0 6px">👁️ Leagues I oversee · ${over.length}</h3><p class="out" style="margin:0 0 8px;font-size:13px">Every other league on La3abni. You’re admin in all of them — tap to open.</p>${over.length?over.map(row).join(''):'<p class="out">No other leagues yet.</p>'}`;
   const tab=document.querySelector('[data-go="settings"]');if(tab)tab.dataset.badge=p.length?String(p.length):''}
 function checkApproval(){if(!S||!S.rid||!REQD||(S.status!=='pending'&&S.status!=='declined'))return;const r=(REQD.list||[]).find(x=>x.id===S.rid);
   if(r&&r.ok&&S.status!=='approved'){S.status='approved';setTimeout(()=>{save(true);say('Your league is approved. Let’s play!')},0)}else if(r&&r.no&&S.status!=='declined'){S.status='declined';setTimeout(()=>save(true),0)}}
@@ -1206,7 +1214,7 @@ function padBoard(c){const pd=c.pd||{log:[]};if(pd.manual)return `<div class="pb
   <div id="pmanB" hidden><input id="pman" placeholder="e.g. 6-4 3-6 6-2 6-1 (side A first)" aria-label="Final set scores"><div class="acts"><button class="pri" id="pmanOk">Use this score</button></div></div></div>`}
 function side(sd,i){if(PADEL())return padSide(sd,i);return `<div class="side"><div class="team">${esc(sd.t.n)}</div>${teamEdit(sd,i)}${whoHtml(sd,i)}<div class="lg">${esc(lgOf(sd.t))}</div><div class="stars">${stars(sd.t.s)}</div>
 ${FAC().bonus?`<span class="mult">×${+K(sd).toFixed(2)} bonus</span> `:''}${FAC().gap?`<span class="mult gap">×${+RG(S.cur.sides,i).toFixed(2)} rating gap</span>`:''}${FAC().wolf&&SZ(S.cur.sides,i)!==1?` <span class="mult gap">×${SZ(S.cur.sides,i)} ${SZ(S.cur.sides,i)>1?'lone wolf':'2 vs 1'}</span>`:''}${FAC().pr?` <span class="mult gap">×${+PRF(S.cur.sides,i).toFixed(2)} player rating</span>`:''}<br><button class="re" data-re="${i}">Re-roll team</button></div>`}
-function render(){bindS();
+function render(){bindS();setTimeout(()=>{regPing();regWatch()},0);
   const keep={};['g0','g1','mn'].forEach(k=>{const el=document.getElementById(k);if(el)keep[k]=el.value});
   const st=stats(viewHist()),stN=stats(curNight()),stage=document.getElementById('stage');
   document.getElementById('tgt').value=S.tgt;{const on=document.getElementById('tgton');if(on)on.checked=!!S.tgtOn;const rw=document.getElementById('tgtrow');if(rw)rw.hidden=!S.tgtOn}
@@ -1402,6 +1410,9 @@ document.getElementById('tgt').addEventListener('change',e=>{S.tgt=Math.max(5,+e
   S.champ=S.tgtOn&&st[0]&&st[0].Pts>=S.tgt&&st[0].Pts>(st[1]?.Pts??0)?st[0].p:null;save();render()});
 render();
 // ---- Firebase connection: each league is one document rooms/<league code>
+function regPing(force){try{if(!S||!CUR||!window.FB||!window.FB.room(REG).doc().merge)return;const k='hd_reg_'+CUR,sig=(S.status||'')+'|'+(S.lname||'')+'|'+(S.hist||[]).length;if(!force&&localStorage.getItem(k+'s')===sig&&Date.now()-(+localStorage.getItem(k)||0)<3e5)return;localStorage.setItem(k,String(Date.now()));localStorage.setItem(k+'s',sig);
+  window.FB.room(REG).doc().merge({L:{[CUR]:{n:String(S.lname||CUR).slice(0,30),st:S.status||'approved',p:(S.players||[]).length,m:(S.hist||[]).length,at:Date.now(),rid:S.rid||''}}}).catch(()=>{})}catch(e){}}
+function regWatch(){if(REGU||!isOwner()||!window.FB)return;REGU=window.FB.room(REG).doc().onSnapshot(sn=>{REGD=sn.exists?sn.data():{L:{}};renderReq()},()=>{})}
 function OVR(){try{return JSON.parse(localStorage.getItem('hd_ovr')||'[]')}catch(e){return[]}}function setOVR(a){try{localStorage.setItem('hd_ovr',JSON.stringify([...new Set(a)]))}catch(e){}}
 const saveLeagues=()=>{LS('hd_leagues',JSON.stringify(LEAGUES));pushAcct()};
 // ---- 👤 Google sign-in: your leagues, admin rights and "which player am I" follow your account to any phone
