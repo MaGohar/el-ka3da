@@ -217,7 +217,7 @@ body:not([data-pg=play]) #undoAll,body.est #undoAll,body.film #undoAll,body.skru
 <h2 style="margin-top:22px">✨ What you can do</h2><ul class="feat"><li>🎮 <b>La3abni Matsh</b> — football console nights with random teams</li><li>🎾 <b>La3abni Padel</b> — padel with a live scoreboard</li><li>🎲 Random pairs &amp; teams — no more arguing</li><li>📦 Pack-style team reveals</li><li>🧮 Smart points — underdogs win big</li><li>⚡ 4-goal lead ends it — faster wins pay more</li><li>🏆 Night tables, all-time table &amp; hall of fame</li><li>📊 Player profiles, head-to-head &amp; duo stats</li><li>🗣️ A match announcer that calls the results</li><li>👥 Private leagues — just share the code</li></ul>
 
 
-<h2 style="margin-top:22px">✨ Start your own league</h2><p class="out" style="margin:0">No password needed — your phone becomes the league admin, and Marwan approves new leagues before they can play.</p>
+<h2 style="margin-top:22px">✨ Start your own league</h2><p class="out" style="margin:0">No password needed — your phone becomes the league admin. Start playing straight away.</p>
 <p class="out" style="margin:10px 0 0">Main game (you can switch any night):</p><div class="tabs" style="justify-content:center;margin:6px 0 0"><button data-gg="fifa" class="on" id="gg1">⚽ Football</button><button data-gg="padel" id="gg2">🎾 Padel</button></div>
 <input id="gname" maxlength="30" placeholder="League name (e.g. Work friends)" aria-label="League name" style="font-size:18px;letter-spacing:0">
 <input id="gcode" maxlength="40" autocapitalize="characters" placeholder="League code you want (optional, e.g. KARIM)" aria-label="League code" style="font-size:18px;letter-spacing:0">
@@ -256,7 +256,7 @@ h2{font-size:32px;margin-bottom:8px}
 @media(max-width:600px){.cust{grid-template-columns:1fr}}
 </style>
 <section class="band" data-pg="settings"><h2>👤 Account</h2><div id="sacct" class="acct"></div></section>
-<section class="band" data-pg="settings" id="reqsec" hidden><h2>🛡️ League requests</h2><p class="out" style="margin-top:0">New leagues wait for your approval before they can play.</p><div id="reqbox"></div></section>
+<section class="band" data-pg="settings" id="reqsec" hidden><h2>🛡️ All leagues</h2><p class="out" style="margin-top:0">Every league on La3abni. New ones are marked 🆕 — you’re admin in all of them.</p><div id="reqbox"></div></section>
 <style>.rq{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:6px}.rq small{display:block;color:var(--mut)}
 nav.tabs5 a{position:relative}nav.tabs5 a[data-badge]:not([data-badge=""])::after{content:attr(data-badge);position:absolute;top:4px;left:calc(50% + 8px);background:var(--red);color:#fff;font-size:11px;border-radius:999px;padding:1px 6px}
 #pend{position:fixed;inset:0;z-index:58;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}#pend .box{max-width:380px}</style>
@@ -824,28 +824,30 @@ function watchReq(){const F=window.FB;if(!F){setTimeout(watchReq,400);return}
   if(key==='*'){REQU=F.col('approvals').onSnapshot(list=>{REQD={list:list.map(x=>Object.assign({id:x._id},x))};copyOld();reqAfter()},()=>{})}
   else REQU=F.path('approvals/'+key).doc().onSnapshot(sn=>{REQD={list:sn.exists?[Object.assign({id:key},sn.data())]:[]};reqAfter()},()=>{})}
 // one-time copy of the old open lists into the protected collections (owner's phone does it)
-function copyOld(){const F=window.FB;if(!F||!isOwner()||LS('hd_sec_copied'))return;LS('hd_sec_copied','1');
+let COPIED=false;function copyOld(){const F=window.FB;if(!F||!isOwner()||COPIED)return;COPIED=true;
   const u1=F.room(OLD_REQ).doc().onSnapshot(o=>{if(o.metadata&&o.metadata.fromCache)return;setTimeout(()=>u1(),0);((o.exists&&o.data().list)||[]).forEach(x=>F.path('approvals/'+x.id).doc().merge(x).catch(()=>{}))},()=>{});
   ['EK-LEAGUES-9ZK4','app-all-leagues'].forEach(id=>{const u2=F.room(id).doc().onSnapshot(o=>{if(o.metadata&&o.metadata.fromCache)return;setTimeout(()=>u2(),0);Object.entries((o.exists&&o.data().L)||{}).forEach(([c,v])=>F.path('leagues_index/'+c).doc().merge(v).catch(()=>{}))},()=>{})})}
 function sendReq(id,name){const F=window.FB;if(!F)return;F.path('approvals/'+id).doc().set({name:String(name).slice(0,30),code:CUR||'',at:Date.now(),by:F.uid()}).catch(()=>{});setTimeout(watchReq,0)}
 function setReq(id,patch){const F=window.FB;if(!F)return;F.path('approvals/'+id).doc().merge(patch).catch(()=>{})}
 function renderReq(){const b=document.getElementById('reqbox'),sec=document.getElementById('reqsec');if(!b||!sec)return;sec.hidden=!isOwner();if(!isOwner())return;
-  const L=(REQD&&REQD.list)||[],p=L.filter(x=>!x.ok&&!x.no);
-  b.innerHTML=p.length?p.map(x=>`<div class="rq"><span><b>${esc(x.name)}</b><small>${new Date(x.at).toLocaleString()}</small></span><button class="pri" data-rok="${esc(x.id)}">✓ Approve</button><button data-rno="${esc(x.id)}">✕</button></div>`).join(''):'<p class="out">No leagues waiting. 👌</p>';
+  const L=((REQD&&REQD.list)||[]).map(x=>Object.assign({},x,{ok:true})),p=[];b.innerHTML='';
   const RL2=(REGD&&REGD.L)||{},byRid={};Object.entries(RL2).forEach(([c,v])=>{if(v.rid)byRid[v.rid]=c});
   const ovr=OVR(),all={};Object.entries(RL2).forEach(([c,v])=>all[c]={code:c,name:v.n||c,st:v.st,p:v.p,m:v.m,at:v.at});
   L.filter(x=>x.ok).forEach(x=>{const c=x.code||byRid[x.id];if(c){all[c]=Object.assign({code:c,name:x.name},all[c]||{})}else all['?'+x.id]={code:'',name:x.name,st:'approved'}});
   if(!all[MAIN])all[MAIN]={code:MAIN,name:'OG league'};
   const ago=t=>{if(!t)return '';const m=Math.round((Date.now()-t)/6e4);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
-  const badge=st=>st==='pending'?'<span class="lst p">⏳ waiting</span>':st==='declined'?'<span class="lst n">✕ declined</span>':'<span class="lst y">✓ active</span>';
+  const SEEN=new Set(JSON.parse(LS('hd_seenlg')||'[]')),badge=(st,c)=>c&&!SEEN.has(c)&&c!==MAIN?'<span class="lst p">🆕 new</span>':'<span class="lst y">✓ active</span>';
   const row=x=>{const here=x.code===CUR,can=x.code&&!here;
-    return `<button class="lrow ${here?'here':''}" ${can?`data-ropen="${esc(x.code)}"`:'disabled'}><span><b>${esc(x.name)} ${badge(x.st)}</b><small>${x.code?'Code '+esc(x.code):'Code shows once someone in it opens the app'}${x.p!=null?` · ${x.p} players · ${x.m} matches`:''}${x.at?' · seen '+ago(x.at):''}</small></span><span class="lgo">${here?'Open now':x.code?'Open ›':'⏳'}</span></button>`};
+    return `<button class="lrow ${here?'here':''}" ${can?`data-ropen="${esc(x.code)}"`:'disabled'}><span><b>${esc(x.name)} ${badge(x.st,x.code)}</b><small>${x.code?'Code '+esc(x.code):'Code shows once someone in it opens the app'}${x.p!=null?` · ${x.p} players · ${x.m} matches`:''}${x.at?' · seen '+ago(x.at):''}</small></span><span class="lgo">${here?'Open now':x.code?'Open ›':'⏳'}</span></button>`};
   const mineC=new Set(LEAGUES.filter(l=>!l.pending&&!ovr.includes(l.code)).map(l=>l.code));LEAGUES.forEach(l=>{if(mineC.has(l.code)&&!all[l.code])all[l.code]={code:l.code,name:l.name||l.code}});
   const list=Object.values(all).sort((a,b)=>(b.at||0)-(a.at||0)),mine=list.filter(x=>mineC.has(x.code)),over=list.filter(x=>!mineC.has(x.code));
   b.innerHTML+=`<h3 style="margin:18px 0 6px">🙋 Leagues I’m in</h3>${mine.length?mine.map(row).join(''):'<p class="out">None yet.</p>'}
     <h3 style="margin:18px 0 6px">👁️ Leagues I oversee · ${over.length}</h3><p class="out" style="margin:0 0 8px;font-size:13px">Every other league on La3abni. You’re admin in all of them — tap to open.</p>${over.length?over.map(row).join(''):'<p class="out">No other leagues yet.</p>'}`;
-  const tab=document.querySelector('[data-go="settings"]');if(tab)tab.dataset.badge=p.length?String(p.length):''}
-function checkApproval(){if(!S||!S.rid||!REQD||(S.status!=='pending'&&S.status!=='declined'))return;const r=(REQD.list||[]).find(x=>x.id===S.rid);
+  {const codes=Object.keys(RL2).filter(c=>c!==MAIN),seen=new Set(JSON.parse(LS('hd_seenlg')||'null')||codes),nw=codes.filter(c=>!seen.has(c));if(LS('hd_seenlg')==null)LS('hd_seenlg',JSON.stringify(codes));
+   const tab=document.querySelector('nav.hub [data-go="settings"]');if(tab)tab.dataset.badge=nw.length?String(nw.length):'';
+   const told=new Set(JSON.parse(LS('hd_toldlg')||'[]'));const fresh=nw.filter(c=>!told.has(c));if(fresh.length){LS('hd_toldlg',JSON.stringify([...told,...fresh]));setTimeout(()=>flash('🆕 New league: '+fresh.map(c=>(RL2[c]&&RL2[c].n)||c).join(', ')),300)}
+   if(document.body.dataset.pg==='settings'&&nw.length)setTimeout(()=>{LS('hd_seenlg',JSON.stringify(codes))},4000)}}
+function checkApproval(){if(S&&(S.status==='pending'||S.status==='declined')){S.status='approved';setTimeout(()=>save(true),0);return}if(!S||!S.rid||!REQD||(S.status!=='pending'&&S.status!=='declined'))return;const r=(REQD.list||[]).find(x=>x.id===S.rid);
   if(r&&r.ok&&S.status!=='approved'){S.status='approved';setTimeout(()=>{save(true);say('Your league is approved. Let’s play!')},0)}else if(r&&r.no&&S.status!=='declined'){S.status='declined';setTimeout(()=>save(true),0)}}
 function renderPend(){checkApproval();const o=document.getElementById('pend');if(!o)return;const st=S&&S.status;o.hidden=!(st==='pending'||st==='declined')||isOwner();
   if(!o.hidden)o.querySelector('.box').innerHTML=st==='declined'?`<div style="font-size:48px">🚫</div><h2>${esc(S.lname||'League')} wasn’t approved</h2><p class="out">Ask Marwan, or switch to another league.</p><button id="pendsw">🔁 Switch league</button>`:
@@ -1498,7 +1500,7 @@ function connect(code,mode,init,alt){const F=window.FB;if(!F){setSync('Loading�
     else if(fresh&&first){first=false;
       if(mode==='create'||(mode==='open'&&(LEAGUES.find(l=>l.code===code)||{}).legacy)){document.getElementById('gate').hidden=true;pushDb();
         const L1=LEAGUES.find(l=>l.code===code);if(L1&&L1.pending){delete L1.pending;saveLeagues()}
-        if(mode==='create'){sendReq(S.rid,S.lname);go('home')}}
+        if(mode==='create'){regPing(true);go('home')}}
       else{forget(code,true);if(alt&&alt!==code){connect(alt,'join');return}showGate('No league found with that code. Check it and try again.')}}
   },e=>{clearTimeout(tm);if(e&&e.code==='permission-denied'){forget(code,true);if(alt&&alt!==code){connect(alt,'join');return}showGate('That code isn’t allowed. Codes need at least 4 characters.')}else setSync('Online sync stopped — saved on this device. Reopen the app to retry.')})}
 function forget(code,onlyIfUnsaved){if(onlyIfUnsaved&&LEAGUES.some(l=>l.code===code&&!l.pending))return;
@@ -1510,7 +1512,7 @@ document.getElementById('gnew').addEventListener('click',async()=>{const nm=docu
   const pl=document.getElementById('gpl').value.split(',').map(x=>x.trim().slice(0,24)).filter(Boolean);
   const want=normCode(document.getElementById('gcode').value);if(want&&(want.length<4||want.includes('/'))){m.textContent='Codes need at least 4 letters or numbers.';return}
   if(want&&LEAGUES.some(l=>l.code===want)){m.textContent='You already have a league with that code.';return}
-  const code=want||newCode(),st=blank([...new Set(pl)]);st.lname=nm;st.adminHash=await sha(newCode()+newCode()+Date.now());st.rid='r'+newCode().replace('-','');st.status='pending';if(GG==='padel'){st.cg='padel';st.fmt='2v2'}st.sessions=null;
+  const code=want||newCode(),st=blank([...new Set(pl)]);st.lname=nm;st.adminHash=await sha(newCode()+newCode()+Date.now());st.rid='r'+newCode().replace('-','');st.status='approved';if(GG==='padel'){st.cg='padel';st.fmt='2v2'}st.sessions=null;
   LEAGUES.push({code,name:nm,pending:1});saveLeagues();LS('hd_admin_'+code,st.adminHash);m.textContent='Creating…';
   connect(code,'create',st)});
 let GG='fifa';document.addEventListener('click',e=>{const g=e.target.dataset&&e.target.dataset.gg;if(!g)return;GG=g;document.getElementById('gg1').className=g==='fifa'?'on':'';document.getElementById('gg2').className=g==='padel'?'on':''});
