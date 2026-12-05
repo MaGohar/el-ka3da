@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>El Ka3da · القعدة</title>
+<title>La3abni · لعّبني</title>
 <meta name="theme-color" content="#0b2a1c" id="tcol"><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="El Ka3da">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="La3abni">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;600&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: matchday banter, loud but tidy
@@ -24,10 +24,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 [hidden]{display:none!important}
 body.padel{--bg:#0a1d3a;--pan:#123061;--line:#25528f;--bg2:#0d2550;--nav:#06142b;--bar:#0a1d3ae6;--acc:#d7f542;--mut:#a9bbd6}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body data-pg="play">
-<div class="topbar"><button id="lgbtn" style="min-height:40px;background:none;border:0;padding:0;font:800 22px 'Saira Condensed',sans-serif;color:var(--ink);text-align:left">El Ka3da ▾</button><small id="sync2"></small></div>
+</style></head><body data-pg="home" data-ctx="hub">
+<div class="topbar"><button id="lgbtn" style="min-height:40px;background:none;border:0;padding:0;font:800 22px 'Saira Condensed',sans-serif;color:var(--ink);text-align:left">La3abni ▾</button><small id="sync2"></small></div>
 
 <style>
+.bk{display:inline-flex;align-items:center;gap:4px;margin:4px 0 6px;padding:6px 12px;border-radius:999px;background:var(--pan);border:1px solid var(--line);color:var(--acc);font-weight:700;font-size:14px;text-decoration:none}
 #gsw{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:none;border:0;padding:0;min-height:52px;color:var(--ink);text-align:left;font:800 clamp(34px,8vw,50px)/1.05 "Saira Condensed",sans-serif;cursor:pointer}
 #gsw .ar{font:700 clamp(22px,5vw,30px) Cairo,sans-serif}#gsw .car{font-size:.6em;color:var(--acc)}
 #gmenu{display:grid;gap:6px;margin:8px 0;max-width:420px}#gmenu button{display:grid;grid-template-columns:34px 1fr;text-align:left;align-items:center;column-gap:8px;min-height:60px;background:var(--pan)}#gmenu button span{grid-row:span 2;font-size:26px}#gmenu small{color:var(--mut);font-weight:400}#gmenu button[disabled]{opacity:.45}#gmenu .cur{border-color:var(--acc)}#gnote{background:#000;border:1px solid var(--acc);border-radius:12px;padding:10px 12px;font-size:15px}#gnote .acts{margin-top:8px}
@@ -35,7 +36,7 @@ header{background:repeating-linear-gradient(90deg,var(--bg2) 0 80px,var(--bg) 80
 header h1{font-size:clamp(36px,7vw,52px);text-transform:none}
 header p{margin:6px 0 0;color:var(--mut)}
 </style>
-<header data-pg="play"><div class="band"><button id="gsw" aria-haspopup="true" aria-expanded="false"></button>
+<header data-pg="play"><div class="band"><a href="#home" class="bk" aria-label="Back to Home">‹ Home</a><button id="gsw" aria-haspopup="true" aria-expanded="false"></button>
 <div id="gmenu" hidden role="menu"><button data-cg="fifa" role="menuitem"><span>⚽</span><b>Hat El Dera3</b><small dir="rtl">هات الدراع · Football</small></button><button data-cg="padel" role="menuitem"><span>🎾</span><b>Hat El Madrab</b><small dir="rtl">هات المضرب · Padel</small></button><button disabled role="menuitem"><span>🃏</span><b>Hat El Kotshena</b><small>Estimation · coming soon</small></button><div id="gnote" hidden></div></div>
 <p id="gtag"></p><button id="vox" style="margin-top:8px">🔊 Announcer: on</button></div></header>
 
@@ -89,13 +90,38 @@ header p{margin:6px 0 0;color:var(--mut)}
 #pk .tip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));color:#667;font-size:13px}
 @media(max-width:600px){.sides{grid-template-columns:1fr}.vs{flex-direction:row;justify-content:center}}
 </style>
+<section class="band" data-pg="home"><div id="homeb"></div></section>
+<style>
+.hhero{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 20px;background:radial-gradient(120% 140% at 100% 0%,#1d6b45 0%,var(--pan) 45%,var(--bg) 100%);border:1px solid var(--line);box-shadow:0 18px 40px #0007}
+body.padel .hhero{background:radial-gradient(120% 140% at 100% 0%,#2b5fa8 0%,var(--pan) 45%,var(--bg) 100%)}
+/* neutral (non-game) pages: Home, Table, Matches, Stats, Settings — night purple */
+body:not([data-ctx=game]),body.padel:not([data-ctx=game]){--bg:#160f2b;--pan:#241943;--line:#3b2d6a;--bg2:#1c1436;--nav:#0e0920;--bar:#160f2be6;--acc:#ffc94a;--mut:#b9add8}
+body:not([data-ctx=game]) .hhero{background:radial-gradient(120% 140% at 100% 0%,#6a3fc0 0%,var(--pan) 45%,var(--bg) 100%)}
+.hhero small{color:var(--acc);font-weight:700;letter-spacing:.02em}.hhero h1{font-size:clamp(34px,9vw,48px);margin:6px 0 4px}.hhero p{margin:0;color:var(--mut)}
+.hchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.hchips span{background:#0006;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600}
+.hsec{margin-top:26px}.hsec>h2{font-size:26px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.hsec>h2 a{font:600 14px Inter,sans-serif;color:var(--acc);text-decoration:none}
+.games{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.gcard{position:relative;text-align:left;border-radius:20px;padding:16px;min-height:150px;border:2px solid transparent;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:0 12px 28px #0006;cursor:pointer}
+.gcard.fb{background:linear-gradient(150deg,#2e9c5e,#0d3b25)}.gcard.pd{background:linear-gradient(150deg,#3b7fd6,#0c2551)}.gcard.cd{background:linear-gradient(150deg,#8a5a2b,#3a210d);grid-column:1/-1;min-height:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;opacity:.7;cursor:default}
+.gcard.on{border-color:var(--acc)}.gcard .ge{font-size:38px;line-height:1}.gcard b{font:800 24px/1 "Saira Condensed",sans-serif;display:block}.gcard .ga{font:700 15px Cairo,sans-serif;opacity:.85}.gcard small{opacity:.85;font-size:13px}
+.gcard .tn{position:absolute;top:10px;right:10px;background:var(--acc);color:#111;border-radius:999px;font-size:11px;font-weight:800;padding:2px 8px}
+.spot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;border-radius:20px;padding:16px;background:linear-gradient(135deg,#ffe14a22,transparent 60%),var(--pan);border:1px solid var(--acc)}
+.spot .cr{font-size:44px}.spot b{font:800 30px/1 "Saira Condensed",sans-serif;display:block}.spot small{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px 14px}.tile small{color:var(--mut);display:block;font-size:13px}.tile b{font:800 28px/1.1 "Saira Condensed",sans-serif;color:var(--acc)}.tile span{display:block;font-size:13px;color:var(--ink)}
+.ctab td,.ctab th{padding:9px 6px}.ctab td:first-child{font-weight:700}.ctab .tot{font:800 20px "Saira Condensed",sans-serif;color:var(--acc)}.ctab .med{width:26px}
+.feed{display:grid;gap:8px}.fi{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.fi .fe{font-size:22px;text-align:center}.fi small{color:var(--mut);display:block}.fi b{color:var(--acc)}.fi .fp{font:800 18px "Saira Condensed",sans-serif;color:var(--acc);white-space:nowrap}
+.nw{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.nw div{flex:none;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:140px}.nw small{color:var(--mut);display:block}
+.empty{color:var(--mut);background:var(--pan);border:1px dashed var(--line);border-radius:14px;padding:14px;text-align:center}
+</style>
 <section class="band" data-pg="play"><div id="stage"></div></section>
 <section class="band" data-pg="play"><h2>👥 Players tonight</h2><p class="out" style="margin-top:0">Tap Playing/On hold to bench someone, add anyone who turns up late. ⭐ Ratings are earned from results.</p>
 <div class="plist" id="plist"></div>
 <div class="padd"><input id="pname" maxlength="24" placeholder="New player name" aria-label="New player name"><button id="padd">Add</button></div><p class="out" id="pmsg"></p></section>
 <style>
 section[data-pg],header[data-pg]{display:none}
-body[data-pg=play] [data-pg=play],body[data-pg=table] [data-pg=table],body[data-pg=matches] [data-pg=matches],body[data-pg=stats] [data-pg=stats],body[data-pg=settings] [data-pg=settings]{display:block}
+body[data-pg=home] [data-pg=home],body[data-pg=play] [data-pg=play],body[data-pg=table] [data-pg=table],body[data-pg=matches] [data-pg=matches],body[data-pg=stats] [data-pg=stats],body[data-pg=settings] [data-pg=settings]{display:block}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(5vw,16px) 8px;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar b{font:800 22px "Saira Condensed",sans-serif}.topbar small{color:var(--mut);text-align:right}
@@ -103,6 +129,13 @@ nav.tabs5{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-te
 nav.tabs5 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600}
 nav.tabs5 a span{font-size:22px;line-height:1}
 nav.tabs5 a.on{color:var(--acc)}
+body[data-ctx=game] nav.hub,body:not([data-ctx=game]) nav.gnav{display:none}
+body[data-ctx=game] header[data-pg=play]{display:block}
+body[data-ctx=game]:not([data-pg=play]) #gtag,body[data-ctx=game]:not([data-pg=play]) #vox{display:none}
+body[data-ctx=game] .vchips{display:none}body:not([data-ctx=game]) .gonly{display:none}
+.vchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}.vchips button{flex:none;border-radius:999px;padding:8px 14px;font-weight:700;border:1px solid var(--line);background:var(--pan);color:var(--ink);min-height:40px}
+.vchips button.on{background:var(--acc);color:#1a1300;border-color:var(--acc)}.vchips button[data-hv=fifa]:not(.on){border-color:#2e9c5e;color:#9fe7bd}.vchips button[data-hv=padel]:not(.on){border-color:#3b7fd6;color:#a9c9ff}
+.vchips button[disabled]{opacity:.5;border-style:dashed}.vband{padding-bottom:0}
 #gate{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 #gate[hidden]{display:none}
 #gate{overflow:auto;align-items:flex-start}
@@ -110,21 +143,24 @@ nav.tabs5 a.on{color:var(--acc)}
 .feat{list-style:none;padding:0;margin:14px 0 6px;text-align:left;display:grid;gap:6px}.feat li{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px}
 .glg{display:flex;gap:8px;margin-top:8px}.glg button{flex:1;min-height:52px;text-align:left}.glg .on{border-color:var(--acc);color:var(--acc)}
 #gate input{width:100%;min-height:52px;font-size:22px;text-align:center;border-radius:12px;border:1px solid var(--line);background:#000;color:var(--acc);margin:14px 0;letter-spacing:.1em}
+body:not([data-pg=play]) #undoAll{display:none!important}
 #undoAll{position:fixed;left:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;background:var(--acc);color:#1a1a00;border-color:var(--acc);box-shadow:0 8px 24px #0008;border-radius:999px;padding:0 18px}
 #undoAll[hidden]{display:none}
 </style>
 <button id="undoAll" hidden>↩ Undo</button>
-<nav class="tabs5" aria-label="Pages"><a href="#play" data-go="play"><span>⚽</span>Play</a><a href="#table" data-go="table"><span>🏆</span>Table</a><a href="#matches" data-go="matches"><span>📋</span>Matches</a><a href="#stats" data-go="stats"><span>📊</span>Stats</a><a href="#settings" data-go="settings"><span>⚙️</span>Settings</a></nav>
+<nav class="tabs5 hub" aria-label="Pages"><a href="#home" data-go="home"><span>🏠</span>Home</a><a href="#table" data-go="table"><span>🏆</span>Table</a><a href="#matches" data-go="matches"><span>📋</span>Matches</a><a href="#stats" data-go="stats"><span>📊</span>Stats</a><a href="#settings" data-go="settings"><span>⚙️</span>Settings</a></nav><nav class="tabs5 gnav" aria-label="Game pages"><a href="#home" data-go="home"><span>🏠</span>‹ Home</a><a href="#play" data-go="play"><span id="gnico">🎮</span>Play</a><a href="#g-table" data-go="g-table"><span>🏆</span>Table</a><a href="#g-matches" data-go="g-matches"><span>📋</span>Matches</a><a href="#g-stats" data-go="g-stats"><span>📊</span>Stats</a></nav>
 <div id="guide" hidden><div class="box"><div id="gstep"></div><div class="acts" style="justify-content:center"><button id="gskip">Skip</button><button class="pri" id="gnext">Next</button></div><div class="dots" id="gdots"></div></div></div>
 <style>#guide{position:fixed;inset:0;z-index:57;background:#000c;display:flex;align-items:flex-end;justify-content:center;padding:16px}#guide .box{background:var(--bg);border:1px solid var(--acc);border-radius:20px;padding:22px;max-width:420px;width:100%;text-align:center;margin-bottom:calc(70px + env(safe-area-inset-bottom))}
 #guide .big{font-size:54px;line-height:1}#guide h2{margin:10px 0 6px}#guide p{color:var(--mut);margin:0 0 6px}.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}</style>
 <div id="pend" hidden><div class="box"></div></div>
-<div id="gate" hidden><div class="box"><div style="font-size:50px;line-height:1">🛋️🎮🎾</div><h1 style="font-size:46px;margin-top:6px">El Ka3da</h1><p style="font:700 24px Cairo,sans-serif;margin:4px 0 0" dir="rtl">القعدة</p>
+<div id="gate" hidden><div class="box"><div style="font-size:50px;line-height:1">🎮🎾🃏</div><h1 style="font-size:46px;margin-top:6px">La3abni</h1><p style="font:700 24px Cairo,sans-serif;margin:4px 0 0" dir="rtl">لعّبني</p>
 <p class="out" style="font-size:17px">Your game nights with the shella, scored properly. 🏆</p>
-<ul class="feat"><li>🎮 <b>Hat El Dera3</b> — football console nights with random teams</li><li>🎾 <b>Hat El Madrab</b> — padel with a live scoreboard</li><li>🎲 Random pairs &amp; teams — no more arguing</li><li>📦 Pack-style team reveals</li><li>🧮 Smart points — underdogs win big</li><li>⚡ 4-goal lead ends it — faster wins pay more</li><li>🏆 Night tables, all-time table &amp; hall of fame</li><li>📊 Player profiles, head-to-head &amp; duo stats</li><li>🗣️ Egyptian trash talk &amp; a match announcer</li><li>👥 Private leagues — just share the code</li></ul>
 <div id="glist"></div>
 <h2 style="margin-top:18px">🔑 Join a league</h2><p class="out" style="margin:0">Got a code from a friend? Type it here.</p>
 <input id="gpin" autocomplete="off" autocapitalize="characters" aria-label="League code" placeholder="League code"><button class="pri" id="gok" style="width:100%;min-height:52px">Join</button>
+<h2 style="margin-top:22px">✨ What you can do</h2><ul class="feat"><li>🎮 <b>Hat El Dera3</b> — football console nights with random teams</li><li>🎾 <b>Hat El Madrab</b> — padel with a live scoreboard</li><li>🎲 Random pairs &amp; teams — no more arguing</li><li>📦 Pack-style team reveals</li><li>🧮 Smart points — underdogs win big</li><li>⚡ 4-goal lead ends it — faster wins pay more</li><li>🏆 Night tables, all-time table &amp; hall of fame</li><li>📊 Player profiles, head-to-head &amp; duo stats</li><li>🗣️ Egyptian trash talk &amp; a match announcer</li><li>👥 Private leagues — just share the code</li></ul>
+
+
 <h2 style="margin-top:22px">✨ Start your own league</h2><p class="out" style="margin:0">No password needed — your phone becomes the league admin, and Marwan approves new leagues before they can play.</p>
 <p class="out" style="margin:10px 0 0">Main game (you can switch any night):</p><div class="tabs" style="justify-content:center;margin:6px 0 0"><button data-gg="fifa" class="on" id="gg1">⚽ Football</button><button data-gg="padel" id="gg2">🎾 Padel</button></div>
 <input id="gname" maxlength="30" placeholder="League name (e.g. Work friends)" aria-label="League name" style="font-size:18px;letter-spacing:0">
@@ -209,6 +245,7 @@ nav.tabs5 a{position:relative}nav.tabs5 a[data-badge]:not([data-badge=""])::afte
 </style>
 <style>.nchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.nchips button{min-height:40px;border-radius:999px}.nchips .on{background:var(--acc);color:#1a1a00;border-color:var(--acc)}
 .nren{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.nren input{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}</style>
+<section class="band vband" data-pg="table"><div class="vchips"></div></section>
 <section class="band" data-pg="table"><h2 id="tbh">🌙 Night table</h2>
 <div class="nchips" id="tvc" role="tablist" aria-label="Choose night"></div>
 <div class="nights"><button id="newn">🌙 Start new night</button><button id="renn">✏️ Rename / date</button></div>
@@ -221,10 +258,12 @@ nav.tabs5 a{position:relative}nav.tabs5 a[data-badge]:not([data-badge=""])::afte
 <div class="share"><button id="cp">📋 Copy table</button><a id="wa" href="https://wa.me/" target="_blank" rel="noopener">Share on WhatsApp</a></div>
 <textarea id="shtxt" hidden readonly aria-label="Table text to copy"></textarea>
 </section>
+<section class="band vband" data-pg="matches"><div class="vchips"></div></section>
 <section class="band" data-pg="matches"><h2>📋 All matches</h2><p class="out" style="margin-top:0">Every match ever played, newest first. Use the 🌙 menu on a match to choose which night it was played in.</p><ul class="hist" id="hist"></ul></section>
 <section class="band" data-pg="table"><h2>🏆 All-time table</h2><p class="out" style="margin-top:0">Every night added together (friendlies excluded). N = nights played.</p>
 <div class="scroll"><table><thead><tr><th>Player</th><th>N</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th><th>Pts/M</th></tr></thead><tbody id="tbAll"></tbody></table></div>
 <div id="nwin"></div></section>
+<section class="band vband" data-pg="stats"><div class="vchips"></div></section>
 <section class="band" data-pg="stats"><h2>🥊 Head-to-head</h2>
 <div class="h2h"><select id="ha" aria-label="Player A"></select><b>vs</b><select id="hb" aria-label="Player B"></select></div>
 <div id="h2h"></div></section>
@@ -263,7 +302,7 @@ small{color:var(--mut)}
 <p><b>Where:</b> in Google Firebase (Europe), and a copy on each phone that opens the league so it works offline.</p>
 <p><b>Who can see it:</b> anyone who has the league code or invite link. Keep it inside your group. Use nicknames if you prefer.</p>
 <p><b>Your control:</b> the admin can copy all data (📦 Move data) or delete the whole league below. You can remove a league from your phone any time (✕ in the league list).</p>
-<p><b>Questions or deletion requests:</b> ask Marwan, who runs El Ka3da.</p></div></section>
+<p><b>Questions or deletion requests:</b> ask Marwan, who runs La3abni.</p></div></section>
 <style>.priv p{margin:8px 0;color:var(--mut);font-size:15px}.priv b{color:var(--ink)}</style>
 <section class="band" data-pg="settings"><h2>🗂️ Data</h2>
 <div class="acts"><button id="undo">Undo last result</button><button id="reset">New tournament</button></div>
@@ -367,7 +406,8 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const fix=()=>{if(CG()==='padel'&&S.fmt==='2v1')S.fmt='2v2';if(!S.players)S.players=PL0.map(n=>({n,on:true}));if(!S.mode)S.mode='random';
   if(!S.sessions){S.sessions=[{id:'n1',name:'Night 1',date:S.hist.length&&S.hist[0].ses==='n1'?'2026-12-03':today()}];S.ses='n1';S.hist.forEach(m=>{if(!m.ses)m.ses='n1'})}
   if(!S.ses)S.ses=S.sessions.at(-1).id;if(!S.tview)S.tview='cur'};
-const counted=m=>!m.fr&&spOf(m)===CG();
+let HUBV='all';const INGAME=()=>document.body.dataset.ctx==='game',VS=()=>INGAME()?CG():HUBV,inV=m=>VS()==='all'||spOf(m)===VS();
+const counted=m=>!m.fr&&inV(m);
 const curNight=()=>S.hist.filter(m=>m.ses===S.ses&&counted(m));
 const viewId=()=>S.tview==='cur'?S.ses:S.tview;
 const viewHist=()=>S.hist.filter(m=>counted(m)&&(S.tview==='all'||m.ses===viewId()));
@@ -514,7 +554,7 @@ function renderNights(){const vid=S.tview==='all'?'all':viewId();
 function tableText(){const st=stats(viewHist()),ppm=r=>r.P?r.Pts/r.P:0;
   const v=(S.rank==='ppm'?st.slice().sort((a,b)=>ppm(b)-ppm(a)||b.Pts-a.Pts):st).filter(r=>r.P);
   const title=S.tview==='all'?'All time':sesName(viewId());const md=['🥇','🥈','🥉'];
-  return `${PADEL()?'🎾 Hat El Madrab':'🎮 Hat El Dera3'} · ${S.lname||'El Ka3da'} — ${title}\n`+v.map((r,i)=>`${md[i]||(i+1)+'.'} ${r.p} — ${+r.Pts.toFixed(1)} pts (${r.P}P ${r.W}W ${r.D}D ${r.L}L, ${+ppm(r).toFixed(2)} per match)`).join('\n')}
+  return `${PADEL()?'🎾 Hat El Madrab':'🎮 Hat El Dera3'} · ${S.lname||'La3abni'} — ${title}\n`+v.map((r,i)=>`${md[i]||(i+1)+'.'} ${r.p} — ${+r.Pts.toFixed(1)} pts (${r.P}P ${r.W}W ${r.D}D ${r.L}L, ${+ppm(r).toFixed(2)} per match)`).join('\n')}
 function renderH2H(){const a=document.getElementById('ha'),b=document.getElementById('hb'),all=ALL();
   const va=a.value||all[0],vb=b.value||all[1];
   a.innerHTML=all.map(p=>`<option ${p===va?'selected':''}>${esc(p)}</option>`).join('');b.innerHTML=all.map(p=>`<option ${p===vb?'selected':''}>${esc(p)}</option>`).join('');
@@ -591,8 +631,8 @@ function renderDuos(){const o={};
   for(let i=0;i<act.length;i++)for(let j=i+1;j<act.length;j++){const k=[act[i],act[j]].sort().join(' & ');if(!played.has(k))miss.push(k)}
   document.getElementById('dmore').innerHTML=v.length&&miss.length?`<small>Haven’t teamed up yet (${miss.length}): ${miss.map(esc).join(' · ')}</small>`:''}
 // ---- club stats
-function renderTeams(){const dt=document.querySelector('details');if(dt)dt.hidden=PADEL();if(PADEL())return;const o={};
-  viewHist().forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>{const my=i?-d:d,r=o[sd.t.n]||(o[sd.t.n]={n:sd.t.n,l:lgOf(sd.t),P:0,W:0,D:0,L:0,F:0,A:0});
+function renderTeams(){const dt=document.querySelector('details');if(dt)dt.hidden=VS()==='padel';if(VS()==='padel')return;const o={};
+  viewHist().filter(m=>spOf(m)!=='padel').forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>{const my=i?-d:d,r=o[sd.t.n]||(o[sd.t.n]={n:sd.t.n,l:lgOf(sd.t),P:0,W:0,D:0,L:0,F:0,A:0});
     r.P++;r.F+=m.g[i];r.A+=m.g[1-i];if(my>0)r.W++;else if(my<0)r.L++;else r.D++})});
   const v=Object.values(o).sort((a,b)=>b.W/b.P-a.W/a.P||b.P-a.P||b.W-a.W);
   document.getElementById('tms').innerHTML=v.length?v.map(r=>`<tr><td><b>${esc(r.n)}</b><br><small>${esc(r.l)}</small></td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.F}–${r.A}</td><td>${Math.round(100*r.W/r.P)}%</td></tr>`).join(''):'<tr><td colspan="7"><small>No matches yet.</small></td></tr>';
@@ -609,10 +649,10 @@ function renderHOF(){const H=S.hist.filter(counted),box=document.getElementById(
   const bs=Object.entries(best).sort((a,b)=>b[1]-a[1])[0];if(bs&&bs[1]>0)out.push(card('Longest win streak',esc(bs[0]),`${bs[1]} wins in a row`));
   const fast=H.filter(m=>m.min>0).sort((a,b)=>a.min-b.min)[0];
   if(fast){const w=fast.g[0]>fast.g[1]?0:1;out.push(card('Fastest 4-goal win',`${fast.min}'`,`${esc(fast.sides[w].ps.join(' & '))} with ${esc(fast.sides[w].t.n)} (${fast.g[w]}–${fast.g[1-w]})`))}
-  let up=null;H.forEach(m=>{const d=m.g[0]-m.g[1];if(!d)return;const w=d>0?0:1,gap=m.sides[1-w].t.s-m.sides[w].t.s;if(gap>0&&(!up||gap>up.gap||(gap===up.gap&&Math.abs(d)>up.gd)))up={gap,gd:Math.abs(d),m,w}});
+  let up=null;H.filter(m=>spOf(m)!=='padel').forEach(m=>{const d=m.g[0]-m.g[1];if(!d)return;const w=d>0?0:1,gap=m.sides[1-w].t.s-m.sides[w].t.s;if(gap>0&&(!up||gap>up.gap||(gap===up.gap&&Math.abs(d)>up.gd)))up={gap,gd:Math.abs(d),m,w}});
   if(up)out.push(card('Biggest upset',`${up.m.sides[up.w].t.s}★ beat ${up.m.sides[1-up.w].t.s}★`,`${esc(up.m.sides[up.w].ps.join(' & '))}: ${esc(up.m.sides[up.w].t.n)} ${up.m.g[up.w]}–${up.m.g[1-up.w]} ${esc(up.m.sides[1-up.w].t.n)}`));
   const gm=m=>m.sp==='padel'?(m.sets||[]).reduce((a,x)=>a+x[0]+x[1],0):m.g[0]+m.g[1];
-  const hs=H.slice().sort((a,b)=>gm(b)-gm(a))[0];
+  const hs=(VS()==='all'&&H.some(m=>spOf(m)!=='padel')?H.filter(m=>spOf(m)!=='padel'):H).slice().sort((a,b)=>gm(b)-gm(a))[0];
   out.push(hs.sp==='padel'?card('Longest match',`${gm(hs)} games`,`${esc(hs.sides[0].ps.join(' & '))} ${setsStr(hs.sets||[])} ${esc(hs.sides[1].ps.join(' & '))}`):card('Highest-scoring match',`${hs.g[0]+hs.g[1]} goals`,`${esc(hs.sides[0].t.n)} ${hs.g[0]}–${hs.g[1]} ${esc(hs.sides[1].t.n)}`));
   const mw=stats(H).sort((a,b)=>b.W-a.W)[0];if(mw&&mw.W)out.push(card('Most wins',esc(mw.p),`${mw.W} wins in ${mw.P} matches`));
   box.innerHTML=out.join('')}
@@ -662,7 +702,7 @@ function renderLg(){const b=document.getElementById('lgbox');if(!b)return;const 
   b.innerHTML=`<p class="out" style="margin:0">League: <b>${esc(S.lname||(L1&&L1.name)||'—')}</b></p><p class="out" style="margin:6px 0 0">League code (share it only with this group):</p><div class="code">${esc(CUR||'—')}</div>
   <div class="acts"><button id="lginv" class="pri">🔗 Copy invite link</button><a id="lgwa" class="wa" target="_blank" rel="noopener">💬 Invite on WhatsApp</a><button id="lgcopy">📋 Copy code</button><button id="lgswitch">🔁 Switch / new league</button><button id="lgren">✏️ Rename</button></div>
   <div id="lgchgbox" hidden><input id="lgnew" maxlength="30" placeholder="New code, e.g. MARO (empty = random)" aria-label="New league code" style="width:100%;min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:#000;color:var(--acc);padding:0 12px;margin-top:10px"><div class="acts"><button class="pri" id="lgchgok">Change code</button></div></div>`}
-// ---- approvals: new leagues wait until the El Ka3da owner approves them
+// ---- approvals: new leagues wait until the La3abni owner approves them
 let REQD=null,REQU=null;
 function watchReq(){const F=window.FB;if(!F){setTimeout(watchReq,400);return}if(REQU)return;
   REQU=F.room(REQ).doc().onSnapshot(sn=>{REQD=sn.exists?sn.data():{list:[]};
@@ -681,8 +721,8 @@ function checkApproval(){if(!S||!S.rid||!REQD||(S.status!=='pending'&&S.status!=
 function renderPend(){checkApproval();const o=document.getElementById('pend');if(!o)return;const st=S&&S.status;o.hidden=!(st==='pending'||st==='declined')||isOwner();
   if(!o.hidden)o.querySelector('.box').innerHTML=st==='declined'?`<div style="font-size:48px">🚫</div><h2>${esc(S.lname||'League')} wasn’t approved</h2><p class="out">Ask Marwan, or switch to another league.</p><button id="pendsw">🔁 Switch league</button>`:
   `<div style="font-size:48px">⏳</div><h2>${esc(S.lname||'League')} is waiting for approval</h2><p class="out">Every new league is checked by Marwan. This screen opens by itself once it’s approved — you can already share the code <b>${esc(CUR||'')}</b> with your group.</p><button id="pendsw">🔁 Switch league</button>`}
-const GSTEPS=()=>[['👥','Add your players','On ⚽ Play, scroll to “Players tonight” and add everyone in your group. Bench anyone who isn’t playing tonight.','play'],
-  ['🎮','Pick the game','Tap the big title at the top of Play to switch between 🎮 Hat El Dera3 (football) and 🎾 Hat El Madrab (padel).','play'],
+const GSTEPS=()=>[['🏠','Your home screen','Pick tonight’s game here, and see the all-games table, records and latest results at a glance.','home'],['👥','Add your players','Tap a game on Home, then scroll to “Players tonight” and add everyone in your group. Bench anyone who isn’t playing tonight.','play'],
+  
   ['🎲','Draw a match','Tap “Draw match” — the app picks fair pairs and teams. Play, then enter the score (or tap points for padel) and Save.','play'],
   ['🏆','Watch the table','Points land in 🏆 Table straight away. Profiles, head-to-head and the hall of fame are in 📊 Stats.','table'],
   ['🔗','Invite the group','In ⚙️ Settings → League, tap “Copy invite link” or WhatsApp — friends join in one tap.','settings']];
@@ -690,6 +730,44 @@ let GI=0;
 function showGuide(){GI=0;document.getElementById('guide').hidden=false;drawGuide()}
 function drawGuide(){const st=GSTEPS(),[e,h,p,pg]=st[GI];go(pg);document.getElementById('gstep').innerHTML=`<div class="big">${e}</div><h2>${h}</h2><p>${p}</p>`;
   document.getElementById('gnext').textContent=GI===st.length-1?'Let’s play! 🎉':'Next';document.getElementById('gdots').innerHTML=st.map((_,i)=>`<i class="${i===GI?'on':''}"></i>`).join('')}
+// ---- 🏠 HOME: tonight's game + everything combined across games
+function renderHome(){const box=document.getElementById('homeb');if(!box||!S)return;
+  const H=S.hist.filter(m=>!m.fr),HF=H.filter(m=>spOf(m)==='fifa'),HP=H.filter(m=>spOf(m)==='padel');
+  const nightsPlayed=new Set(H.map(m=>m.ses)).size,ses=S.sessions.find(x=>x.id===S.ses)||{};
+  const all=stats(H),sf=stats(HF),sp=stats(HP),byF={},byP={};sf.forEach(r=>byF[r.p]=r);sp.forEach(r=>byP[r.p]=r);
+  const rows=all.filter(r=>r.P).sort((a,b)=>b.Pts-a.Pts||b.W-a.W),top=rows[0];
+  const last=(arr)=>arr.length?S.sessions.find(x=>x.id===arr.at(-1).ses):null;
+  const gc=(k,cls,e,n,ar,arr,extra)=>{const l=last(arr);return `<button class="gcard ${cls} ${CG()===k?'on':''}" data-play="${k}">${CG()===k?'<span class="tn">TONIGHT</span>':''}<span class="ge">${e}</span><span><b>${n}</b><span class="ga" dir="rtl">${ar}</span></span><small>${arr.length} match${arr.length===1?'':'es'}${l?' · last '+esc(l.date):''}${extra||''}</small></button>`};
+  const medal=i=>['🥇','🥈','🥉'][i]||(i+1);
+  // records across every game
+  const rec=[];
+  {let bn=null;S.sessions.forEach(x=>{const st=stats(H.filter(m=>m.ses===x.id))[0];if(st&&st.Pts>0&&(!bn||st.Pts>bn.p))bn={p:st.Pts,n:st.p,s:x}});if(bn)rec.push(['🌙','Best night ever',esc(bn.n),`${+bn.p.toFixed(1)} pts · ${esc(bn.s.name)}`])}
+  {let bm=null;H.forEach(m=>[0,1].forEach(i=>{const p=ptsFor(m,i);if(p>0&&(!bm||p>bm.p))bm={p,m,i}}));if(bm)rec.push([spOf(bm.m)==='padel'?'🎾':'⚽','Biggest single win',esc(bm.m.sides[bm.i].ps.join(' & ')),`+${+bm.p.toFixed(1)} ${spOf(bm.m)==='padel'?setsStr(bm.m.sets||[]):bm.m.g[bm.i]+'–'+bm.m.g[1-bm.i]+' with '+esc(bm.m.sides[bm.i].t.n)}`])}
+  {const cur={},best={};H.forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>sd.ps.forEach(p=>{const my=i?-d:d;cur[p]=my>0?(cur[p]||0)+1:0;best[p]=Math.max(best[p]||0,cur[p])}))});const b=Object.entries(best).sort((a,b)=>b[1]-a[1])[0];if(b&&b[1]>1)rec.push(['🔥','Longest win streak',esc(b[0]),b[1]+' wins in a row (all games)'])}
+  {const du={};H.forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>{if(sd.ps.length<2)return;const k=sd.ps.slice().sort().join(' & '),r=du[k]||(du[k]={P:0,W:0});r.P++;if((i?-d:d)>0)r.W++})});const b=Object.entries(du).filter(x=>x[1].P>=2).sort((a,b)=>b[1].W/b[1].P-a[1].W/a[1].P||b[1].P-a[1].P)[0];if(b)rec.push(['🤝','Dream team',esc(b[0]),`${b[1].W}/${b[1].P} wins together`])}
+  {const b=rows.filter(r=>r.P>=3).sort((a,b)=>b.Pts/b.P-a.Pts/a.P)[0];if(b)rec.push(['🎯','Most efficient',esc(b.p),`${+(b.Pts/b.P).toFixed(2)} pts per match`])}
+  {const b=rows.slice().sort((a,b)=>b.P-a.P)[0];if(b)rec.push(['💪','Iron man',esc(b.p),`${b.P} matches played`])}
+  {let up=null;HF.forEach(m=>{const d=m.g[0]-m.g[1];if(!d)return;const w=d>0?0:1,gap=m.sides[1-w].t.s-m.sides[w].t.s;if(gap>0&&(!up||gap>up.gap))up={gap,m,w}});if(up)rec.push(['😱','Biggest upset',esc(up.m.sides[up.w].ps.join(' & ')),`${esc(up.m.sides[up.w].t.n)} (${up.m.sides[up.w].t.s}★) beat ${esc(up.m.sides[1-up.w].t.n)} (${up.m.sides[1-up.w].t.s}★)`])}
+  {const f=HF.filter(m=>m.min>0).sort((a,b)=>a.min-b.min)[0];if(f){const w=f.g[0]>f.g[1]?0:1;rec.push(['⚡','Fastest knockout',f.min+"'",`${esc(f.sides[w].ps.join(' & '))} · ${f.g[w]}–${f.g[1-w]}`])}}
+  const goals=HF.reduce((a,m)=>a+m.g[0]+m.g[1],0),sets=HP.reduce((a,m)=>a+(m.sets||[]).length,0);
+  const feed=S.hist.slice(-6).reverse().map(m=>{const d=m.g[0]-m.g[1],w=d>0?0:d<0?1:-1,pad=spOf(m)==='padel';
+    const wi=w<0?0:w,sc=pad?(m.sets||[]).map(x=>x[wi]+'–'+x[1-wi]).join('  '):m.g[wi]+'–'+m.g[1-wi];const p=w<0?ptsFor(m,0):ptsFor(m,w);
+    return `<div class="fi"><span class="fe">${pad?'🎾':'⚽'}</span><span><b>${esc(w<0?m.sides[0].ps.join(' & '):m.sides[w].ps.join(' & '))}</b> ${w<0?'drew with':'beat'} ${esc((w<0?m.sides[1]:m.sides[1-w]).ps.join(' & '))}<small>${sc}${m.fr?' · friendly':''} · ${esc((S.sessions.find(x=>x.id===m.ses)||{}).name||'')}</small></span><span class="fp">${m.fr?'—':'+'+(+p.toFixed(1))}</span></div>`}).join('');
+  const nwin=S.sessions.slice().reverse().map(x=>{const w=stats(H.filter(m=>m.ses===x.id))[0];return w&&w.Pts>0?`<div><small>${esc(x.name)} · ${esc(x.date)}</small>👑 <b>${esc(w.p)}</b><small>${+w.Pts.toFixed(1)} pts</small></div>`:''}).join('');
+  box.innerHTML=`<div class="hhero"><small>${esc(ses.name||'Tonight')} · ${esc(ses.date||today())}</small><h1>${esc(S.lname||'La3abni')}</h1><p>Welcome back! Pick tonight’s game and let the trash talk begin. 🔥</p>
+    <div class="hchips"><span>👥 ${ON().length} playing tonight</span><span>🌙 ${nightsPlayed} night${nightsPlayed===1?'':'s'}</span><span>🎮 ${H.length} matches</span>${top?`<span>👑 ${esc(top.p)}</span>`:''}</div></div>
+  ${S.cur?`<div class="hsec"><button class="spot" data-play="${CG()}" style="width:100%;text-align:left;color:var(--ink);cursor:pointer"><span class="cr">⏸️</span><span><small>Match in progress · ${CG()==='padel'?'🎾 Hat El Madrab':'🎮 Hat El Dera3'}</small><b>Resume match ›</b><small>${esc(S.cur.sides?S.cur.sides.map(x=>x.ps.join(' & ')).join(' vs '):'')}</small></span></button></div>`:''}
+  <div class="hsec"><h2>What are we playing tonight?</h2><div class="games">
+    ${gc('fifa','fb','🎮','Hat El Dera3','هات الدراع',HF)}${gc('padel','pd','🎾','Hat El Madrab','هات المضرب',HP)}
+    <div class="gcard cd"><span class="ge">🃏</span><span><b>Hat El Kotshena</b><small>Estimation · coming soon</small></span></div></div></div>
+  ${top?`<div class="hsec"><div class="spot"><span class="cr">👑</span><span><small>Overall leader · all games</small><b>${esc(top.p)}</b><small>${+top.Pts.toFixed(1)} pts · 🎮 ${+((byF[top.p]||{}).Pts||0).toFixed(1)} · 🎾 ${+((byP[top.p]||{}).Pts||0).toFixed(1)} · ${top.W}W in ${top.P}</small></span></div></div>`:''}
+  <div class="hsec"><h2>🏆 All-games table <a href="#table">Full table ›</a></h2>${rows.length?`<div class="scroll"><table class="ctab"><thead><tr><th>Player</th><th>🎮</th><th>🎾</th><th>Total</th><th>M</th><th>Win %</th></tr></thead><tbody>
+    ${rows.map((r,i)=>`<tr><td><span class="med">${medal(i)}</span> <button class="nm" data-prof="${esc(r.p)}">${esc(r.p)}</button></td><td>${+((byF[r.p]||{}).Pts||0).toFixed(1)}</td><td>${+((byP[r.p]||{}).Pts||0).toFixed(1)}</td><td class="tot">${+r.Pts.toFixed(1)}</td><td>${r.P}</td><td>${Math.round(100*r.W/r.P)}%</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matches yet — pick a game above and play the first one! 🎲</div>'}</div>
+  <div class="hsec"><h2>📊 Numbers</h2><div class="tiles"><div class="tile"><small>Matches</small><b>${H.length}</b><span>🎮 ${HF.length} · 🎾 ${HP.length}</span></div><div class="tile"><small>Nights</small><b>${nightsPlayed}</b><span>${S.sessions.length} created</span></div>
+    <div class="tile"><small>Goals scored</small><b>${goals}</b><span>${HF.length?+(goals/HF.length).toFixed(1)+' per match':'—'}</span></div><div class="tile"><small>Padel sets</small><b>${sets}</b><span>${HP.length?+(sets/HP.length).toFixed(1)+' per match':'—'}</span></div></div></div>
+  ${rec.length?`<div class="hsec"><h2>🏛️ Hall of fame <a href="#stats">All stats ›</a></h2><div class="tiles">${rec.map(([e,t,v,d])=>`<div class="tile"><small>${e} ${t}</small><b style="font-size:22px">${v}</b><span>${d}</span></div>`).join('')}</div></div>`:''}
+  ${nwin?`<div class="hsec"><h2>👑 Night champions</h2><div class="nw">${nwin}</div></div>`:''}
+  <div class="hsec"><h2>⏱️ Latest results <a href="#matches">All ›</a></h2>${feed?`<div class="feed">${feed}</div>`:'<div class="empty">Results will show up here.</div>'}</div>`}
 function renderAdm(){const b=document.getElementById('admbox');if(!b)return;
   if(!S.adminHash)b.innerHTML='';
   else if(CUR!==MAIN){b.innerHTML=isAdmin()?'<p class="out">👑 You’re the admin of this league on this phone (you created it).</p>':'<p class="out">🔒 Admin actions (deleting results, settings) are for the league creator and Marwan.</p>'}
@@ -745,18 +823,20 @@ function render(){
   document.getElementById('tbAll').innerHTML=allv.filter(r=>r.P).map(r=>`<tr class="${r.p===lA?'lead':''}"><td><button class="nm" data-prof="${esc(r.p)}">${esc(r.p)}</button></td><td>${nn[r.p]?nn[r.p].size:0}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${r.GD>0?'+':''}${r.GD}</td><td class="pts">${+r.Pts.toFixed(1)}</td><td>${+ppm(r).toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="9"><small>No matches yet.</small></td></tr>';
   document.getElementById('nwin').innerHTML=S.sessions.length?'<p class="out">Winner of each night: '+S.sessions.map(x=>{const w=stats(S.hist.filter(m=>m.ses===x.id&&counted(m)))[0];return esc(x.name)+' — '+(w&&w.Pts>0?'<b>'+esc(w.p)+'</b> ('+(+w.Pts.toFixed(1))+')':'—')}).join(' · ')+'</p>':'';
   const sOrd={};S.sessions.forEach((x,k)=>sOrd[x.id]=k);
-  const vh=S.hist.map((m,i)=>[m,i]).sort((a,b)=>(sOrd[a[0].ses]??-1)-(sOrd[b[0].ses]??-1)||a[1]-b[1]);let lastS=null;
+  const vh=S.hist.map((m,i)=>[m,i]).filter(([m])=>inV(m)).sort((a,b)=>(sOrd[a[0].ses]??-1)-(sOrd[b[0].ses]??-1)||a[1]-b[1]);let lastS=null;
   document.getElementById('hist').innerHTML=vh.length?vh.map(([m,i])=>{const d=m.g[0]-m.g[1];
     const w=d>0?0:d<0?1:-1,pts=w<0?`Draw · +${+ptsFor(m,0).toFixed(2)} / +${+ptsFor(m,1).toFixed(2)} each`:`${m.sides[w].ps.map(esc).join(' & ')} +${+ptsFor(m,w).toFixed(1)} ${m.sides[w].ps.length>1?'each':''}${m.sp==='padel'?'':` · gap ×${+RG(m.sides,w).toFixed(2)}`}${m.min?` · ended ${m.min}' (×${+tf(m).toFixed(2)} speed)`:''}`;
     const head=m.ses!==lastS;lastS=m.ses;
     return `${''}<li${m.fr?' style="opacity:.75"':''} data-ses="${esc(m.ses)}"><small>#${i+1}${m.fr?' · 🤝 Friendly — not counted':''}</small> <select class="mses" data-mses="${i}" aria-label="Night for match ${i+1}">${S.sessions.map(x=>`<option value="${esc(x.id)}" ${x.id===m.ses?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new">➕ New night</option></select> 🌙<br>${m.sp==='padel'?`🎾 ${m.sides[0].ps.map(esc).join(' & ')} <b>${setsStr(m.sets||[])}</b> ${m.sides[1].ps.map(esc).join(' & ')}`:`⚽ ${m.sides[0].ps.map(esc).join(' & ')} (${esc(m.sides[0].t.n)}) <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} (${esc(m.sides[1].t.n)})`}<br><small>${m.fr?'Friendly — would have been: ':''}${pts}</small></li>`}).reverse().reduce((acc,h,k,arr)=>{const sid=(h.match(/data-ses="([^"]*)"/)||[])[1];const prev=k?(arr[k-1].match(/data-ses="([^"]*)"/)||[])[1]:null;
-      if(sid!==prev){const x=S.sessions.find(z=>esc(z.id)===sid);acc+=`<li class="nhead">${x?esc(x.name+' · '+x.date):'No night'} — ${S.hist.filter(m=>esc(m.ses)===sid).length} matches</li>`}return acc+h},''):'<li><small>No results yet.</small></li>';
+      if(sid!==prev){const x=S.sessions.find(z=>esc(z.id)===sid);acc+=`<li class="nhead">${x?esc(x.name+' · '+x.date):'No night'} — ${S.hist.filter(m=>esc(m.ses)===sid&&inV(m)).length} matches</li>`}return acc+h},''):'<li><small>No results yet.</small></li>';
   document.getElementById('plist').innerHTML=S.players.map((p,i)=>`<div class="pchip ${p.on?'':'off'}"><span>${esc(p.n)}</span><span class="prs" title="Rating from results">${PRT(p.n)}★</span><button data-hold="${i}">${p.on?'Playing':'On hold'}</button></div>`).join('');
   {const gs=document.getElementById('gsw');if(gs)gs.innerHTML=PADEL()?'🎾 Hat El Madrab <span class="ar" dir="rtl">هات المضرب</span> <span class="car">▾</span>':'🎮 Hat El Dera3 <span class="ar" dir="rtl">هات الدراع</span> <span class="car">▾</span>';
    const tg=document.getElementById('gtag');if(tg)tg.textContent=PADEL()?'🎾 Pass the racket! Live scoreboard, golden points and bragging rights.':'🎮 Pass the controller! Random teams, pack-style reveals and smart points where the underdog wins big. 🔥';}
-  document.body.classList.toggle('padel',PADEL());const tc=document.getElementById('tcol');if(tc)tc.content=PADEL()?'#0a1d3a':'#0b2a1c';
-  renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderHow();renderReq();renderPend();
-  {const w=document.getElementById('lgwa');if(w)w.href='https://wa.me/?text='+encodeURIComponent('Join our league "'+(S.lname||'')+'" on El Ka3da 🎮🎾 '+invUrl())}renderTeams();renderDuos();renderHOF();
+  document.body.classList.toggle('padel',PADEL());tcol();
+  {const lab={all:'🌐 All games',fifa:'🎮 Hat El Dera3',padel:'🎾 Hat El Madrab'};document.querySelectorAll('.vchips').forEach(v=>v.innerHTML=['all','fifa','padel'].map(k=>`<button data-hv="${k}" class="${HUBV===k?'on':''}">${lab[k]}</button>`).join('')+'<button disabled>🃏 Hat El Kotshena · soon</button>');
+   const gi=document.getElementById('gnico');if(gi)gi.textContent=PADEL()?'🎾':'🎮'}
+  renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderHow();renderReq();renderPend();renderHome();
+  {const w=document.getElementById('lgwa');if(w)w.href='https://wa.me/?text='+encodeURIComponent('Join our league "'+(S.lname||'')+'" on La3abni 🎮🎾 '+invUrl())}renderTeams();renderDuos();renderHOF();
   document.getElementById('vox').textContent=S.voice===false?'🔇 Announcer: off':'🔊 Announcer: on';if(PROF)openProf(PROF);
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(tableText());
   preview();if(document.getElementById('bonus'))document.getElementById('bonus').innerHTML=Object.entries(MULT).sort((a,b)=>b[0]-a[0]).map(([s,m])=>`<div><div class="stars">${stars(+s)}</div><b>×${m}</b></div>`).join('');
@@ -909,7 +989,7 @@ function renderGate(){const g=document.getElementById('glist');
   document.getElementById('gclose').hidden=!CUR}
 function showGate(msg){renderGate();const g=document.getElementById('gate');g.hidden=false;document.getElementById('gmsg').textContent=msg||''}
 let UNSUB=null,moving=false;
-function setLgTitle(){const b=document.getElementById('lgbtn');if(b)b.textContent=(PADEL()?'🎾 ':'⚽ ')+(S.lname||(LEAGUES.find(l=>l.code===CUR)||{}).name||'El Ka3da')+' ▾'}
+function setLgTitle(){const b=document.getElementById('lgbtn');if(b)b.textContent='🏆 '+(S.lname||(LEAGUES.find(l=>l.code===CUR)||{}).name||'La3abni')+' ▾'}
 // mode: 'open' (saved league), 'join' (typed code, must exist), 'create' (new league, write it)
 function connect(code,mode,init,alt){const F=window.FB;if(!F){setSync('Loading…');setTimeout(()=>connect(code,mode,init,alt),300);return}
   if(UNSUB)UNSUB();UNSUB=null;
@@ -925,7 +1005,7 @@ function connect(code,mode,init,alt){const F=window.FB;if(!F){setSync('Loading�
       LS('hd_s_'+code,null);if(UNSUB)UNSUB();UNSUB=null;CUR=null;connect(MAIN,'open')}return}
     if(mode==='create'&&first&&fresh&&d){first=false;forget(code);showGate('That code is already used by another league — choose a different one.');return}
     if(d&&d.s&&Array.isArray(d.s.hist)){
-      if(fresh){document.getElementById('gate').hidden=true;if(!LS('hd_guide')&&d.s.status!=='pending')setTimeout(()=>{if(!LS('hd_guide'))showGuide()},400);const L1=LEAGUES.find(l=>l.code===code);const nm=d.s.lname||(L1&&L1.name)||'League';
+      if(fresh){if(!document.getElementById('gate').hidden||mode==='join')go('home');document.getElementById('gate').hidden=true;if(!LS('hd_guide')&&d.s.status!=='pending')setTimeout(()=>{if(!LS('hd_guide'))showGuide()},400);const L1=LEAGUES.find(l=>l.code===code);const nm=d.s.lname||(L1&&L1.name)||'League';
         if(!L1)LEAGUES.push({code,name:nm});else L1.name=nm;saveLeagues();
         // the original league (from the old PIN) has no league name yet → move it to MARO
         if(!d.s.lname&&code!==MAIN&&!moving){moving=true;const L2=LEAGUES.find(l=>l.code===code);L2.legacy=1;saveLeagues();LS(sKey(),JSON.stringify(d.s));startMove(L2)}}
@@ -937,7 +1017,7 @@ function connect(code,mode,init,alt){const F=window.FB;if(!F){setSync('Loading�
     else if(fresh&&first){first=false;
       if(mode==='create'||(mode==='open'&&(LEAGUES.find(l=>l.code===code)||{}).legacy)){document.getElementById('gate').hidden=true;pushDb();
         const L1=LEAGUES.find(l=>l.code===code);if(L1&&L1.pending){delete L1.pending;saveLeagues()}
-        if(mode==='create'){sendReq(S.rid,S.lname);go('settings');setTimeout(()=>{document.getElementById('lgmsg').textContent='✓ League created — waiting for approval. Share this code with the group: '+code},50)}}
+        if(mode==='create'){sendReq(S.rid,S.lname);go('home')}}
       else{forget(code,true);if(alt&&alt!==code){connect(alt,'join');return}showGate('No league found with that code. Check it and try again.')}}
   },e=>{clearTimeout(tm);if(e&&e.code==='permission-denied'){forget(code,true);if(alt&&alt!==code){connect(alt,'join');return}showGate('That code isn’t allowed. Codes need at least 4 characters.')}else setSync('Online sync stopped — saved on this device. Reopen the app to retry.')})}
 function forget(code,onlyIfUnsaved){if(onlyIfUnsaved&&LEAGUES.some(l=>l.code===code&&!l.pending))return;
@@ -960,9 +1040,11 @@ document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='lgbtn'||t.id==='lgswitch'){showGate();return}
   if(t.dataset.lopen!=null){const l=LEAGUES[+t.dataset.lopen];document.getElementById('gate').hidden=true;if(l.code!==CUR)connect(l.code,'open');return}
   if(t.dataset.lforget!=null){const l=LEAGUES[+t.dataset.lforget];forget(l.code);renderGate();if(!CUR)showGate('Removed from this phone. Join it again any time with its code.');return}
-  if(t.id==='gnext'){if(GI<GSTEPS().length-1){GI++;drawGuide()}else{document.getElementById('guide').hidden=true;LS('hd_guide','1');go('play')}return}
+  if(t.id==='gnext'){if(GI<GSTEPS().length-1){GI++;drawGuide()}else{document.getElementById('guide').hidden=true;LS('hd_guide','1');go('home')}return}
   if(t.id==='gskip'){document.getElementById('guide').hidden=true;LS('hd_guide','1');return}
   if(t.id==='guideopen'){showGuide();return}
+  {const pc=t.closest&&t.closest('[data-play]');if(pc){const k=pc.dataset.play;if(S.cur&&k!==CG()){go('play');flash('⏸️ A match is still open — save or cancel it first.');return}if(k!==CG()){S.cg=k;S.pick=[];fix();save();render();setLgTitle()}go('play');return}}
+  if(t.dataset.hv){HUBV=t.dataset.hv;render();return}
   if(t.dataset.rok){setReq(t.dataset.rok,{ok:true});return}
   if(t.dataset.rno){setReq(t.dataset.rno,{no:true});return}
   if(t.id==='pendsw'){showGate();return}
@@ -1012,9 +1094,11 @@ function startMove(L0){const old=L0.code;moveLegacy(old,()=>{const c=LS('hd_s_'+
    else if(CUR&&LEAGUES.some(l=>l.code===CUR))connect(CUR,'open');else{CUR=null;showGate()}}}
 watchReq();
 // ---- pages
-function go(p){if(!['play','table','matches','stats','settings'].includes(p))p='play';document.body.dataset.pg=p;
-  document.querySelectorAll('nav.tabs5 a').forEach(a=>a.classList.toggle('on',a.dataset.go===p));window.scrollTo(0,0)}
-window.addEventListener('hashchange',()=>go(location.hash.slice(1)));go(location.hash.slice(1));
+function tcol(){const tc=document.getElementById('tcol');if(tc)tc.content=document.body.dataset.ctx!=='game'?'#160f2b':PADEL()?'#0a1d3a':'#0b2a1c'}
+function go(p){if(!['home','play','table','matches','stats','settings','g-table','g-matches','g-stats'].includes(p))p='home';if(location.hash!=='#'+p)history.pushState(null,'','#'+p);
+  const ctx=p==='play'||p.startsWith('g-')?'game':'hub',ch=document.body.dataset.ctx!==ctx;document.body.dataset.pg=p.replace('g-','');document.body.dataset.ctx=ctx;if(ch&&typeof S!=='undefined'&&S)render();
+  document.querySelectorAll('nav.tabs5 a').forEach(a=>a.classList.toggle('on',a.dataset.go===p));if(typeof S!=='undefined'&&S)tcol();window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));go(location.hash.slice(1)||'home');
 // ---- installable app (offline shell)
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }

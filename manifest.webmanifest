@@ -1,13 +1,13 @@
 {
-  "name": "El Ka3da · القعدة",
-  "short_name": "El Ka3da",
+  "name": "La3abni · لعّبني",
+  "short_name": "La3abni",
   "description": "Game nights with the shella: football consoles, padel and more — tables, stats and bragging rights.",
   "start_url": "./#play",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b2a1c",
-  "theme_color": "#0b2a1c",
+  "background_color": "#160f2b",
+  "theme_color": "#160f2b",
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
