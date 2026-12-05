@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hat El Dera3 · هات الدراع</title>
-<meta name="theme-color" content="#0b2a1c"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2a1c" id="tcol"><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hat El Dera3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Inter:wght@400;600&family=Cairo:wght@600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
    PICTURE: the live 2v2 fixture card, big crests-as-stars and score boxes
    COLOUR and TYPE: pitch green field, floodlight yellow accent, white ink; Saira Condensed + Inter
    LAYOUT: fixture on top, then table, then history; one column on phones */
-:root{color-scheme:dark;--bg:#0b2a1c;--pan:#113a27;--line:#1f5a3c;--ink:#f4f7f2;--mut:#a9c4b3;--acc:#ffe14a;--red:#ff6b5a}
+:root{color-scheme:dark;--bg:#0b2a1c;--pan:#113a27;--line:#1f5a3c;--bg2:#0e3322;--nav:#071d13;--bar:#0b2a1ce6;--ink:#f4f7f2;--mut:#a9c4b3;--acc:#ffe14a;--red:#ff6b5a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Saira Condensed",Impact,sans-serif;line-height:1.05;margin:0}
@@ -22,12 +22,13 @@ button{min-height:44px;border-radius:10px;border:1px solid var(--line);backgroun
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .pri{background:var(--acc);color:#1a1a00;border-color:var(--acc)}
 [hidden]{display:none!important}
+body.padel{--bg:#0a1d3a;--pan:#123061;--line:#25528f;--bg2:#0d2550;--nav:#06142b;--bar:#0a1d3ae6;--acc:#d7f542;--mut:#a9bbd6}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body data-pg="play">
 <div class="topbar"><button id="lgbtn" style="min-height:40px;background:none;border:0;padding:0;font:800 22px 'Saira Condensed',sans-serif;color:var(--ink);text-align:left">Hat El Dera3 ▾</button><small id="sync2"></small></div>
 
 <style>
-header{background:repeating-linear-gradient(90deg,#0e3322 0 80px,#0b2a1c 80px 160px);border-bottom:4px solid var(--acc)}
+header{background:repeating-linear-gradient(90deg,var(--bg2) 0 80px,var(--bg) 80px 160px);border-bottom:4px solid var(--acc)}
 header h1{font-size:clamp(36px,7vw,52px);text-transform:none}
 header p{margin:6px 0 0;color:var(--mut)}
 </style>
@@ -37,16 +38,23 @@ header p{margin:6px 0 0;color:var(--mut)}
 .fix{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 40px #0006}
 .fhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;color:var(--mut)}
 .sides{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
-.side{background:#0b2a1c;border-radius:14px;padding:14px;text-align:center;border:1px solid var(--line)}
+.side{background:var(--bg);border-radius:14px;padding:14px;text-align:center;border:1px solid var(--line)}
 .who{font-weight:600}
 .team{font:800 clamp(28px,6vw,38px)/1.05 "Saira Condensed",sans-serif;color:var(--acc);margin-top:10px}
 .side .who{font-size:18px;color:var(--ink);margin-top:4px}
 .stars{color:var(--acc);letter-spacing:2px}
 .lg{color:var(--mut);font-size:14px}
-.early{margin-top:14px;background:#0b2a1c;border:1px solid var(--acc);border-radius:12px;padding:12px;display:grid;gap:8px}
+.early{margin-top:14px;background:var(--bg);border:1px solid var(--acc);border-radius:12px;padding:12px;display:grid;gap:8px}
 .early[hidden]{display:none}
 .early input{width:110px;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#000;color:var(--acc);padding:0 10px}
 .mult{display:inline-block;margin-top:6px;background:var(--acc);color:#1a1a00;border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px}
+.gpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 12px;padding:10px;border-radius:14px;background:var(--bg);border:1px solid var(--acc)}.gpick span{font-weight:600;color:var(--mut);flex-basis:100%}.gpick button{flex:1;min-height:52px;font-size:18px}.gpick .on{background:var(--acc);color:#111;border-color:var(--acc)}
+.pboard{background:#000;border:2px solid var(--acc);border-radius:16px;padding:14px;text-align:center;margin-bottom:12px}
+.psets{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font:800 22px "Saira Condensed",sans-serif;color:var(--mut)}.psets span{background:var(--pan);border-radius:8px;padding:2px 10px}
+.psets .pcur{color:var(--acc);border:1px solid var(--acc)}
+.ppts{font:800 clamp(38px,11vw,60px)/1.1 "Saira Condensed",sans-serif;color:var(--ink);margin:8px 0}.ppts small{font-size:18px;color:var(--mut)}
+.ptbtn{width:100%;min-height:64px;font-size:22px;margin-top:10px}
+#pmanB input{width:100%;min-height:48px;font-size:18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;margin-top:8px}
 .mult.gap{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .re{margin-top:10px;min-height:36px;font-size:14px}
 .sc{width:72px;height:72px;text-align:center;font:800 40px "Saira Condensed",sans-serif;background:#000;color:var(--acc);border:2px solid var(--line);border-radius:12px}
@@ -57,7 +65,7 @@ header p{margin:6px 0 0;color:var(--mut)}
 .champ .big{font-size:clamp(40px,9vw,64px)}
 
 .pv{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.pv div{background:#0b2a1c;border:1px dashed var(--line);border-radius:12px;padding:10px;text-align:center;color:var(--mut)}
+.pv div{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:10px;text-align:center;color:var(--mut)}
 .pv b{display:block;font:800 30px "Saira Condensed",sans-serif;color:var(--ink)}
 .pv .up b{color:var(--acc)}
 #pk{position:fixed;inset:0;z-index:50;background:#050807;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;cursor:pointer}
@@ -84,9 +92,9 @@ header p{margin:6px 0 0;color:var(--mut)}
 section[data-pg],header[data-pg]{display:none}
 body[data-pg=play] [data-pg=play],body[data-pg=table] [data-pg=table],body[data-pg=matches] [data-pg=matches],body[data-pg=stats] [data-pg=stats],body[data-pg=settings] [data-pg=settings]{display:block}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(5vw,16px) 8px;background:#0b2a1ce6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) max(5vw,16px) 8px;background:var(--bar);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar b{font:800 22px "Saira Condensed",sans-serif}.topbar small{color:var(--mut);text-align:right}
-nav.tabs5{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#071d13;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs5{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--nav);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav.tabs5 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600}
 nav.tabs5 a span{font-size:22px;line-height:1}
 nav.tabs5 a.on{color:var(--acc)}
@@ -104,11 +112,12 @@ nav.tabs5 a.on{color:var(--acc)}
 <nav class="tabs5" aria-label="Pages"><a href="#play" data-go="play"><span>⚽</span>Play</a><a href="#table" data-go="table"><span>🏆</span>Table</a><a href="#matches" data-go="matches"><span>📋</span>Matches</a><a href="#stats" data-go="stats"><span>📊</span>Stats</a><a href="#settings" data-go="settings"><span>⚙️</span>Settings</a></nav>
 <div id="gate" hidden><div class="box"><div style="font-size:54px;line-height:1">🎮⚽</div><h1 style="font-size:44px;margin-top:6px">Hat El Dera3</h1><p style="font:700 22px Cairo,sans-serif;margin:4px 0 0" dir="rtl">هات الدراع</p>
 <p class="out" style="font-size:17px">Your FIFA nights, scored properly. 🏆</p>
-<ul class="feat"><li>🎲 Random pairs &amp; teams — no more arguing</li><li>📦 Pack-style team reveals</li><li>🧮 Smart points — underdogs win big</li><li>⚡ 4-goal lead ends it — faster wins pay more</li><li>🏆 Night tables, all-time table &amp; hall of fame</li><li>📊 Player profiles, head-to-head &amp; duo stats</li><li>🗣️ Egyptian trash talk &amp; a match announcer</li><li>👥 Private leagues — just share the code</li></ul>
+<ul class="feat"><li>🎲 Random pairs &amp; teams — no more arguing</li><li>📦 Pack-style team reveals</li><li>🧮 Smart points — underdogs win big</li><li>⚡ 4-goal lead ends it — faster wins pay more</li><li>🏆 Night tables, all-time table &amp; hall of fame</li><li>📊 Player profiles, head-to-head &amp; duo stats</li><li>🗣️ Egyptian trash talk &amp; a match announcer</li><li>👥 Private leagues — just share the code</li><li>🎾 Padel nights too — live 15-30-40 scoreboard with golden point, one league for both</li></ul>
 <div id="glist"></div>
 <h2 style="margin-top:18px">🔑 Join a league</h2><p class="out" style="margin:0">Got a code from a friend? Type it here.</p>
 <input id="gpin" autocomplete="off" autocapitalize="characters" aria-label="League code" placeholder="League code"><button class="pri" id="gok" style="width:100%;min-height:52px">Join</button>
 <h2 style="margin-top:22px">✨ Start your own league</h2><p class="out" style="margin:0">You’ll be the admin. Share the code with your group.</p>
+<p class="out" style="margin:10px 0 0">Main game (you can switch any night):</p><div class="tabs" style="justify-content:center;margin:6px 0 0"><button data-gg="fifa" class="on" id="gg1">⚽ FIFA</button><button data-gg="padel" id="gg2">🎾 Padel</button></div>
 <input id="gname" maxlength="30" placeholder="League name (e.g. Work friends)" aria-label="League name" style="font-size:18px;letter-spacing:0">
 <input id="gcode" maxlength="40" autocapitalize="characters" placeholder="League code you want (optional, e.g. KARIM)" aria-label="League code" style="font-size:18px;letter-spacing:0">
 <input id="gadm" type="password" autocomplete="new-password" placeholder="Admin password for this league" aria-label="Admin password" style="font-size:18px;letter-spacing:0">
@@ -126,23 +135,23 @@ th{color:var(--mut);font-weight:600;font-size:14px}
 tr.lead td{color:var(--acc);font-weight:700}
 .pts{font:800 22px "Saira Condensed",sans-serif}
 .set{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0;color:var(--mut)}
-.set input{width:80px;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 10px}
+.set input{width:80px;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
 h2{font-size:32px;margin-bottom:8px}
 </style>
 <style>
 .tabs{display:flex;gap:6px}.tabs button{min-height:40px}.tabs .on{background:var(--acc);color:#1a1a00;border-color:var(--acc)}
 .cust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;text-align:left}
-.side .two select,.cust select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 8px}
-.stk{display:grid;gap:6px;margin-top:8px}.stk select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 8px}
+.side .two select,.cust select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
+.stk{display:grid;gap:6px;margin-top:8px}.stk select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
 .cust label{display:block;color:var(--mut);font-size:14px;margin:10px 0 4px}
-.cust select,.cust input,#pname{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 10px}
+.cust select,.cust input,#pname{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
 .plist{display:flex;flex-wrap:wrap;gap:8px}
 .pk{border-radius:999px;min-height:40px}.pk.on{background:var(--acc);color:#1a1a00;border-color:var(--acc)}
 .pchip{display:flex;align-items:center;gap:8px;background:var(--pan);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 14px;font-weight:600}
 .pchip button{min-height:36px;border-radius:999px;background:var(--acc);color:#1a1a00;border-color:var(--acc);font-size:14px}
 .pchip.off{opacity:.6}
-.prs{font-size:13px;border-radius:999px;border:1px solid var(--line);background:#0b2a1c;color:var(--acc);padding:3px 8px;white-space:nowrap}.pchip.off button{background:transparent;color:var(--mut);border-color:var(--line)}
+.prs{font-size:13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--acc);padding:3px 8px;white-space:nowrap}.pchip.off button{background:transparent;color:var(--mut);border-color:var(--line)}
 .padd{display:flex;gap:8px;margin-top:12px;max-width:420px}
 @media(max-width:600px){.cust{grid-template-columns:1fr}}
 </style>
@@ -155,7 +164,8 @@ h2{font-size:32px;margin-bottom:8px}
 <section class="band" data-pg="settings"><h2>🧮 Rules &amp; scoring factors</h2><p class="out" style="margin-top:0">Switch rules and multipliers on or off. Changing them recalculates every match. Admin only.</p>
 <div class="facs" id="facs"></div></section>
 <style>.facs{display:grid;gap:8px}.facs label{display:flex;gap:12px;align-items:center;background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:52px}
-.facs input{width:22px;height:22px;accent-color:#ffe14a;flex:none}.facs small{display:block;color:var(--mut)}
+.facs input{width:22px;height:22px;accent-color:#ffe14a;flex:none}
+.facs select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}.facs small{display:block;color:var(--mut)}
 #lgbox .code{font:800 28px "Saira Condensed",sans-serif;color:var(--acc);letter-spacing:.06em}</style>
 
 <div id="adm" hidden role="dialog" aria-label="Admin password"><div class="sheet"><h2>Admin only</h2><p class="out">Enter the admin password to change saved results.</p>
@@ -167,12 +177,12 @@ h2{font-size:32px;margin-bottom:8px}
 <style>
 .nm{background:none;border:0;padding:0;min-height:44px;color:inherit;font:inherit;text-decoration:underline dotted;text-underline-offset:4px;cursor:pointer}
 .nights{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 10px}
-.nights select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 10px;max-width:100%}
+.nights select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;max-width:100%}
 .share{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .share a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#25d366;color:#04210f;font-weight:700;text-decoration:none}
-#shtxt{width:100%;min-height:160px;margin-top:10px;font:14px/1.4 ui-monospace,monospace;background:#0b2a1c;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#shtxt{width:100%;min-height:160px;margin-top:10px;font:14px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
 .h2h{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;max-width:520px}
-.h2h select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 8px}
+.h2h select{width:100%;min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px}
 .h2hres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px;max-width:520px;text-align:center}
 .h2hres div{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px}
 .h2hres b{display:block;font:800 32px "Saira Condensed",sans-serif;color:var(--acc)}
@@ -185,7 +195,7 @@ h2{font-size:32px;margin-bottom:8px}
 .tier{width:100%;margin-top:6px;font-size:15px}.tier td,.tier th{padding:6px 4px}.tier td:first-child{color:var(--acc);letter-spacing:1px}.pg b{font-size:17px}
 </style>
 <style>.nchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.nchips button{min-height:40px;border-radius:999px}.nchips .on{background:var(--acc);color:#1a1a00;border-color:var(--acc)}
-.nren{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.nren input{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 10px}</style>
+.nren{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.nren input{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}</style>
 <section class="band" data-pg="table"><h2 id="tbh">🌙 Night table</h2>
 <div class="nchips" id="tvc" role="tablist" aria-label="Choose night"></div>
 <div class="nights"><button id="newn">🌙 Start new night</button><button id="renn">✏️ Rename / date</button></div>
@@ -214,13 +224,13 @@ h2{font-size:32px;margin-bottom:8px}
 .hist{padding:0;margin:0}
 .hist b{color:var(--acc)}
 .hist .nhead{font:800 22px 'Saira Condensed',sans-serif;color:var(--acc);border-bottom:2px solid var(--acc);padding-top:18px}
-.mses{min-height:36px;font-size:14px;border-radius:8px;border:1px solid var(--line);background:#0b2a1c;color:var(--ink);padding:0 6px;margin-left:4px}
+.mses{min-height:36px;font-size:14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px;margin-left:4px}
 small{color:var(--mut)}
 </style>
 <style>
 .tt{font-size:18px;font-weight:600;color:var(--acc);margin:8px 0 0;font-family:"Cairo",Inter,sans-serif}
 .champ .tt{color:#1a1a00}
-.lastr{background:#0b2a1c;border:1px solid var(--acc);border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.lastr{background:var(--bg);border:1px solid var(--acc);border-radius:14px;padding:12px 14px;margin-bottom:14px}
 .hof{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
 .hof div{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px}
 .hof small{color:var(--mut);display:block}.hof b{display:block;font:800 24px/1.1 "Saira Condensed",sans-serif;color:var(--acc);margin:4px 0}
@@ -239,7 +249,7 @@ small{color:var(--mut)}
 <div class="acts"><button id="undo">Undo last result</button><button id="reset">New tournament</button></div>
 <div class="xfer"><h2 style="margin-top:28px">📦 Move data</h2><p class="out" style="margin-top:0">Copy everything (matches, nights, players, team ratings) to paste into another copy of the app.</p>
 <div class="acts"><button id="xexp">📤 Copy all data</button><button id="ximpT">📥 Paste data in</button></div>
-<textarea id="xtxt" hidden aria-label="Data" style="width:100%;min-height:140px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;background:#0b2a1c;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea>
+<textarea id="xtxt" hidden aria-label="Data" style="width:100%;min-height:140px;margin-top:10px;font:13px/1.4 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px"></textarea>
 <div class="acts" id="ximpA" hidden><button class="pri" id="ximp">Replace with pasted data</button></div><p class="out" id="xmsg"></p></div>
 <p id="confirm" hidden><small>Wipe every result?</small> <button id="yes">Yes, reset</button> <button id="no">Keep</button></p>
 </section>
@@ -281,30 +291,60 @@ const SZ=(sides,i)=>{const a=sides[i].ps.length,b=sides[1-i].ps.length;return a<
 const FMT={'2v2':[2,2],'2v1':[2,1],'1v1':[1,1]};const fmtN=()=>FMT[S.fmt||'2v2'];const need=()=>fmtN()[0]+fmtN()[1];
 // scoring factors the admin can switch on/off (Settings → Scoring factors)
 const FAC0={bonus:true,gap:true,speed:true,wolf:true,pr:false};
-const R4=()=>!(typeof S!=='undefined'&&S&&S.rule4===false);
-const FAC=()=>Object.assign({},FAC0,(typeof S!=='undefined'&&S&&S.fac)||{});
+const R4=()=>!(typeof S!=='undefined'&&S&&S.rule4===false)&&!PADEL();
+// ---- 🎾 PADEL ----
+const CG=()=>(typeof S!=='undefined'&&S&&(S.cg||(S.game==='padel'?'padel':'fifa')))||'fifa';
+const PADEL=()=>CG()==='padel';
+const spOf=m=>m&&m.sp==='padel'?'padel':'fifa';
+const PT=()=>({n:'🎾',s:3,l:''});
+const PCFG0={sets:4,mode:'fixed',games:6,deuce:'ask',gn:3};
+const PCFG=()=>Object.assign({},PCFG0,(typeof S!=='undefined'&&S&&S.pcfg)||{});
+// replay the list of point winners (0 = side A, 1 = side B) into games, sets and the current point score
+function padelState(log,c){c=c||PCFG();const sets=[],sw=[0,0];let g=[0,0],p=[0,0],lv=0,tb=false,done=false,gold=false;const need=c.mode==='best'?Math.ceil(c.sets/2):0;
+  const goldenNow=()=>!tb&&p[0]===p[1]&&p[0]>=3&&(c.deuce==='golden'||(c.deuce==='goldenAfter'&&lv>c.gn)||(c.deuce==='ask'&&gold));
+  const endSet=w=>{sets.push(g);sw[w]++;g=[0,0];p=[0,0];tb=false;lv=0;gold=false;if(c.mode==='best'?sw[w]>=need:sets.length>=c.sets)done=true};
+  const gameTo=w=>{g=[g[0],g[1]];g[w]++;p=[0,0];lv=0;gold=false;
+    if(g[w]>=c.games&&g[w]-g[1-w]>=2)endSet(w);else if(g[0]===c.games&&g[1]===c.games)tb=true};
+  for(const w of log){if(done)break;if(w==='g'){gold=true;continue}
+    if(tb){p=[p[0],p[1]];p[w]++;if(p[w]>=7&&p[w]-p[1-w]>=2){g=[g[0],g[1]];g[w]++;endSet(w)}continue}
+    if(goldenNow()){gameTo(w);continue}
+    p=[p[0],p[1]];p[w]++;
+    if(p[w]>=4&&p[w]-p[1-w]>=2){gameTo(w);continue}
+    if(p[0]===p[1]&&p[0]>=3)lv++}
+  return{sets,g,p,tb,lv,done,sw,golden:goldenNow(),ask:c.deuce==='ask'&&!tb&&!done&&p[0]===p[1]&&p[0]>=3&&!gold}}
+function ptLabel(st){if(st.tb)return st.p[0]+' – '+st.p[1]+' <small>tie-break</small>';const P=['0','15','30','40'];const[a,b]=st.p;
+  if(a>=3&&b>=3){if(a===b)return st.golden?'⚡ Golden point':'Deuce';return 'Advantage '+(a>b?'A':'B')}
+  return P[Math.min(a,3)]+' – '+P[Math.min(b,3)]}
+const setsStr=sets=>sets.map(x=>x[0]+'–'+x[1]).join('  ');
+function parseSets(txt){const out=[];(txt.match(/\d+\s*[-–:]\s*\d+/g)||[]).forEach(x=>{const [a,b]=x.split(/[-–:]/).map(v=>+v.trim());out.push([a,b])});return out}
+const FACP0={bonus:false,gap:false,speed:false,wolf:false,pr:true};
+const FACS=sp=>sp==='padel'?Object.assign({},FACP0,(typeof S!=='undefined'&&S&&S.facP)||{}):Object.assign({},FAC0,(typeof S!=='undefined'&&S&&S.fac)||{});
+const FAC=()=>FACS(CG());
 // player-rating factor: 1 + 0.2 × (opponents' average stars − own side's average stars), between ×0.4 and ×2
 // player rating is earned, not set: 3★ to start, up with wins, down with losses (draws neutral).
 // rating = 3 + 2 × (wins − losses) ÷ (matches + 4), rounded to ½★, between 1★ and 5★. The +4 keeps a new player near 3★ until they've played a few.
-let PRC={k:'',r:{}};
-function perfRatings(){if(typeof S==='undefined'||!S||!S.hist)return{};const H=S.hist.filter(m=>!m.fr);
-  const key=H.map(m=>m.g.join('-')+m.sides.map(x=>x.ps.join('+')).join('/')).join('|');if(key===PRC.k)return PRC.r;
+let PRC={};
+function perfRatings(upto,sp){if(typeof S==='undefined'||!S||!S.hist)return{};sp=sp||CG();const all=upto==null?S.hist:S.hist.slice(0,upto),H=all.filter(m=>!m.fr&&spOf(m)===sp);
+  const key=sp+'#'+H.map(m=>m.g.join('-')+m.sides.map(x=>x.ps.join('+')).join('/')).join('|');if(PRC[key])return PRC[key];
   const o={};H.forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>sd.ps.forEach(p=>{const r=o[p]||(o[p]={P:0,W:0,L:0});r.P++;const my=i?-d:d;if(my>0)r.W++;else if(my<0)r.L++}))});
-  const r={};Object.entries(o).forEach(([p,v])=>{r[p]=Math.min(5,Math.max(1,Math.round((3+2*(v.W-v.L)/(v.P+4))*2)/2))});PRC={k:key,r};return r}
+  const r={};Object.entries(o).forEach(([p,v])=>{r[p]=Math.min(5,Math.max(1,Math.round((3+2*(v.W-v.L)/(v.P+4))*2)/2))});if(Object.keys(PRC).length>400)PRC={};PRC[key]=r;return r}
 const PRT=n=>perfRatings()[n]||3;
-const avgR=ps=>ps.reduce((a,p)=>a+PRT(p),0)/ps.length;
-const PRF=(sides,i)=>Math.min(2,Math.max(0.4,1+0.2*(avgR(sides[1-i].ps)-avgR(sides[i].ps))));
-const ptsFor=(m,i)=>{const f=FAC(),d=(m.g[0]-m.g[1])*(i?-1:1),k=(f.bonus?K(m.sides[i]):1)*(f.gap?RG(m.sides,i):1)*(f.wolf?SZ(m.sides,i):1)*(f.pr?PRF(m.sides,i):1);return d>0?d*k*(f.speed?tf(m):1):d===0?k:0};
+const avgR=(ps,R)=>ps.reduce((a,p)=>a+((R||perfRatings())[p]||3),0)/ps.length;
+// player-rating factor uses ratings from the matches played BEFORE this one
+const PRF=(sides,i,m)=>{const ix=m?S.hist.indexOf(m):-1,R=perfRatings(ix>=0?ix:null,m?spOf(m):CG());return Math.min(2,Math.max(0.4,1+0.2*(avgR(sides[1-i].ps,R)-avgR(sides[i].ps,R))))};
+const ptsFor=(m,i)=>{if(m.sp==='padel'){const f=FACS('padel'),d=(m.g[0]-m.g[1])*(i?-1:1),bag=(m.sets||[]).filter(x=>x[i]>0&&x[1-i]===0).length;
+    return (d>0?d+0.5*bag:d===0?1:0)*(f.pr?PRF(m.sides,i,m):1)}
+  const f=FACS('fifa'),d=(m.g[0]-m.g[1])*(i?-1:1),k=(f.bonus?K(m.sides[i]):1)*(f.gap?RG(m.sides,i):1)*(f.wolf?SZ(m.sides,i):1)*(f.pr?PRF(m.sides,i,m):1);return d>0?d*k*(f.speed?tf(m):1):d===0?k:0};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let S;
 const blank=(pl)=>({hist:[],cur:null,tgt:20,champ:null,mode:'random',players:(pl||PL0).map(n=>({n,on:true}))});
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const fix=()=>{if(!S.players)S.players=PL0.map(n=>({n,on:true}));if(!S.mode)S.mode='random';
+const fix=()=>{if(CG()==='padel'&&S.fmt==='2v1')S.fmt='2v2';if(!S.players)S.players=PL0.map(n=>({n,on:true}));if(!S.mode)S.mode='random';
   if(!S.sessions){S.sessions=[{id:'n1',name:'Night 1',date:S.hist.length&&S.hist[0].ses==='n1'?'2026-12-03':today()}];S.ses='n1';S.hist.forEach(m=>{if(!m.ses)m.ses='n1'})}
   if(!S.ses)S.ses=S.sessions.at(-1).id;if(!S.tview)S.tview='cur'};
-const counted=m=>!m.fr;
+const counted=m=>!m.fr&&spOf(m)===CG();
 const curNight=()=>S.hist.filter(m=>m.ses===S.ses&&counted(m));
 const viewId=()=>S.tview==='cur'?S.ses:S.tview;
 const viewHist=()=>S.hist.filter(m=>counted(m)&&(S.tview==='all'||m.ses===viewId()));
@@ -416,6 +456,7 @@ function draw(){
   const [p,q,r,u]=four,splits=shuf([[[p,q],[r,u]],[[p,r],[q,u]],[[p,u],[q,r]]]);
   const cost=sp=>(tm[key(...sp[0])]||0)+(tm[key(...sp[1])]||0)+(sp.some(x=>lastPairs.includes(x.slice().sort().join())) ?5:0)+0.1*sp[0].reduce((a,x)=>a+sp[1].reduce((b,y)=>b+(vs[key(x,y)]||0),0),0);
   pairs=splits.reduce((best,sp)=>cost(sp)<cost(best)?sp:best).map(x=>shuf(x));}
+  if(PADEL()){S.cur={sp:'padel',sides:[{ps:pairs[0],t:PT(),k:1},{ps:pairs[1],t:PT(),k:1}],out:order.slice(N),fr:!!S.friendly,pd:{log:[]}};S.pick=[];save();render();sayMatch();return}
   const a=pickTeam(),b=pickTeam(a.n);
   S.cur={sides:[{ps:pairs[0],t:a,k:MULT[a.s]},{ps:pairs[1],t:b,k:MULT[b.s]}],out:order.slice(N),fr:!!S.friendly};S.pick=[];save();render();reveal(S.cur.sides.map(sd=>({sd})));sayMatch();
 }
@@ -426,13 +467,14 @@ function tmOpts(lg,sel,rnd){const list=lg?LIVE().filter(t=>t.l===lg):[];
 function plOpts(){return '<option value="">Pick player</option>'+ON().map(p=>`<option>${esc(p)}</option>`).join('')}
 function customForm(){const sz=fmtN();return `<div class="cust">${[0,1].map(i=>`<div class="side"><div class="who">Side ${i?'B':'A'}${sz[i]===1?' (solo)':''}</div>
   <label>${sz[i]===1?'Player':'Players'}</label><div class="${sz[i]===2?'two':''}">${Array.from({length:sz[i]},(_,j)=>`<select id="c${i}p${j}">${plOpts()}</select>`).join('')}</div>
-  <div class="two"><div><label for="c${i}lg">League</label><select id="c${i}lg" data-clg="${i}">${lgOpts('')}</select></div>
+  ${PADEL()?'':`<div class="two"><div><label for="c${i}lg">League</label><select id="c${i}lg" data-clg="${i}">${lgOpts('')}</select></div>
   <div><label for="c${i}t">Team</label><select id="c${i}t" data-ct="${i}">${tmOpts('','',true)}</select></div></div>
-  <label for="c${i}k">Points ratio (bonus ×)</label><input id="c${i}k" type="number" step="0.1" min="0.1" placeholder="auto from stars"></div>`).join('')}</div>
+  <label for="c${i}k">Points ratio (bonus ×)</label><input id="c${i}k" type="number" step="0.1" min="0.1" placeholder="auto from stars">`}</div>`).join('')}</div>
   <div class="acts"><button class="pri" id="cgo">Start match</button></div>`}
 function startCustom(){const sz=fmtN(),ps=[0,1].map(i=>Array.from({length:sz[i]},(_,j)=>document.getElementById(`c${i}p${j}`).value));
   const all=ps.flat();if(all.some(x=>!x)){flash('Pick a player for every slot.');return}
   if(new Set(all).size!==all.length){flash('Each player can only be in the match once.');return}
+  if(PADEL()){S.cur={sp:'padel',sides:ps.map(p=>({ps:p,t:PT(),k:1})),out:ON().filter(p=>!all.includes(p)),fr:!!S.friendly,pd:{log:[]}};save();render();sayMatch();return}
   const sides=[0,1].map(i=>{const v=document.getElementById(`c${i}t`).value,lg=document.getElementById(`c${i}lg`).value;
     return{ps:ps[i],t:v?(({n,s,l})=>({n,s,l}))(POOL.find(t=>t.n===v)):lg?rnd(LIVE().filter(t=>t.l===lg)):null}});
   if(!sides[0].t)sides[0].t=pickTeam(sides[1].t&&sides[1].t.n);if(!sides[1].t)sides[1].t=pickTeam(sides[0].t.n);
@@ -456,7 +498,7 @@ function renderH2H(){const a=document.getElementById('ha'),b=document.getElement
     const d=(m.g[0]-m.g[1])*(ia?-1:1);
     if(ia===ib){if(d>0)tw++;else if(d<0)tl++;else td++;return}
     ga+=m.g[ia];gb+=m.g[ib];if(d>0)aw++;else if(d<0)bw++;else dr++;
-    list.push(`${esc(m.sides[ia].t.n)} ${m.g[ia]}–${m.g[ib]} ${esc(m.sides[ib].t.n)}`)});
+    list.push(m.sp==='padel'?`🎾 ${(m.sets||[]).map(x=>x[ia]+'–'+x[ib]).join(' ')}`:`${esc(m.sides[ia].t.n)} ${m.g[ia]}–${m.g[ib]} ${esc(m.sides[ib].t.n)}`)});
   box.innerHTML=`<div class="h2hres"><div>${esc(va)}<b>${aw}</b>wins</div><div>Draws<b>${dr}</b>&nbsp;</div><div>${esc(vb)}<b>${bw}</b>wins</div></div>
   <p class="out">Goals against each other: ${ga}–${gb}${list.length?'<br>'+list.join(' · '):''}</p>
   <p class="out">As teammates: ${tw}W ${td}D ${tl}L</p>`}
@@ -469,7 +511,7 @@ function openProf(p){PROF=p;const H=viewHist(),me=stats(H).find(r=>r.p===p)||{P:
     const mt=sd.ps.find(x=>x!==p);if(mt){mate[mt]=mate[mt]||{p:0,w:0,pts:0};mate[mt].p++;if(d>0)mate[mt].w++;mate[mt].pts+=ptsFor(m,i)}
     o.ps.forEach(x=>{opp[x]=opp[x]||{p:0,l:0};opp[x].p++;if(d<0)opp[x].l++});
     if(d>0){streak++;bestStreak=Math.max(bestStreak,streak)}else streak=0;
-    if(d>0&&(!best||d>best.d||(d===best.d&&ptsFor(m,i)>best.pts)))best={d,pts:ptsFor(m,i),txt:`${sd.t.n} ${m.g[i]}–${m.g[1-i]} ${o.t.n} (with ${mt||'—'})`}});
+    if(d>0&&(!best||d>best.d||(d===best.d&&ptsFor(m,i)>best.pts)))best={d,pts:ptsFor(m,i),txt:m.sp==='padel'?`${(m.sets||[]).map(x=>x[i]+'–'+x[1-i]).join(' ')} vs ${o.ps.join(' & ')}${mt?' (with '+mt+')':''}`:`${sd.t.n} ${m.g[i]}–${m.g[1-i]} ${o.t.n} (with ${mt||'—'})`}});
   const top=(obj,f)=>Object.entries(obj).sort((a,b)=>f(b[1])-f(a[1]))[0];
   const bm=top(mate,v=>v.w*100+v.pts),nem=top(opp,v=>v.l*100-v.p),ft=top(team,v=>v);
   const sh=document.getElementById('psheet'),scope=S.tview==='all'?'All time':sesName(viewId());
@@ -479,9 +521,9 @@ function openProf(p){PROF=p;const H=viewHist(),me=stats(H).find(r=>r.p===p)||{P:
   <div><small>Record</small><b>${me.W}W ${me.D}D ${me.L}L</b></div><div><small>Goals</small><b>${gf} for · ${ga} against</b></div>
   <div><small>Best teammate</small><b>${bm?esc(bm[0])+' — '+bm[1].w+(bm[1].w===1?' win':' wins')+' in '+bm[1].p:'–'}</b></div>
   <div><small>Toughest opponent</small><b>${nem&&nem[1].l?esc(nem[0])+' — lost '+nem[1].l+' of '+nem[1].p:'Nobody yet 😎'}</b></div>
-  <div><small>Most-played team</small><b>${ft?esc(ft[0])+' ×'+ft[1]:'–'}</b></div>
+  ${PADEL()?'':`<div><small>Most-played team</small><b>${ft?esc(ft[0])+' ×'+ft[1]:'–'}</b></div>`}
   <div><small>Win streak</small><b>Now ${streak} · best ${bestStreak}</b></div>
-  <div style="grid-column:1/-1"><small>By team stars</small>${Object.keys(tier).length?`<table class="tier"><thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead><tbody>${Object.entries(tier).sort((x,y)=>y[0]-x[0]).map(([st,r])=>`<tr><td>${stars(+st)}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${+r.pts.toFixed(1)}</td></tr>`).join('')}</tbody></table>`:'<b>–</b>'}</div>
+  ${PADEL()?'':`<div style="grid-column:1/-1"><small>By team stars</small>${Object.keys(tier).length?`<table class="tier"><thead><tr><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th></tr></thead><tbody>${Object.entries(tier).sort((x,y)=>y[0]-x[0]).map(([st,r])=>`<tr><td>${stars(+st)}</td><td>${r.P}</td><td>${r.W}</td><td>${r.D}</td><td>${r.L}</td><td>${+r.pts.toFixed(1)}</td></tr>`).join('')}</tbody></table>`:'<b>–</b>'}</div>`}
   <div style="grid-column:1/-1"><small>Biggest win</small><b>${best?esc(best.txt)+' · +'+(+best.pts.toFixed(1))+' pts':'–'}</b></div></div>`;
   document.getElementById('prof').hidden=false}
 // ---- announcer: Claude voice where offered, else the device's own voice
@@ -491,10 +533,12 @@ function say(text){if(S.voice===false)return;
   try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=1.05;ss.speak(u)}catch(e){}}
 function hush(){try{TTS&&TTS.stop().catch(()=>{})}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 function sayMatch(){const c=S.cur;if(!c)return;const [a,b]=c.sides;
+  if(PADEL()){say(`${c.fr?'Friendly match':'Match '+(curNight().length+1)}! ${a.ps.join(' and ')} against ${b.ps.join(' and ')}. Let’s play!`);return}
   say(`${S.cur.fr?'Friendly match':'Match '+(curNight().length+1)}! ${a.ps.join(' and ')} take ${a.t.n}, ${stars(a.t.s).length>0?a.t.s+' stars':''}. Against ${b.ps.join(' and ')} with ${b.t.n}, ${b.t.s} stars. Good luck!`)}
 function sayResult(m){const d=m.g[0]-m.g[1];
   if(!d){say(`Full time. It's a draw, ${m.g[0]} all.`+(S.champ?` And ${S.champ} is the champion of the night!`:''));return}
   const w=d>0?0:1,W=m.sides[w],Lo=m.sides[1-w];
+  if(m.sp==='padel'){say(`Match over! ${W.ps.join(' and ')} win ${Math.max(...m.g)} sets to ${Math.min(...m.g)}. That’s ${+ptsFor(m,w).toFixed(1)} points.`+(S.champ?` And ${S.champ} is the champion of the night!`:''));return}
   say(`${m.min?'Game over at minute '+m.min+'!':'Full time!'} ${W.ps.join(' and ')} beat ${Lo.ps.join(' and ')}, ${Math.max(...m.g)} ${Math.min(...m.g)}, with ${W.t.n}. That's ${+ptsFor(m,w).toFixed(1)} points each.`+(S.champ?` And ${S.champ} is the champion of the night!`:''))}
 // ---- trash talk (Egyptian Arabic)
 const TT={
@@ -521,7 +565,7 @@ function renderDuos(){const o={};
   for(let i=0;i<act.length;i++)for(let j=i+1;j<act.length;j++){const k=[act[i],act[j]].sort().join(' & ');if(!played.has(k))miss.push(k)}
   document.getElementById('dmore').innerHTML=v.length&&miss.length?`<small>Haven’t teamed up yet (${miss.length}): ${miss.map(esc).join(' · ')}</small>`:''}
 // ---- club stats
-function renderTeams(){const o={};
+function renderTeams(){const dt=document.querySelector('details');if(dt)dt.hidden=PADEL();if(PADEL())return;const o={};
   viewHist().forEach(m=>{const d=m.g[0]-m.g[1];m.sides.forEach((sd,i)=>{const my=i?-d:d,r=o[sd.t.n]||(o[sd.t.n]={n:sd.t.n,l:lgOf(sd.t),P:0,W:0,D:0,L:0,F:0,A:0});
     r.P++;r.F+=m.g[i];r.A+=m.g[1-i];if(my>0)r.W++;else if(my<0)r.L++;else r.D++})});
   const v=Object.values(o).sort((a,b)=>b.W/b.P-a.W/a.P||b.P-a.P||b.W-a.W);
@@ -541,8 +585,9 @@ function renderHOF(){const H=S.hist.filter(counted),box=document.getElementById(
   if(fast){const w=fast.g[0]>fast.g[1]?0:1;out.push(card('Fastest 4-goal win',`${fast.min}'`,`${esc(fast.sides[w].ps.join(' & '))} with ${esc(fast.sides[w].t.n)} (${fast.g[w]}–${fast.g[1-w]})`))}
   let up=null;H.forEach(m=>{const d=m.g[0]-m.g[1];if(!d)return;const w=d>0?0:1,gap=m.sides[1-w].t.s-m.sides[w].t.s;if(gap>0&&(!up||gap>up.gap||(gap===up.gap&&Math.abs(d)>up.gd)))up={gap,gd:Math.abs(d),m,w}});
   if(up)out.push(card('Biggest upset',`${up.m.sides[up.w].t.s}★ beat ${up.m.sides[1-up.w].t.s}★`,`${esc(up.m.sides[up.w].ps.join(' & '))}: ${esc(up.m.sides[up.w].t.n)} ${up.m.g[up.w]}–${up.m.g[1-up.w]} ${esc(up.m.sides[1-up.w].t.n)}`));
-  const hs=H.slice().sort((a,b)=>(b.g[0]+b.g[1])-(a.g[0]+a.g[1]))[0];
-  out.push(card('Highest-scoring match',`${hs.g[0]+hs.g[1]} goals`,`${esc(hs.sides[0].t.n)} ${hs.g[0]}–${hs.g[1]} ${esc(hs.sides[1].t.n)}`));
+  const gm=m=>m.sp==='padel'?(m.sets||[]).reduce((a,x)=>a+x[0]+x[1],0):m.g[0]+m.g[1];
+  const hs=H.slice().sort((a,b)=>gm(b)-gm(a))[0];
+  out.push(hs.sp==='padel'?card('Longest match',`${gm(hs)} games`,`${esc(hs.sides[0].ps.join(' & '))} ${setsStr(hs.sets||[])} ${esc(hs.sides[1].ps.join(' & '))}`):card('Highest-scoring match',`${hs.g[0]+hs.g[1]} goals`,`${esc(hs.sides[0].t.n)} ${hs.g[0]}–${hs.g[1]} ${esc(hs.sides[1].t.n)}`));
   const mw=stats(H).sort((a,b)=>b.W-a.W)[0];if(mw&&mw.W)out.push(card('Most wins',esc(mw.p),`${mw.W} wins in ${mw.P} matches`));
   box.innerHTML=out.join('')}
 const STV=[5,4.5,4,3.5,3,2.5,2,1.5,1,0.5];
@@ -561,7 +606,14 @@ const undoHitsResults=()=>UNDO.length&&JSON.stringify(JSON.parse(UNDO.at(-1)).hi
 let ADMNEXT=null;
 function askAdmin(next){ADMNEXT=next;const a=document.getElementById('adm');a.hidden=false;document.getElementById('admerr').textContent='';const i=document.getElementById('admpw');i.value='';setTimeout(()=>i.focus(),50)}
 const FACI=[['bonus','🛡️ Team bonus','Weaker team (fewer stars) = bigger bonus'],['gap','⚖️ Rating gap','Beat a stronger team → more points; a weaker one → fewer'],['speed','⚡ Speed','Win by 4 goals early → up to ×2'],['wolf','🐺 Lone wolf (2 vs 1)','Solo player ×1.5, the pair ×0.75'],['pr','⭐ Player rating','Earned from results: win more → higher rating. Beating better players pays more']];
-function renderHow(){const h=document.getElementById('howpts');if(!h)return;const f=FAC(),r=(k,t,d)=>`<div class="rule ${k&&!f[k]?'off':''}"><b>${t}</b>${k&&!f[k]?' <small>(off)</small>':''}<p>${d}</p></div>`;
+function renderHow(){const h=document.getElementById('howpts');if(!h)return;
+  if(PADEL()){const c=PCFG();h.innerHTML=`<p class="big1">Win more <span>sets</span>, against <span>better players</span> → more points. 🎾</p><div class="how">
+    <div class="rule"><b>🎾 Set difference</b><p>Win 3–1 → 2 points. Only the winners score; a loss is 0.</p></div>
+    <div class="rule"><b>🥯 Bagel bonus</b><p>+½ for every set you win to love (${c.games}–0).</p></div>
+    <div class="rule ${FAC().pr?'':'off'}"><b>⭐ Player rating</b>${FAC().pr?'':' <small>(off)</small>'}<p>Beat players with a better record than yours → up to ×2.</p></div>
+    <div class="rule"><b>🤝 Draw</b><p>${c.mode==='fixed'&&c.sets%2===0?'Sets level (e.g. 2–2) → 1 point each.':'Only possible if you stop early.'}</p></div>
+    <div class="rule"><b>📏 Your rules</b><p>${c.mode==='best'?'Best of '+c.sets:c.sets+' set'+(c.sets>1?'s':'')} · first to ${c.games} games (tie-break at ${c.games}–${c.games}) · ${c.deuce==='ask'?'at each deuce you choose: advantage or golden point':c.deuce==='adv'?'advantage at deuce':c.deuce==='golden'?'golden point at deuce':'golden point after '+c.gn+' deuce'+(c.gn>1?'s':'')}</p></div></div>
+    <div class="ex" style="margin-top:10px">Example: win <b>6–4 6–0 3–6 6–2</b> → 3 sets to 1 = 2 + ½ bagel = <b>2.5 points</b> 🎉</div>`;return}const f=FAC(),r=(k,t,d)=>`<div class="rule ${k&&!f[k]?'off':''}"><b>${t}</b>${k&&!f[k]?' <small>(off)</small>':''}<p>${d}</p></div>`;
   h.innerHTML=`<p class="big1">Win by more goals, with a <span>weaker team</span>, against <span>stronger opponents</span> → more points. 🔥</p>
   <div class="how">${r('','⚽ Goal difference','The base of everything: win 3–1 → 2. Only winners score; a loss is 0.')}
   ${r('bonus','🛡️ Team bonus','Weaker team = bigger multiplier. 5★ ×1 · 4★ ×2 · 3★ ×3 · 2★ ×4 · ½★ ×5.5. Win with Wrexham, get rich.')}
@@ -572,6 +624,11 @@ function renderHow(){const h=document.getElementById('howpts');if(!h)return;cons
   ${r('','🤝 Draw','Everyone gets their team bonus — so even a draw with a weak team is worth something.')}</div>
   <div class="ex" style="margin-top:10px">Example: <b>Wrexham (3.5★)</b> beat <b>Barcelona (5★)</b> 3–1<br>2 goals × 2.5 bonus × 1.38 rating gap = <b>6.9 points each</b> 🎉</div>`}
 function renderFacs(){const f=FAC(),b=document.getElementById('facs');if(!b)return;
+  if(PADEL()){const c=PCFG();const sel=(k,opts)=>`<select data-pc="${k}">${opts.map(([v,t])=>`<option value="${v}" ${String(c[k])===String(v)?'selected':''}>${t}</option>`).join('')}</select>`;
+    b.innerHTML=`<label style="display:block"><b>🎾 Sets</b><small>How many sets in a match</small><div class="two" style="margin-top:6px">${sel('sets',[[1,'1 set'],[2,'2 sets'],[3,'3 sets'],[4,'4 sets'],[5,'5 sets']])}${sel('mode',[['fixed','Play them all'],['best','Best of (stop when won)']])}</div></label>
+    <label style="display:block"><b>🔢 Games per set</b><small>Tie-break at all square</small><div style="margin-top:6px">${sel('games',[[4,'First to 4'],[6,'First to 6']])}</div></label>
+    <label style="display:block"><b>⚡ Deuce at 40–40</b><small>Advantage, golden point, or golden point after a few deuces</small><div class="two" style="margin-top:6px">${sel('deuce',[['ask','Ask me at each deuce'],['adv','Always advantage'],['golden','Always golden point'],['goldenAfter','Golden after…']])}${c.deuce==='goldenAfter'?sel('gn',[[1,'1 deuce'],[2,'2 deuces'],[3,'3 deuces'],[4,'4 deuces'],[5,'5 deuces']]):''}</div></label>
+    <label><input type="checkbox" data-fac="pr" ${f.pr?'checked':''}><span><b>⭐ Player rating</b><small>Beat players with a better record → more points</small></span></label>`;return}
   b.innerHTML=`<label><input type="checkbox" data-rule="r4" ${R4()?'checked':''}><span><b>🛑 4-goal rule</b><small>The match ends as soon as a side leads by 4 (needed for ⚡ Speed)</small></span></label>`+
     FACI.map(([k,n,d])=>`<label><input type="checkbox" data-fac="${k}" ${f[k]?'checked':''}><span><b>${n}</b><small>${d}</small></span></label>`).join('')+'<p class="out" style="margin:4px 0 0">Goal difference always counts.</p>'}
 function renderLg(){const b=document.getElementById('lgbox');if(!b)return;const L1=LEAGUES.find(l=>l.code===CUR);
@@ -588,7 +645,16 @@ function whoHtml(sd,i){if(!S.edit)return `<div class="who">${sd.ps.map(esc).join
   return `<div class="two" style="margin-top:6px">${sd.ps.map((p,j)=>`<select data-slot="${i}-${j}" aria-label="Player">${opts.map(o=>`<option ${o===p?'selected':''}>${esc(o)}</option>`).join('')}</select>`).join('')}</div>`}
 function teamEdit(sd,i){if(!S.edit)return '';const lg=lgOf(sd.t);
   return `<div class="stk"><select data-elg="${i}" aria-label="League">${lgOpts(LGN.includes(lg)?lg:'')}</select><select data-et="${i}" aria-label="Team">${tmOpts(LGN.includes(lg)?lg:'',sd.t.n,false)}</select></div>`}
-function side(sd,i){return `<div class="side"><div class="team">${esc(sd.t.n)}</div>${teamEdit(sd,i)}${whoHtml(sd,i)}<div class="lg">${esc(lgOf(sd.t))}</div><div class="stars">${stars(sd.t.s)}</div>
+function padSide(sd,i){return `<div class="side"><div class="team" style="font-size:clamp(22px,5vw,30px)">${sd.ps.map(esc).join(' & ')}</div>${whoHtml(sd,i).replace(/<div class="who">.*?<\/div>/,'')}
+  ${FAC().pr?`<span class="mult gap">×${+PRF(S.cur.sides,i).toFixed(2)} player rating</span>`:''}<button class="pri ptbtn" data-pt="${i}">+ Point</button></div>`}
+function padBoard(c){const pd=c.pd||{log:[]};if(pd.manual)return `<div class="pboard"><div class="psets">${setsStr(pd.manual)||'—'}</div><p class="out">Final score typed in. Tap Save result.</p><button id="pman0">✏️ Back to live scoring</button></div>`;
+  const st=padelState(pd.log);const cur=st.done?'':`<span class="pcur">${st.g[0]}–${st.g[1]}</span>`;
+  return `<div class="pboard"><div class="psets">${st.sets.map(x=>`<span>${x[0]}–${x[1]}</span>`).join('')}${cur}</div>
+  <div class="ppts">${st.done?'🏁 Match over — '+(st.sw[0]===st.sw[1]?'draw '+st.sw[0]+'–'+st.sw[1]:'side '+(st.sw[0]>st.sw[1]?'A':'B')+' wins '+Math.max(...st.sw)+'–'+Math.min(...st.sw)):ptLabel(st)}</div>
+  ${st.ask?`<p class="out" style="margin:0 0 8px">Deuce${st.lv>1?' #'+st.lv:''} — play for advantage, or make this point decide it?</p><button class="pri" id="pgold" style="min-height:52px;font-size:18px">⚡ Golden point now</button>`:''}
+  <div class="acts" style="justify-content:center"><button id="pundo" ${pd.log.length?'':'disabled'}>↩ Undo point</button><button id="pmanT">✍️ Type final score</button></div>
+  <div id="pmanB" hidden><input id="pman" placeholder="e.g. 6-4 3-6 6-2 6-1 (side A first)" aria-label="Final set scores"><div class="acts"><button class="pri" id="pmanOk">Use this score</button></div></div></div>`}
+function side(sd,i){if(PADEL())return padSide(sd,i);return `<div class="side"><div class="team">${esc(sd.t.n)}</div>${teamEdit(sd,i)}${whoHtml(sd,i)}<div class="lg">${esc(lgOf(sd.t))}</div><div class="stars">${stars(sd.t.s)}</div>
 ${FAC().bonus?`<span class="mult">×${+K(sd).toFixed(2)} bonus</span> `:''}${FAC().gap?`<span class="mult gap">×${+RG(S.cur.sides,i).toFixed(2)} rating gap</span>`:''}${FAC().wolf&&SZ(S.cur.sides,i)!==1?` <span class="mult gap">×${SZ(S.cur.sides,i)} ${SZ(S.cur.sides,i)>1?'lone wolf':'2 vs 1'}</span>`:''}${FAC().pr?` <span class="mult gap">×${+PRF(S.cur.sides,i).toFixed(2)} player rating</span>`:''}<br><button class="re" data-re="${i}">Re-roll team</button></div>`}
 function render(){
   const keep={};['g0','g1','mn'].forEach(k=>{const el=document.getElementById(k);if(el)keep[k]=el.value});
@@ -596,20 +662,20 @@ function render(){
   document.getElementById('tgt').value=S.tgt;
   if(S.champ){stage.innerHTML=`<div class="champ"><div>🏆 Champion of the night</div><div class="big">${esc(S.champ)}</div>${S.last&&S.last.champ?`<p class="tt" dir="rtl">${esc(S.last.champ)}</p>`:''}
   <div>${stN[0]?+stN[0].Pts.toFixed(1):0} pts after ${curNight().length} matches tonight</div><div class="acts" style="justify-content:center"><button id="more">Keep playing anyway</button></div></div>`;
-  }else if(!S.cur){const md=S.mode,lm=S.last&&S.hist[S.last.i];stage.innerHTML=`${lm?`<div class="lastr"><small>Last result</small><div><b>${lm.sides[0].ps.map(esc).join(' & ')}</b> (${esc(lm.sides[0].t.n)}) ${lm.g[0]}–${lm.g[1]} <b>${lm.sides[1].ps.map(esc).join(' & ')}</b> (${esc(lm.sides[1].t.n)})</div><p class="tt" dir="rtl">${esc(S.last.line)}</p></div>`:''}<div class="fix"><div class="fhead"><h2>${curNight().length?'Match '+(curNight().length+1):'Ready for kick-off'}</h2>
+  }else if(!S.cur){const md=S.mode,lm=S.last&&S.hist[S.last.i];stage.innerHTML=`${lm?`<div class="lastr"><small>Last result</small><div><b>${lm.sides[0].ps.map(esc).join(' & ')}</b> (${esc(lm.sides[0].t.n)}) ${lm.g[0]}–${lm.g[1]} <b>${lm.sides[1].ps.map(esc).join(' & ')}</b> (${esc(lm.sides[1].t.n)})</div><p class="tt" dir="rtl">${esc(S.last.line)}</p></div>`:''}<div class="fix"><div class="gpick"><span>Tonight we play</span><button data-cg="fifa" class="${PADEL()?'':'on'}">⚽ FIFA</button><button data-cg="padel" class="${PADEL()?'on':''}">🎾 Padel</button></div><div class="fhead"><h2>${curNight().length?'Match '+(curNight().length+1):'Ready for kick-off'}</h2>
   <div class="tabs" role="tablist"><button data-mode="random" class="${md==='random'?'on':''}">🎲 Random</button><button data-mode="custom" class="${md==='custom'?'on':''}">✍️ Custom</button></div></div>
-  <div class="tabs" style="margin:-4px 0 10px">${['2v2','2v1','1v1'].map(f=>`<button data-fmt="${f}" class="${(S.fmt||'2v2')===f?'on':''}">${f.replace('v',' vs ')}</button>`).join('')}</div>
+  <div class="tabs" style="margin:-4px 0 10px">${(PADEL()?['2v2','1v1']:['2v2','2v1','1v1']).map(f=>`<button data-fmt="${f}" class="${(S.fmt||'2v2')===f?'on':''}">${f.replace('v',' vs ')}</button>`).join('')}</div>
   <div class="tabs" style="margin:0 0 10px"><button id="frT" class="${S.friendly?'':'on'}" data-fr="0">🏆 Counts</button><button id="frF" class="${S.friendly?'on':''}" data-fr="1">🤝 Friendly (doesn’t count)</button></div>
-  ${md==='random'?`<p class="out">${{'2v2':'Four players get drawn into two pairs','2v1':'Three players get drawn: a pair against a solo player (solo gets ×1.5 points, the pair ×0.75)','1v1':'Two players get drawn, one against one'}[S.fmt||'2v2']}, each side with a random team. Whoever has played least goes next.</p>
+  ${md==='random'?`<p class="out">${{'2v2':'Four players get drawn into two pairs','2v1':'Three players get drawn: a pair against a solo player (solo gets ×1.5 points, the pair ×0.75)','1v1':'Two players get drawn, one against one'}[S.fmt||'2v2']}${PADEL()?'. 🎾 Then score it point by point.':', each side with a random team.'} Whoever has played least goes next.</p>
   <p class="out" style="margin-bottom:6px">Choose who plays (optional) — pick up to ${need()}, the rest are filled automatically:</p>
   <div class="plist">${ON().map(p=>`<button class="pk ${(S.pick||[]).includes(p)?'on':''}" data-pick="${esc(p)}">${esc(p)}</button>`).join('')}</div>
   <div class="acts"><button class="pri" id="go">${S.friendly?"Draw friendly":"Draw match "+(curNight().length+1)}</button>${(S.pick||[]).length?'<button id="pclr">Clear picks</button>':''}</div>`:customForm()}<p class="out" id="msg"></p></div>`;
   }else{const c=S.cur;stage.innerHTML=`<div class="fix"><div class="fhead"><h2>${c.fr?"🤝 Friendly":"Match "+(curNight().length+1)}</h2><span>Sitting out: ${c.out.map(esc).join(', ')}</span></div>
-  <div class="sides">${side(c.sides[0],0)}<div class="vs"><input class="sc" id="g0" type="number" min="0" inputmode="numeric" aria-label="Goals left">
-  <span>VS</span><input class="sc" id="g1" type="number" min="0" inputmode="numeric" aria-label="Goals right"></div>${side(c.sides[1],1)}</div>
+  ${PADEL()?`${padBoard(c)}<div class="sides">${side(c.sides[0],0)}<div class="vs"><span>VS</span></div>${side(c.sides[1],1)}</div>`:`<div class="sides">${side(c.sides[0],0)}<div class="vs"><input class="sc" id="g0" type="number" min="0" inputmode="numeric" aria-label="Goals left">
+  <span>VS</span><input class="sc" id="g1" type="number" min="0" inputmode="numeric" aria-label="Goals right"></div>${side(c.sides[1],1)}</div>`}
   <div class="early" id="early" hidden><label for="mn">4-goal lead — match over. Minute it ended (in-game clock)</label><input id="mn" type="number" min="1" max="90" inputmode="numeric" placeholder="e.g. 63"><small id="tfx"></small></div>
   <div class="pv" id="pv"><div>Enter the score to preview points</div><div>…</div></div>
-  <div class="acts"><button class="pri" id="sv">Save result</button><button id="rd">${S.mode==='custom'?'Back to setup':'Redraw players'}</button><button id="cx">✖ Cancel match</button><button id="frx">${c.fr?"🏆 Make it count":"🤝 Make it friendly"}</button><button id="ed">${S.edit?'Done choosing':'Choose players & teams'}</button></div><p class="out" id="msg"></p></div>`}
+  <div class="acts"><button class="pri" id="sv">Save result</button><button id="rd">${S.mode==='custom'?'Back to setup':'Redraw players'}</button><button id="cx">✖ Cancel match</button><button id="frx">${c.fr?"🏆 Make it count":"🤝 Make it friendly"}</button><button id="ed">${S.edit?'Done choosing':PADEL()?'Choose players':'Choose players & teams'}</button></div><p class="out" id="msg"></p></div>`}
   if(S.cur){const dr=S.cur.draft||{};['g0','g1','mn'].forEach(k=>{const el=document.getElementById(k);if(el)el.value=keep[k]!=null&&keep[k]!==''?keep[k]:(dr[k]||'')});
     const g0=document.getElementById('g0'),g1=document.getElementById('g1');if(g0&&g1&&g0.value!==''&&g1.value!=='')document.getElementById('early').hidden=!(R4()&&Math.abs(g0.value-g1.value)===4)}
   const lead=st[0]&&st[0].Pts>0?st[0].p:null;
@@ -625,11 +691,12 @@ function render(){
   const sOrd={};S.sessions.forEach((x,k)=>sOrd[x.id]=k);
   const vh=S.hist.map((m,i)=>[m,i]).sort((a,b)=>(sOrd[a[0].ses]??-1)-(sOrd[b[0].ses]??-1)||a[1]-b[1]);let lastS=null;
   document.getElementById('hist').innerHTML=vh.length?vh.map(([m,i])=>{const d=m.g[0]-m.g[1];
-    const w=d>0?0:d<0?1:-1,pts=w<0?`Draw · +${+ptsFor(m,0).toFixed(2)} / +${+ptsFor(m,1).toFixed(2)} each`:`${m.sides[w].ps.map(esc).join(' & ')} +${+ptsFor(m,w).toFixed(1)} each · gap ×${+RG(m.sides,w).toFixed(2)}${m.min?` · ended ${m.min}' (×${+tf(m).toFixed(2)} speed)`:''}`;
+    const w=d>0?0:d<0?1:-1,pts=w<0?`Draw · +${+ptsFor(m,0).toFixed(2)} / +${+ptsFor(m,1).toFixed(2)} each`:`${m.sides[w].ps.map(esc).join(' & ')} +${+ptsFor(m,w).toFixed(1)} ${m.sides[w].ps.length>1?'each':''}${m.sp==='padel'?'':` · gap ×${+RG(m.sides,w).toFixed(2)}`}${m.min?` · ended ${m.min}' (×${+tf(m).toFixed(2)} speed)`:''}`;
     const head=m.ses!==lastS;lastS=m.ses;
-    return `${''}<li${m.fr?' style="opacity:.75"':''} data-ses="${esc(m.ses)}"><small>#${i+1}${m.fr?' · 🤝 Friendly — not counted':''}</small> <select class="mses" data-mses="${i}" aria-label="Night for match ${i+1}">${S.sessions.map(x=>`<option value="${esc(x.id)}" ${x.id===m.ses?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new">➕ New night</option></select> 🌙<br>${m.sides[0].ps.map(esc).join(' & ')} (${esc(m.sides[0].t.n)}) <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} (${esc(m.sides[1].t.n)})<br><small>${m.fr?'Friendly — would have been: ':''}${pts}</small></li>`}).reverse().reduce((acc,h,k,arr)=>{const sid=(h.match(/data-ses="([^"]*)"/)||[])[1];const prev=k?(arr[k-1].match(/data-ses="([^"]*)"/)||[])[1]:null;
+    return `${''}<li${m.fr?' style="opacity:.75"':''} data-ses="${esc(m.ses)}"><small>#${i+1}${m.fr?' · 🤝 Friendly — not counted':''}</small> <select class="mses" data-mses="${i}" aria-label="Night for match ${i+1}">${S.sessions.map(x=>`<option value="${esc(x.id)}" ${x.id===m.ses?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="__new">➕ New night</option></select> 🌙<br>${m.sp==='padel'?`🎾 ${m.sides[0].ps.map(esc).join(' & ')} <b>${setsStr(m.sets||[])}</b> ${m.sides[1].ps.map(esc).join(' & ')}`:`⚽ ${m.sides[0].ps.map(esc).join(' & ')} (${esc(m.sides[0].t.n)}) <b>${m.g[0]}–${m.g[1]}</b> ${m.sides[1].ps.map(esc).join(' & ')} (${esc(m.sides[1].t.n)})`}<br><small>${m.fr?'Friendly — would have been: ':''}${pts}</small></li>`}).reverse().reduce((acc,h,k,arr)=>{const sid=(h.match(/data-ses="([^"]*)"/)||[])[1];const prev=k?(arr[k-1].match(/data-ses="([^"]*)"/)||[])[1]:null;
       if(sid!==prev){const x=S.sessions.find(z=>esc(z.id)===sid);acc+=`<li class="nhead">${x?esc(x.name+' · '+x.date):'No night'} — ${S.hist.filter(m=>esc(m.ses)===sid).length} matches</li>`}return acc+h},''):'<li><small>No results yet.</small></li>';
   document.getElementById('plist').innerHTML=S.players.map((p,i)=>`<div class="pchip ${p.on?'':'off'}"><span>${esc(p.n)}</span><span class="prs" title="Rating from results">${PRT(p.n)}★</span><button data-hold="${i}">${p.on?'Playing':'On hold'}</button></div>`).join('');
+  document.body.classList.toggle('padel',PADEL());const tc=document.getElementById('tcol');if(tc)tc.content=PADEL()?'#0a1d3a':'#0b2a1c';
   renderNights();renderH2H();renderAdm();renderFacs();renderLg();renderHow();renderTeams();renderDuos();renderHOF();
   document.getElementById('vox').textContent=S.voice===false?'🔇 Announcer: off':'🔊 Announcer: on';if(PROF)openProf(PROF);
   document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(tableText());
@@ -652,6 +719,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.mode){S.mode=t.dataset.mode;save();render();return}
   if(t.id==='cgo'){startCustom();return}
   if(t.id==='undoAll'){undoStep();return}
+  if(t.dataset.cg){if(S.cur)return;S.cg=t.dataset.cg;S.pick=[];fix();save();render();setLgTitle();return}
   if(t.id==='xexp'){const j=JSON.stringify(S),ta=document.getElementById('xtxt'),m=document.getElementById('xmsg');
     navigator.clipboard.writeText(j).then(()=>{m.textContent='✓ Copied all data ('+S.hist.length+' matches). Paste it into the other app.'},()=>{ta.hidden=false;ta.value=j;ta.select();m.textContent='Select all the text above and copy it.'});return}
   if(t.id==='ximpT'){const ta=document.getElementById('xtxt');ta.hidden=false;ta.value='';ta.placeholder='Paste the copied data here';document.getElementById('ximpA').hidden=false;ta.focus();return}
@@ -698,6 +766,23 @@ document.addEventListener('click',e=>{
   if(t.id==='rd'&&S.mode==='custom'){S.cur=null;save();render();return}
   if(t.id==='go'||t.id==='rd')draw();
   else if(t.dataset.re!=null){const sd=S.cur.sides[+t.dataset.re],o=S.cur.sides[1-t.dataset.re];sd.t=pickTeam(o.t.n);sd.k=MULT[sd.t.s];save();render();reveal([{sd}]);say(`${sd.ps.join(' and ')}, your new team is ${sd.t.n}!`)}
+  else if(t.dataset.pt!=null&&S.cur&&PADEL()){const pd=S.cur.pd||(S.cur.pd={log:[]});const before=padelState(pd.log);if(before.done||pd.manual)return;
+    pd.log.push(+t.dataset.pt);const after=padelState(pd.log);save(true);render();
+    const nm=i=>S.cur.sides[i].ps.join(' and ');
+    if(after.done)say('Game, set and match!');else if(after.sets.length>before.sets.length){const x=after.sets.at(-1);say(`Set to ${nm(x[0]>x[1]?0:1)}, ${Math.max(...x)} ${Math.min(...x)}.`)}
+    else if(after.g[0]+after.g[1]>before.g[0]+before.g[1])say(`Game ${nm(after.g[0]>before.g[0]?0:1)}. ${after.g[0]} ${after.g[1]}.`)}
+  else if(t.id==='pgold'&&S.cur&&S.cur.pd){S.cur.pd.log.push('g');save(true);render();say('Golden point!')}
+  else if(t.id==='pundo'&&S.cur&&S.cur.pd){S.cur.pd.log.pop();save(true);render()}
+  else if(t.id==='pmanT'){document.getElementById('pmanB').hidden=false;document.getElementById('pman').focus()}
+  else if(t.id==='pman0'&&S.cur&&S.cur.pd){delete S.cur.pd.manual;save(true);render()}
+  else if(t.id==='pmanOk'&&S.cur){const sets=parseSets(document.getElementById('pman').value);if(!sets.length){document.getElementById('msg').textContent='Type the sets like 6-4 3-6 6-2.';return}
+    S.cur.pd=S.cur.pd||{log:[]};S.cur.pd.manual=sets;save(true);render()}
+  else if(t.id==='sv'&&PADEL()){const pd=S.cur.pd||{log:[]},st=padelState(pd.log),sets=pd.manual||st.sets,msg=document.getElementById('msg');
+    if(!sets.length){msg.textContent='Play at least one set, or type the final score.';return}
+    if(!pd.manual&&!st.done){msg.textContent='The match isn’t finished yet — keep scoring, or tap “Type final score”.';return}
+    const sw=[0,0];sets.forEach(x=>{if(x[0]>x[1])sw[0]++;else if(x[1]>x[0])sw[1]++});
+    const {draft,pd:_p,...cm}=S.cur;S.hist.push({...cm,sp:'padel',g:sw,sets,min:0,ses:S.ses});S.edit=false;S.cur=null;const st2=stats(curNight());
+    if(!S.hist.at(-1).fr&&st2[0]&&st2[0].Pts>=S.tgt&&st2[0].Pts>(st2[1]?.Pts??0))S.champ=st2[0].p;S.last={i:S.hist.length-1,line:talk(S.hist.at(-1))};if(S.champ)S.last.champ=champTalk(S.champ);save();render();sayResult(S.hist.at(-1))}
   else if(t.id==='sv'){const a=document.getElementById('g0').value,b=document.getElementById('g1').value;
     const msg=document.getElementById('msg');
     if(a===''||b===''||+a<0||+b<0){msg.textContent='Enter both scores first.';return}
@@ -740,6 +825,9 @@ document.addEventListener('input',e=>{if(!['g0','g1','mn'].includes(e.target.id)
   if(S.cur){S.cur.draft={g0:a,g1:b,mn:document.getElementById('mn').value};clearTimeout(DT);DT=setTimeout(()=>save(true),700)}});
 let DT=null;
 function preview(){const pv=document.getElementById('pv');if(!pv||!S.cur)return;
+  if(PADEL()){const pd=S.cur.pd||{log:[]},sets=pd.manual||padelState(pd.log).sets;if(!sets.length){pv.innerHTML=S.cur.sides.map(sd=>`<div>${sd.ps.map(esc).join(' & ')}<b>–</b>play a set</div>`).join('');return}
+    const sw=[0,0];sets.forEach(x=>{if(x[0]>x[1])sw[0]++;else if(x[1]>x[0])sw[1]++});const m={sp:'padel',g:sw,sets,sides:S.cur.sides};
+    pv.innerHTML=S.cur.sides.map((sd,i)=>{const p=ptsFor(m,i);return `<div class="${p>0?'up':''}">${sd.ps.map(esc).join(' & ')}<b>+${+p.toFixed(1)}</b>${sd.ps.length>1?'each':''} if it ends now</div>`}).join('');return}
   const a=document.getElementById('g0').value,b=document.getElementById('g1').value;
   if(a===''||b===''){pv.innerHTML=S.cur.sides.map(sd=>`<div>${sd.ps.map(esc).join(' & ')}<b>–</b>enter score</div>`).join('');return}
   const gd=Math.abs(a-b),mn=Math.round(+document.getElementById('mn').value);
@@ -757,7 +845,7 @@ function renderGate(){const g=document.getElementById('glist');
   document.getElementById('gclose').hidden=!CUR}
 function showGate(msg){renderGate();const g=document.getElementById('gate');g.hidden=false;document.getElementById('gmsg').textContent=msg||''}
 let UNSUB=null,moving=false;
-function setLgTitle(){const b=document.getElementById('lgbtn');if(b)b.textContent=(S.lname||(LEAGUES.find(l=>l.code===CUR)||{}).name||'Hat El Dera3')+' ▾'}
+function setLgTitle(){const b=document.getElementById('lgbtn');if(b)b.textContent=(PADEL()?'🎾 ':'⚽ ')+(S.lname||(LEAGUES.find(l=>l.code===CUR)||{}).name||'Hat El Dera3')+' ▾'}
 // mode: 'open' (saved league), 'join' (typed code, must exist), 'create' (new league, write it)
 function connect(code,mode,init,alt){const F=window.FB;if(!F){setSync('Loading…');setTimeout(()=>connect(code,mode,init,alt),300);return}
   if(UNSUB)UNSUB();UNSUB=null;
@@ -796,9 +884,10 @@ document.getElementById('gnew').addEventListener('click',async()=>{const nm=docu
   const pl=document.getElementById('gpl').value.split(',').map(x=>x.trim().slice(0,24)).filter(Boolean);
   const want=normCode(document.getElementById('gcode').value);if(want&&(want.length<4||want.includes('/'))){m.textContent='Codes need at least 4 letters or numbers.';return}
   if(want&&LEAGUES.some(l=>l.code===want)){m.textContent='You already have a league with that code.';return}
-  const code=want||newCode(),st=blank([...new Set(pl)]);st.lname=nm;st.adminHash=await sha(pw);st.sessions=null;
+  const code=want||newCode(),st=blank([...new Set(pl)]);st.lname=nm;if(GG==='padel'){st.cg='padel';st.fmt='2v2'}st.adminHash=await sha(pw);st.sessions=null;
   LEAGUES.push({code,name:nm,pending:1});saveLeagues();LS('hd_admin_'+code,st.adminHash);m.textContent='Creating…';
   connect(code,'create',st)});
+let GG='fifa';document.addEventListener('click',e=>{const g=e.target.dataset&&e.target.dataset.gg;if(!g)return;GG=g;document.getElementById('gg1').className=g==='fifa'?'on':'';document.getElementById('gg2').className=g==='padel'?'on':''});
 document.getElementById('gclose').addEventListener('click',()=>{document.getElementById('gate').hidden=true});
 document.getElementById('admpw').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('admok').click()});
 document.getElementById('gpin').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('gok').click()});
@@ -821,10 +910,12 @@ document.addEventListener('click',e=>{const t=e.target;
     }).catch(()=>{m.textContent='Couldn’t change the code — check your internet and try again.'});return}
 });
 document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.pc){const k=t.dataset.pc,v=t.value,old=String(PCFG()[k]);if(!isAdmin()){t.value=old;askAdmin(()=>{t.value=v;t.dispatchEvent(new Event('change',{bubbles:true}))});return}
+    S.pcfg=Object.assign({},S.pcfg||{},{[k]:k==='mode'||k==='deuce'?v:+v});save();render();return}
   if(t.dataset.rule){const v=t.checked;if(!isAdmin()){t.checked=!v;askAdmin(()=>{t.checked=v;t.dispatchEvent(new Event('change',{bubbles:true}))});return}
     S.rule4=v;save();render();return}
   if(t.dataset.fac){const k=t.dataset.fac,v=t.checked;if(!isAdmin()){t.checked=!v;askAdmin(()=>{t.checked=v;t.dispatchEvent(new Event('change',{bubbles:true}))});return}
-    S.fac=Object.assign({},FAC(),{[k]:v});save();render();return}
+    if(PADEL())S.facP=Object.assign({},FAC(),{[k]:v});else S.fac=Object.assign({},FAC(),{[k]:v});save();render();return}
 });
 // one-time: the original league (opened with the old Firebase PIN) moves to code MARO
 const MAIN='MARO',MAIN_ADM='75c9f58adef68e2be0f13cb116fdeedefcf259df6d3c990d142e3d55b529d1bb';
